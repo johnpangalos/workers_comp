@@ -31,15 +31,15 @@ export default function ClaimForm() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-12">
+    <div className="min-h-screen bg-wash p-4 sm:p-12">
       <form
         noValidate
         onSubmit={submit}
-        className="mx-auto flex max-w-md flex-col gap-6 rounded-lg bg-white p-6 shadow-sm ring-1 ring-gray-200"
+        className="mx-auto flex max-w-md flex-col gap-6 rounded-lg bg-paper p-6 shadow-sm ring-1 ring-rule"
       >
         <div>
-          <h1 className="text-lg font-semibold text-gray-900">Report an injury</h1>
-          <p className="mt-1 text-sm text-gray-600">Step 1 of 3: what happened.</p>
+          <h1 className="text-lg font-semibold text-ink">Report an injury</h1>
+          <p className="mt-1 text-sm text-ink-2">Step 1 of 3: what happened.</p>
         </div>
         <Select
           name="bodyPart"
@@ -54,8 +54,9 @@ export default function ClaimForm() {
             setMissing(false);
           }}
           items={bodyParts}
+          className="w-full sm:w-80"
         />
-        <Select name="injury" label="Kind of injury" defaultValue="strain">
+        <Select name="injury" label="Kind of injury" defaultValue="strain" className="w-full sm:w-80">
           <SelectOption value="strain">Strain or sprain</SelectOption>
           <SelectOption value="cut">Cut or puncture</SelectOption>
           <SelectOption value="fracture">Fracture</SelectOption>
@@ -70,14 +71,15 @@ export default function ClaimForm() {
           description="Set by your employer."
           defaultValue="day"
           disabled
+          className="w-full sm:w-80"
           items={[
             { value: "day", label: "Day (7am to 3pm)" },
             { value: "swing", label: "Swing (3pm to 11pm)" },
           ]}
         />
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <Button type="submit">Continue</Button>
-          {submitted && <p className="text-sm text-gray-600">Submitted: {submitted}</p>}
+          {submitted && <p className="text-sm wrap-anywhere text-ink-2">Submitted: {submitted}</p>}
         </div>
       </form>
     </div>

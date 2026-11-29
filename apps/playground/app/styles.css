@@ -27,3 +27,16 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
+
+/* Native controls (a checkbox, a select's menu) and scrollbars follow the colour mode on the example
+   pages, which the theme toggle marks with data-playground (theme-toggle.tsx). The Figma pages
+   aren't marked, so the browser draws them as before. */
+:root[data-playground] {
+  color-scheme: light dark;
+}
+:root[data-playground][data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-playground][data-theme="dark"] {
+  color-scheme: dark;
+}

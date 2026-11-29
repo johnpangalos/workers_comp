@@ -1,6 +1,20 @@
 export { Alert, type AlertProps, type AlertTone } from "./alert/alert";
 export { Badge, type BadgeColor, type BadgeProps } from "./badge/badge";
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from "./button/button";
+export {
+  Card,
+  CardContent,
+  type CardContentProps,
+  CardDescription,
+  type CardDescriptionProps,
+  CardFooter,
+  type CardFooterProps,
+  CardHeader,
+  type CardHeaderProps,
+  type CardProps,
+  CardTitle,
+  type CardTitleProps,
+} from "./card/card";
 export { Chip, type ChipProps } from "./chip/chip";
 export {
   Select,

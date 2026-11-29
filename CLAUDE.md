@@ -93,6 +93,7 @@ Components so far:
 | TextField | `98:232` | `TextField` from `@workers-comp/ui` (`packages/ui/src/text-field/text-field.tsx`); Figma's text properties `label`, `placeholder`, `value`, `description`, `errorMessage` are the props of the same name |
 | TextArea | `98:133` | `TextArea` from `@workers-comp/ui` (`packages/ui/src/text-area/text-area.tsx`) |
 | Alert | `98:250` | `Alert` from `@workers-comp/ui` (`packages/ui/src/alert/alert.tsx`); Figma's Title text property is `title`, its Description is `children` |
+| Card | `98:321` | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter` from `@workers-comp/ui` (`packages/ui/src/card/card.tsx`); Figma's parts are CardHeader `98:258`, CardTitle `98:252`, CardDescription `98:254`, CardContent `98:256`, CardFooter `98:263`, and their Label text properties are `children` |
 
 Rules:
 

@@ -1,0 +1,11 @@
+{
+  "file": "5OcRRw5a7qZGsgC43FjCp9",
+  "node": "98:232",
+  "variants": {
+    "state=default, invalid=false -> state=hover, invalid=false": {"trigger":"ON_HOVER","transition":"SMART_ANIMATE","durationMs":150,"easing":[0.4,0,0.2,1]},
+    "state=hover, invalid=false -> state=focus, invalid=false": {"trigger":"ON_CLICK","transition":"SMART_ANIMATE","durationMs":400,"easing":{"spring":{"mass":1,"stiffness":700,"damping":30}}},
+    "state=default, invalid=true -> state=hover, invalid=true": {"trigger":"ON_HOVER","transition":"SMART_ANIMATE","durationMs":150,"easing":[0.4,0,0.2,1]},
+    "state=hover, invalid=true -> state=focus, invalid=true": {"trigger":"ON_CLICK","transition":"SMART_ANIMATE","durationMs":400,"easing":{"spring":{"mass":1,"stiffness":700,"damping":30}}}
+  },
+  "hash": "44603075"
+}

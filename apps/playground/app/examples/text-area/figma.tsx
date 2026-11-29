@@ -15,7 +15,7 @@ export default function Figma() {
           <div key={`${state}-${invalid}`} data-figma={`${state}-${invalid}`} className="w-80">
             <TextArea
               label="Injury description"
-              placeholder="What happened, and how were you hurt?"
+              placeholder="Tell us what happened."
               description="Say when, where and how it happened."
               errorMessage="Describe the injury before you continue."
               invalid={invalid}

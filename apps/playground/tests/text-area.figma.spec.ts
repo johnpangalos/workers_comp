@@ -67,7 +67,7 @@ test("TextArea: the placeholder is drawn in Figma's text colour, and typed text 
       return "#" + [r!, g!, b!].map((c) => c.toString(16).padStart(2, "0")).join("");
     }, pseudo);
   const figmaText = (state: string) =>
-    variants[`state=${state}, invalid=false > What happened, and how were you hurt?`]!.label!.color;
+    variants[`state=${state}, invalid=false > Tell us what happened.`]!.label!.color;
   expect(await colorOf("default", "::placeholder")).toBe(figmaText("default"));
   expect(await colorOf("disabled", "::placeholder")).toBe(figmaText("disabled"));
 

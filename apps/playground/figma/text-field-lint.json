@@ -1,6 +1,9 @@
 {
   "file": "5OcRRw5a7qZGsgC43FjCp9",
   "node": "98:232",
-  "findings": [],
-  "hash": "d3c8fa81"
+  "findings": [
+    {"variant":"state=focus, invalid=false","layer":"Input","node":"98:175","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"state=focus, invalid=true","layer":"Input","node":"98:215","rule":"raw-number","field":"strokeWeight","value":2}
+  ],
+  "hash": "458bc369"
 }

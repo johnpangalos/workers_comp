@@ -63,7 +63,7 @@ export function TextArea({
       // The column, in the label's type. The description and error message set their own weight
       // and colour.
       className={[
-        cx(`preflight flex flex-col items-start gap-1.5 font-sans text-sm font-medium text-gray-900`),
+        cx(`preflight flex flex-col items-start gap-2 font-sans text-sm font-semibold text-stone-900`),
         className,
       ]
         .filter(Boolean)
@@ -72,31 +72,47 @@ export function TextArea({
       <Comp0Label>{label}</Comp0Label>
       {/*
         The browser's textarea styles are reset by the TextArea's `preflight`. It is at least
-        Figma's minimum height, `spacing/24` (`min-h-24`, 96px, just under four lines of text);
-        `rows={4}` or more makes it taller. Figma draws no resize handle, so it has none
+        Figma's minimum height, `spacing/32` (`min-h-32`, 128px, four lines of text);
+        `rows={5}` or more makes it taller. Figma draws no resize handle, so it has none
         (`resize-none`): longer text scrolls.
 
+        Figma draws the border inside the box and outside its layout (the padding, spacing/4, is
+        measured from the edge), so the padding here is Figma's less the border: `p-3.75` beside
+        the 1px border, `p-3.5` beside the 2px one while focused, and the text stays put.
+
         Figma draws the placeholder as the control's text, so while the placeholder shows, the
-        textarea's own colour is the placeholder's (`placeholder-shown`); typed text is gray-900.
-        Invalid wins over hover, and disabled over both.
+        textarea's own colour is the placeholder's (`placeholder-shown`); typed text is stone-900.
+        The states are sets of selectors that can't match together: focus beats hover, disabled
+        beats invalid, and invalid swaps fuchsia for red.
+
+        Motion, from Figma's prototype (figma/text-area-motion.json): default to hover is Smart
+        Animate over 150ms on Tailwind's ease-in-out; hover to focus (a click) is a spring, the
+        theme's `ease-spring` over its 400ms, which tightens the corners from `rounded-3xl` to
+        `rounded-xl`.
       */}
       <Comp0TextArea
         {...props}
         className={cx(`
-          block min-h-24 w-full resize-none rounded-md border border-gray-400 bg-white px-3 py-2 font-sans
-          text-sm font-normal text-gray-900 transition-colors outline-none
-          placeholder:text-gray-500
-          not-data-disabled:placeholder-shown:text-gray-500
+          block min-h-32 w-full resize-none rounded-3xl border border-stone-500 bg-white p-3.75 font-sans
+          text-base font-normal text-stone-900 transition-colors-radius duration-150 ease-in-out outline-none
+          placeholder:text-stone-600
+          not-data-disabled:placeholder-shown:text-stone-600
+          not-data-disabled:not-data-focus-visible:data-hovered:not-data-invalid:border-fuchsia-700
+          not-data-disabled:not-data-focus-visible:data-hovered:not-data-invalid:bg-fuchsia-50
+          not-data-disabled:not-data-focus-visible:data-hovered:data-invalid:border-red-700
+          not-data-disabled:not-data-focus-visible:data-hovered:data-invalid:bg-red-50
           not-data-disabled:data-invalid:border-red-600
-          data-disabled:pointer-events-none data-disabled:border-gray-200 data-disabled:bg-gray-100
-          data-disabled:text-gray-400
-          data-disabled:placeholder:text-gray-400
-          data-focus-visible:ring-2 data-focus-visible:ring-fuchsia-600 data-focus-visible:ring-offset-2
-          not-data-invalid:data-hovered:border-gray-500
+          data-disabled:pointer-events-none data-disabled:border-stone-200 data-disabled:bg-stone-100
+          data-disabled:text-stone-400
+          data-disabled:placeholder:text-stone-400
+          data-focus-visible:rounded-xl data-focus-visible:border-2 data-focus-visible:p-3.5
+          data-focus-visible:duration-400 data-focus-visible:ease-spring
+          data-focus-visible:not-data-invalid:border-fuchsia-700
+          motion-reduce:transition-none
         `)}
       />
       {description && (
-        <Comp0Description className={cx(`font-normal text-gray-600`)}>{description}</Comp0Description>
+        <Comp0Description className={cx(`font-normal text-stone-600`)}>{description}</Comp0Description>
       )}
       {errorMessage && (
         <Comp0FieldError className={cx(`font-normal text-red-600`)}>{errorMessage}</Comp0FieldError>

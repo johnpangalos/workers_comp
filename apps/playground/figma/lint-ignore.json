@@ -103,5 +103,19 @@
     "layer": "focus ring",
     "field": "height",
     "reason": "The focus ring's size follows the button through its stretch constraints (2px outside each edge), so it can't be a variable: it differs per size. In code it is the outline's offset (outline-offset-2) around the button's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "98:232",
+    "rule": "raw-number",
+    "layer": "Input",
+    "field": "strokeWeight",
+    "reason": "The focused field's border is 2px: Tailwind's border-2 is a fixed utility with no theme variable for border widths beyond the default, so there is none in Figma to bind it to. The export still records the 2px, and expectToMatchFigma compares it with the rendered border width."
+  },
+  {
+    "node": "98:133",
+    "rule": "raw-number",
+    "layer": "Control",
+    "field": "strokeWeight",
+    "reason": "The focused field's border is 2px: Tailwind's border-2 is a fixed utility with no theme variable for border widths beyond the default, so there is none in Figma to bind it to. The export still records the 2px, and expectToMatchFigma compares it with the rendered border width."
   }
 ]

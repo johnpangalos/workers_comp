@@ -192,7 +192,7 @@ describe("TextField", () => {
   it.each([
     ["the column", "flex-col"],
     ["the Figma width", "w-80"],
-    ["the gap between label, input and messages", "gap-1.5"],
+    ["the gap between label, input and messages", "gap-2"],
   ])("the outer column has %s", (_, expected) => {
     const { container } = render(<TextField label="Email" />);
     expect(container.firstElementChild).toHaveClass(expected);
@@ -200,18 +200,41 @@ describe("TextField", () => {
 
   it.each([
     ["an always-on border", "border"],
-    ["the border colour", "border-gray-400"],
-    ["the padding", "px-3"],
-    ["the vertical padding", "py-2"],
-    ["the placeholder colour", "placeholder:text-gray-500"],
-    ["the hover border, except when invalid", "not-data-invalid:data-hovered:border-gray-500"],
+    ["the border colour", "border-stone-500"],
+    ["the pill radius at rest", "rounded-pill-md"],
+    ["Figma's padding less the 1px border", "p-3.75"],
+    ["the text size", "text-base"],
+    ["the placeholder colour", "placeholder:text-stone-600"],
+    [
+      "the hover border, except when focused or invalid",
+      "not-data-disabled:not-data-focus-visible:data-hovered:not-data-invalid:border-fuchsia-700",
+    ],
+    [
+      "the hover fill, except when focused or invalid",
+      "not-data-disabled:not-data-focus-visible:data-hovered:not-data-invalid:bg-fuchsia-50",
+    ],
+    [
+      "the invalid hover border",
+      "not-data-disabled:not-data-focus-visible:data-hovered:data-invalid:border-red-700",
+    ],
+    [
+      "the invalid hover fill",
+      "not-data-disabled:not-data-focus-visible:data-hovered:data-invalid:bg-red-50",
+    ],
     ["the invalid border, except when disabled", "not-data-disabled:data-invalid:border-red-600"],
-    ["the disabled fill", "data-disabled:bg-gray-100"],
-    ["the disabled border", "data-disabled:border-gray-200"],
-    ["the disabled text", "data-disabled:text-gray-400"],
-    ["the focus ring", "data-focus-visible:ring-2"],
-    ["the focus ring colour", "data-focus-visible:ring-fuchsia-600"],
-    ["the focus ring offset", "data-focus-visible:ring-offset-2"],
+    ["the disabled fill", "data-disabled:bg-stone-100"],
+    ["the disabled border", "data-disabled:border-stone-200"],
+    ["the disabled text", "data-disabled:text-stone-400"],
+    ["the focused border width", "data-focus-visible:border-2"],
+    ["Figma's padding less the 2px focused border", "data-focus-visible:p-3.5"],
+    [
+      "the focused border colour, except when invalid",
+      "data-focus-visible:not-data-invalid:border-fuchsia-700",
+    ],
+    ["the focused corners", "data-focus-visible:rounded-2xl"],
+    ["the spring into focus", "data-focus-visible:ease-spring"],
+    ["the spring's duration", "data-focus-visible:duration-400"],
+    ["no motion under reduced motion", "motion-reduce:transition-none"],
   ])("the input has %s", (_, expected) => {
     render(<TextField label="Email" />);
     expect(screen.getByRole("textbox")).toHaveClass(expected);
@@ -224,8 +247,8 @@ describe("TextField", () => {
 
   it("styles the label, description and error message, with no arbitrary values anywhere", () => {
     const { container } = render(<TextField label="Email" description="Help" errorMessage="Wrong" invalid />);
-    expect(screen.getByText("Email")).toHaveClass("text-sm", "font-medium", "text-gray-900");
-    expect(screen.getByText("Help")).toHaveClass("text-sm", "font-normal", "text-gray-600");
+    expect(screen.getByText("Email")).toHaveClass("text-sm", "font-semibold", "text-stone-900");
+    expect(screen.getByText("Help")).toHaveClass("text-sm", "font-normal", "text-stone-600");
     expect(screen.getByRole("alert")).toHaveClass("text-sm", "font-normal", "text-red-600");
     const classes = [container, ...container.querySelectorAll("*")].flatMap((element) =>
       (element.getAttribute("class") ?? "").split(/\s+/),

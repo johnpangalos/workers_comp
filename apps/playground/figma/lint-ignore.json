@@ -103,5 +103,19 @@
     "layer": "focus ring",
     "field": "height",
     "reason": "The focus ring's size follows the button through its stretch constraints (2px outside each edge), so it can't be a variable: it differs per size. In code it is the outline's offset (outline-offset-2) around the button's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "249:353 98:258 249:240 98:252 249:228 98:254 98:256 249:233 249:230 249:226 98:263",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "strokeTopWeight",
+    "reason": "The Card's 2px edge (the 2px ink top, and the selected Card's 2px brand edge) is Tailwind's border-2, a bare width: Tailwind's theme has no variable for border widths beyond the default 1px (border-width/default), so there is none in Figma to bind it to. The export still records the 2px, and expectToMatchFigma compares it with the rendered border widths."
+  },
+  {
+    "node": "249:353 98:258 249:240 98:252 249:228 98:254 98:256 249:233 249:230 249:226 98:263",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "strokeWeight",
+    "reason": "The Card's 2px edge (the 2px ink top, and the selected Card's 2px brand edge) is Tailwind's border-2, a bare width: Tailwind's theme has no variable for border widths beyond the default 1px (border-width/default), so there is none in Figma to bind it to. The export still records the 2px, and expectToMatchFigma compares it with the rendered border widths."
   }
 ]

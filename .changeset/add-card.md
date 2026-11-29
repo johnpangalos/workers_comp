@@ -2,4 +2,4 @@
 "@workers-comp/ui": minor
 ---
 
-Adds `Card` and its parts, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent` and `CardFooter`, from the Figma Card: a white, bordered box with a small shadow that fills its container, a header of a title (`h3` by default, `as` changes it) and a description, a body, and a footer that lines Buttons up at its end.
+Adds `Card` in the Footnote style, a square box with a 2px ink top edge, a 1px rule around its body, serif type and role colours that follow light and dark mode. Its parts are `CardHeader`, `CardMeta`, `CardCode`, `CardTitle`, `CardDate`, `CardDescription`, `CardContent`, `CardDetails`, `CardDetail` (with a `term`) and `CardFooter`; pass `selected` to draw the selected card with a 2px brand edge, and mark the selection for assistive technology with `aria-current`.

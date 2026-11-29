@@ -47,7 +47,8 @@ export function Card({ className, selected = false, children, ...props }: CardPr
       <div
         data-slot="card-body"
         className={cx(`
-          flex flex-col gap-3 border-x border-b border-rule px-5 pt-4 pb-3 in-data-selected:border-0
+          flex flex-col items-start gap-3 border-x border-b border-rule px-5 pt-4 pb-3
+          in-data-selected:border-0
         `)}
       >
         {children}
@@ -64,7 +65,9 @@ export function CardHeader({ className, ...props }: CardHeaderProps) {
     <div
       {...props}
       data-slot="card-header"
-      className={[cx(`flex flex-col items-start gap-1.5 font-serif`), className].filter(Boolean).join(" ")}
+      className={[cx(`flex flex-col items-start gap-1.5 self-stretch font-serif`), className]
+        .filter(Boolean)
+        .join(" ")}
     />
   );
 }
@@ -203,7 +206,9 @@ export function CardFooter({ className, ...props }: CardFooterProps) {
     <div
       {...props}
       data-slot="card-footer"
-      className={[cx(`flex items-center justify-end gap-2 font-serif`), className].filter(Boolean).join(" ")}
+      className={[cx(`flex items-center justify-end gap-2 self-stretch font-serif`), className]
+        .filter(Boolean)
+        .join(" ")}
     />
   );
 }

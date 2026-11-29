@@ -22,7 +22,9 @@ import {
 function Meta() {
   return (
     <CardMeta>
-      <Badge status="open">open</Badge>
+      <Badge status="open">
+        <span>open</span>
+      </Badge>
       <CardCode>WC-2026-0412</CardCode>
     </CardMeta>
   );
@@ -51,7 +53,9 @@ function Details() {
 function Footer() {
   return (
     <CardFooter>
-      <Button variant="text">Go to claim</Button>
+      <Button variant="text">
+        <span>Go to claim</span>
+      </Button>
     </CardFooter>
   );
 }

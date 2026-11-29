@@ -1,6 +1,11 @@
 {
   "file": "5OcRRw5a7qZGsgC43FjCp9",
   "node": "100:43 100:52 100:53 100:54 100:79",
-  "findings": [],
-  "hash": "7acdfc2b"
+  "findings": [
+    {"variant":"SelectTrigger/state=focus, invalid=false","layer":"","node":"100:11","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"SelectTrigger/state=open, invalid=false","layer":"","node":"100:19","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"SelectTrigger/state=focus, invalid=true","layer":"","node":"100:31","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"SelectTrigger/state=open, invalid=true","layer":"","node":"100:39","rule":"raw-number","field":"strokeWeight","value":2}
+  ],
+  "hash": "268e120d"
 }

@@ -103,5 +103,12 @@
     "layer": "focus ring",
     "field": "height",
     "reason": "The focus ring's size follows the button through its stretch constraints (2px outside each edge), so it can't be a variable: it differs per size. In code it is the outline's offset (outline-offset-2) around the button's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "100:43 100:52 100:53 100:54 100:79",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "strokeWeight",
+    "reason": "The focused and open trigger draw a 2px border, as the TextField does when focused. Tailwind has border-width utilities (border-2) but no theme variable for them, so Figma has nothing to bind the 2 to; the export records it and expectToMatchFigma compares it with the rendered border width."
   }
 ]

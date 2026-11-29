@@ -4,7 +4,7 @@ import { Alert } from "@workers-comp/ui";
 // The banner is the blocking, full-width kind.
 export default function PostStatus() {
   return (
-    <div className="flex max-w-2xl flex-col gap-4 p-8">
+    <div className="flex max-w-2xl flex-col gap-4 p-8 pb-24">
       <Alert tone="warning" title="Draft">
         This post is not published.
       </Alert>

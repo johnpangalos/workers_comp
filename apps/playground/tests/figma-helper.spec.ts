@@ -34,6 +34,8 @@ const PAGE = `<!doctype html>
   <div id="tinted" style="width: 200px; height: 120px; min-width: 100px; max-width: 300px; min-height: 40px; opacity: 0.5; background: rgba(168, 0, 183, 0.5); border: solid #111111; border-width: 1px 2px 3px 4px; border-radius: 4px 8px 12px 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), inset 0 0 0 2px #ff0000, 0 0 0 3px #00ff00;"></div>
   <div id="dashed" style="width: 120px; height: 40px; border: 2px dashed #222222;"></div>
   <div id="outlined" style="width: 120px; height: 40px; outline: 2px solid #0000ff; outline-offset: 0;"></div>
+  <div id="dotted" style="width: 120px; height: 40px; border-bottom: 2px dotted #222222;"></div>
+  <div id="ringed" style="width: 120px; height: 40px; outline: 2px dotted #0000ff; outline-offset: 3px;"></div>
   <div id="labelled" style="width: 160px; height: 36px; padding: 8px 16px; border-radius: 6px; background: #a800b7; color: #ffffff; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; line-height: 20px; letter-spacing: 0.5px; text-transform: uppercase;"><span style="text-decoration: underline;">Save</span></div>
   <div id="small-caps" style="width: 160px; height: 36px; padding: 8px 16px; border-radius: 6px; background: #a800b7; color: #ffffff; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; line-height: 20px; font-variant-caps: small-caps; letter-spacing: normal;"><span>Save</span></div>
   <div id="placeholder" style="width: 120px; height: 40px; background: #ffffff; border-radius: 8px; box-shadow: 0 0 transparent, 0 2px 4px rgba(0, 0, 0, 0.2);"></div>
@@ -94,6 +96,19 @@ const dashed: FigmaNode = box(120, 40, {
   strokeWeight: 2,
   strokeAlign: "inside",
   dashed: true,
+});
+
+// A dotted underline: every dash and gap of Figma's pattern is the stroke's width.
+const dotted: FigmaNode = box(120, 40, {
+  stroke: "#222222",
+  strokeWeight: [0, 0, 2, 0],
+  strokeAlign: "inside",
+  dotted: true,
+});
+
+// A dotted focus ring Figma draws as a separate frame, 3px out.
+const ringed: FigmaNode = box(120, 40, {
+  outline: { width: 2, offset: 3, color: "#0000ff", style: "dotted" },
 });
 
 const outlined: FigmaNode = box(120, 40, {
@@ -289,7 +304,18 @@ test.describe("the loader", () => {
   });
 
   test("a format-2 node round-trips to the node it was written from", () => {
-    for (const node of [tinted, dashed, outlined, labelled, smallCaps, placeholder, flex, rootVariant]) {
+    for (const node of [
+      tinted,
+      dashed,
+      dotted,
+      ringed,
+      outlined,
+      labelled,
+      smallCaps,
+      placeholder,
+      flex,
+      rootVariant,
+    ]) {
       // Keyed "a", so a root: the loader marks it.
       expect(restored<FigmaNode>("a", node)).toEqual({ ...node, root: true });
     }
@@ -415,6 +441,8 @@ test.describe("the browser helper", () => {
     ["tinted", tinted],
     ["dashed", dashed],
     ["outlined", outlined],
+    ["dotted", dotted],
+    ["ringed", ringed],
     ["labelled", labelled],
     ["small-caps", smallCaps],
     ["placeholder", placeholder],
@@ -496,6 +524,40 @@ test.describe("the browser helper", () => {
     ["outlined", "strokeAlign", outlined, (node) => ({ ...node, strokeAlign: "inside" })],
     ["outlined", "stroke", outlined, (node) => ({ ...node, stroke: "#ff0000" })],
     ["outlined", "dashed", outlined, (node) => ({ ...node, dashed: true })],
+    ["outlined", "dotted", outlined, (node) => ({ ...node, dotted: true })],
+    [
+      "dotted",
+      "a dashed stroke",
+      dotted,
+      (node) => {
+        const copy = { ...node, dashed: true as const };
+        delete copy.dotted;
+        return copy;
+      },
+    ],
+    [
+      "dotted",
+      "a solid stroke",
+      dotted,
+      (node) => {
+        const copy = { ...node };
+        delete copy.dotted;
+        return copy;
+      },
+    ],
+    [
+      "ringed",
+      "a dashed ring",
+      ringed,
+      (node) => ({ ...node, outline: { ...node.outline!, style: "dashed" } }),
+    ],
+    [
+      "ringed",
+      "a solid ring",
+      ringed,
+      (node) => ({ ...node, outline: { width: 2, offset: 3, color: "#0000ff" } }),
+    ],
+    ["ringed", "ring offset", ringed, (node) => ({ ...node, outline: { ...node.outline!, offset: 2 } })],
     ["labelled", "label x", labelled, label({ x: 20 })],
     ["labelled", "label y", labelled, label({ y: 10 })],
     ["labelled", "label height", labelled, label({ height: 24 })],

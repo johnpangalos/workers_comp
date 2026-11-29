@@ -1,6 +1,19 @@
 import { Badge, type BadgeColor } from "@workers-comp/ui";
 
-const colors: BadgeColor[] = ["gray", "fuchsia", "red", "amber", "green", "teal", "blue", "violet", "pink"];
+const colors: BadgeColor[] = [
+  "gray",
+  "stone",
+  "fuchsia",
+  "red",
+  "orange",
+  "amber",
+  "green",
+  "emerald",
+  "teal",
+  "blue",
+  "violet",
+  "pink",
+];
 
 // The Figma component set, as a page: every color as a badge and as a link, with and without the
 // dot. Tab through the links to see the keyboard focus ring; compare with figma/badge.json.

@@ -1,6 +1,19 @@
 import { Badge, type BadgeColor } from "@workers-comp/ui";
 
-const colors: BadgeColor[] = ["gray", "fuchsia", "red", "amber", "green", "teal", "blue", "violet", "pink"];
+const colors: BadgeColor[] = [
+  "gray",
+  "stone",
+  "fuchsia",
+  "red",
+  "orange",
+  "amber",
+  "green",
+  "emerald",
+  "teal",
+  "blue",
+  "violet",
+  "pink",
+];
 
 // The page the Figma comparison drives (tests/badge.figma.spec.ts): for each color a badge and a
 // link badge, on white with the Figma label, so each can be put in a Figma state and measured

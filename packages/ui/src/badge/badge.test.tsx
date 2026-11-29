@@ -7,7 +7,20 @@ import { Badge, type BadgeColor } from "./badge";
 // These tests cover behaviour and the data attributes the styles select on.
 // What those attributes look like is checked in a real browser (the playground).
 
-const colors: BadgeColor[] = ["gray", "fuchsia", "red", "amber", "green", "teal", "blue", "violet", "pink"];
+const colors: BadgeColor[] = [
+  "gray",
+  "stone",
+  "fuchsia",
+  "red",
+  "orange",
+  "amber",
+  "green",
+  "emerald",
+  "teal",
+  "blue",
+  "violet",
+  "pink",
+];
 
 // The classes a plain gray badge renders with: the Badge's own, with no className.
 function ownClasses() {
@@ -59,14 +72,37 @@ describe("Badge", () => {
     expect(badge.firstElementChild).toHaveAttribute("data-color", color);
   });
 
-  it.each(colors)("color=%s is the theme's 100/800 background and text, and 500 dot", (color) => {
+  it.each(colors)("color=%s is the theme's 700 fill with white text, and 200 dot", (color) => {
     const { container } = render(<Badge color={color}>Label</Badge>);
     const badge = container.firstElementChild!;
-    expect(badge).toHaveClass(
-      `data-[color=${color}]:bg-${color}-100`,
-      `data-[color=${color}]:text-${color}-800`,
+    expect(badge).toHaveClass(`data-[color=${color}]:bg-${color}-700`, `data-[color=${color}]:text-white`);
+    expect(badge.firstElementChild).toHaveClass(`data-[color=${color}]:bg-${color}-200`);
+  });
+
+  it("is Figma's pill: rounded-full, px-3 py-1, gap-2, text-sm font-semibold, centred", () => {
+    render(<Badge>Label</Badge>);
+    expect(screen.getByText("Label")).toHaveClass(
+      "rounded-full",
+      "px-3",
+      "py-1",
+      "gap-2",
+      "text-sm",
+      "font-semibold",
+      "items-center",
     );
-    expect(badge.firstElementChild).toHaveClass(`data-[color=${color}]:bg-${color}-500`);
+  });
+
+  it("draws keyboard focus as Button's outline, with no box-shadow ring", () => {
+    render(<Badge href="/recipes">Label</Badge>);
+    const link = screen.getByRole("link");
+    expect(link).toHaveClass(
+      "outline-none",
+      "data-focus-visible:outline-2",
+      "data-focus-visible:outline-offset-2",
+      "data-focus-visible:outline-fuchsia-600",
+      "data-focus-visible:outline-solid",
+    );
+    expect([...link.classList].filter((name) => /ring/.test(name))).toEqual([]);
   });
 
   it("uses theme utilities only, never arbitrary values", () => {
@@ -97,6 +133,9 @@ describe("Badge", () => {
     expect(link).toHaveAttribute("href", "/recipes");
     await user.tab();
     expect(link).toHaveFocus();
+    // A link activates with Enter only, as native links do; Space is for buttons.
+    await user.keyboard(" ");
+    expect(onClick).not.toHaveBeenCalled();
     await user.keyboard("{Enter}");
     expect(onClick).toHaveBeenCalledTimes(1);
   });
@@ -181,6 +220,13 @@ describe("Badge", () => {
     const badge = container.firstElementChild!;
     expect(badge.getAttribute("class")!.endsWith("bg-red-500")).toBe(true);
     expect(badge.getAttribute("class")!.startsWith(own)).toBe(true);
+  });
+
+  it("an unknown color renders its data-color and no crash", () => {
+    const { container } = render(<Badge color={"chartreuse" as BadgeColor}>Label</Badge>);
+    const badge = container.firstElementChild!;
+    expect(badge).toHaveAttribute("data-color", "chartreuse");
+    expect([...badge.classList].filter((name) => name.includes("chartreuse"))).toEqual([]);
   });
 
   it("empty children render without crashing", () => {

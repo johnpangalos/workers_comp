@@ -11,8 +11,23 @@ import styles from "../tailwind.module.css";
  * With no `href` or `as`, a Badge is a plain span. With either, it is a link from comp0's
  * headless Link, which reports `data-focus-visible` and `data-hovered` for the styles to select
  * on. The dot is a child span marked `data-slot="dot"` and hidden from assistive technology.
+ *
+ * Each colour is a solid pill, as in Figma: its 700 fill with a white label, and its 200 dot.
+ * Keyboard focus on a link badge draws a 2px fuchsia-600 outline offset by 2px, as Button's does.
  */
-export type BadgeColor = "gray" | "fuchsia" | "red" | "amber" | "green" | "teal" | "blue" | "violet" | "pink";
+export type BadgeColor =
+  | "gray"
+  | "stone"
+  | "fuchsia"
+  | "red"
+  | "orange"
+  | "amber"
+  | "green"
+  | "emerald"
+  | "teal"
+  | "blue"
+  | "violet"
+  | "pink";
 
 export type BadgeProps<TElement extends ElementType = "a"> = Omit<LinkProps<TElement>, "color"> & {
   color?: BadgeColor;
@@ -54,18 +69,22 @@ export function Badge<TElement extends ElementType = "a">({
       data-color={color}
       className={[
         cx(`
-          preflight inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-sans text-xs
-          font-semibold outline-none
-          data-focus-visible:ring-2 data-focus-visible:ring-fuchsia-600 data-focus-visible:ring-offset-2
-          data-[color=amber]:bg-amber-100 data-[color=amber]:text-amber-800
-          data-[color=blue]:bg-blue-100 data-[color=blue]:text-blue-800
-          data-[color=fuchsia]:bg-fuchsia-100 data-[color=fuchsia]:text-fuchsia-800
-          data-[color=gray]:bg-gray-100 data-[color=gray]:text-gray-800
-          data-[color=green]:bg-green-100 data-[color=green]:text-green-800
-          data-[color=pink]:bg-pink-100 data-[color=pink]:text-pink-800
-          data-[color=red]:bg-red-100 data-[color=red]:text-red-800
-          data-[color=teal]:bg-teal-100 data-[color=teal]:text-teal-800
-          data-[color=violet]:bg-violet-100 data-[color=violet]:text-violet-800
+          preflight inline-flex items-center gap-2 rounded-full px-3 py-1 font-sans text-sm font-semibold
+          outline-none
+          data-focus-visible:outline-2 data-focus-visible:outline-offset-2
+          data-focus-visible:outline-fuchsia-600 data-focus-visible:outline-solid
+          data-[color=amber]:bg-amber-700 data-[color=amber]:text-white
+          data-[color=blue]:bg-blue-700 data-[color=blue]:text-white
+          data-[color=emerald]:bg-emerald-700 data-[color=emerald]:text-white
+          data-[color=fuchsia]:bg-fuchsia-700 data-[color=fuchsia]:text-white
+          data-[color=gray]:bg-gray-700 data-[color=gray]:text-white
+          data-[color=green]:bg-green-700 data-[color=green]:text-white
+          data-[color=orange]:bg-orange-700 data-[color=orange]:text-white
+          data-[color=pink]:bg-pink-700 data-[color=pink]:text-white
+          data-[color=red]:bg-red-700 data-[color=red]:text-white
+          data-[color=stone]:bg-stone-700 data-[color=stone]:text-white
+          data-[color=teal]:bg-teal-700 data-[color=teal]:text-white
+          data-[color=violet]:bg-violet-700 data-[color=violet]:text-white
         `),
         className,
       ]
@@ -73,22 +92,25 @@ export function Badge<TElement extends ElementType = "a">({
         .join(" ")}
     >
       {dot && (
-        // The dot: the colour of the badge it sits in.
+        // The dot: a lighter shade of the badge it sits in.
         <span
           aria-hidden="true"
           data-slot="dot"
           data-color={color}
           className={cx(`
             size-2 shrink-0 rounded-full
-            data-[color=amber]:bg-amber-500
-            data-[color=blue]:bg-blue-500
-            data-[color=fuchsia]:bg-fuchsia-500
-            data-[color=gray]:bg-gray-500
-            data-[color=green]:bg-green-500
-            data-[color=pink]:bg-pink-500
-            data-[color=red]:bg-red-500
-            data-[color=teal]:bg-teal-500
-            data-[color=violet]:bg-violet-500
+            data-[color=amber]:bg-amber-200
+            data-[color=blue]:bg-blue-200
+            data-[color=emerald]:bg-emerald-200
+            data-[color=fuchsia]:bg-fuchsia-200
+            data-[color=gray]:bg-gray-200
+            data-[color=green]:bg-green-200
+            data-[color=orange]:bg-orange-200
+            data-[color=pink]:bg-pink-200
+            data-[color=red]:bg-red-200
+            data-[color=stone]:bg-stone-200
+            data-[color=teal]:bg-teal-200
+            data-[color=violet]:bg-violet-200
           `)}
         />
       )}

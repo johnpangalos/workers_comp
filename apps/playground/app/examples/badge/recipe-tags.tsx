@@ -6,6 +6,9 @@ const ingredients: [label: string, color: BadgeColor, id: string][] = [
   ["Roasted broccoli · ½", "green", "roasted-broccoli"],
   ["Green herb sauce", "teal", "green-herb-sauce"],
   ["Pickled onion", "pink", "pickled-onion"],
+  ["Toasted almonds", "orange", "toasted-almonds"],
+  ["Charred lemon", "emerald", "charred-lemon"],
+  ["Sourdough crumb", "stone", "sourdough-crumb"],
 ];
 
 export default function RecipeTags() {

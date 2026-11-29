@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectPageToMatchFigma, loadFigmaPage, skip, waitForInter, type FigmaPageBox } from "./figma";
+import { expectPageToMatchFigma, loadFigmaPage, skip, waitForFonts, type FigmaPageBox } from "./figma";
 
 // Figma's "Tabs (dark)" frame: the Tabs and a row of three single tabs, under data-theme="dark" on
 // the figma page. Every key of the export is located and measured; the focus ring is the focused
@@ -20,7 +20,7 @@ test("Tabs (dark): every node of the frame matches Figma, and the focus ring is 
 }) => {
   await page.goto("/tabs/figma");
   await page.addStyleTag({ content: "* { transition: none !important; }" });
-  await waitForInter(page);
+  await waitForFonts(page);
   await waitForSerif(page);
 
   // The states, put the way a person reaches them: the focus tab by keyboard, the hover tab by mouse.

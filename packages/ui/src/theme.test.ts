@@ -32,6 +32,7 @@ const { textStyles, effectStyles, ...collections } = JSON.parse(tokens) as {
       // Absent from a snapshot exported before these were recorded; null where the font has no weight word.
       weight?: number | null;
       letterSpacing?: number;
+      textDecoration?: string;
     }
   >;
   effectStyles: Record<string, Effect[]>;
@@ -60,14 +61,18 @@ const modeBlocks = [...ourTheme.matchAll(/\/\* mode: (\w+) \*\/\s*[^{]+\{([^}]*)
   }),
 );
 
-// A text style's name is `[<family>/]<size>/<weight>`: "mono/text-xs/medium" is the utilities
-// `font-mono text-xs font-medium`, and a name with no family ("text-sm/semibold") is `font-sans`.
+// A text style's name is `[<family>/]<size>/<weight>[/<decoration>]`: "mono/text-xs/medium" is the
+// utilities `font-mono text-xs font-medium`, a name with no family ("text-sm/semibold") is
+// `font-sans`, and "serif/text-base/bold/underline" adds `underline`.
+const DECORATIONS = ["underline", "line-through"];
 const textStyleName = (name: string) => {
   const parts = name.split("/");
+  let decoration = "none";
+  if (DECORATIONS.includes(parts.at(-1)!)) decoration = parts.pop()!;
   let family = "sans";
   if (parts.length === 3) family = parts.shift()!;
   const [size = "", weight = ""] = parts;
-  return { family, size, weight };
+  return { family, size, weight, decoration };
 };
 
 const px = (value: string) => {
@@ -198,7 +203,11 @@ describe("Figma styles", () => {
   // theme's font weight of the style's name; letter spacing is the theme's tracking for the size
   // (a theme without one has none), in pixels.
   it.each(Object.entries(textStyles))("%s has the theme's weight and letter spacing", (name, style) => {
-    const { size, weight } = textStyleName(name);
+    const { size, weight, decoration } = textStyleName(name);
+    // The decoration the name says, and none where it says none.
+    if (style.textDecoration !== undefined) {
+      expect(style.textDecoration, `${name} decoration`).toBe(decoration);
+    }
     if (typeof style.weight === "number") {
       expect(Number(theme.get(`--font-weight-${weight}`)), `${name} weight`).toBe(style.weight);
     }

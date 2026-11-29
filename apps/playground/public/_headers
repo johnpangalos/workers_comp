@@ -1,0 +1,5 @@
+# Cloudflare's default for static assets is `max-age=0, must-revalidate`, so every visit asked
+# again for each font before using it, and the text flashed in a fallback meanwhile. Vite names
+# everything under /assets/ by its content hash, so a file there never changes: cache it for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

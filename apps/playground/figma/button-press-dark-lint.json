@@ -1,0 +1,18 @@
+{
+  "file": "5OcRRw5a7qZGsgC43FjCp9",
+  "node": "I249:1024;249:771 I249:1037;249:773 I249:1050;249:775 I249:1063;249:777",
+  "findings": [
+    {"variant":"press","layer":"","node":"I249:1024;249:771","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"press","layer":"","node":"I249:1024;249:771","rule":"raw-number","field":"width","value":84},
+    {"variant":"press","layer":"","node":"I249:1024;249:771","rule":"raw-number","field":"height","value":40},
+    {"variant":"press","layer":"","node":"I249:1037;249:773","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"press","layer":"","node":"I249:1037;249:773","rule":"raw-number","field":"width","value":84},
+    {"variant":"press","layer":"","node":"I249:1037;249:773","rule":"raw-number","field":"height","value":40},
+    {"variant":"press","layer":"","node":"I249:1050;249:775","rule":"raw-number","field":"width","value":72},
+    {"variant":"press","layer":"","node":"I249:1050;249:775","rule":"raw-number","field":"height","value":40},
+    {"variant":"press","layer":"","node":"I249:1063;249:777","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"press","layer":"","node":"I249:1063;249:777","rule":"raw-number","field":"width","value":84},
+    {"variant":"press","layer":"","node":"I249:1063;249:777","rule":"raw-number","field":"height","value":40}
+  ],
+  "hash": "100a4411"
+}

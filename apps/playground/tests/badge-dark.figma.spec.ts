@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { expectPageToMatchFigma, loadFigmaPage, waitForInter } from "./figma";
+import { expectPageToMatchFigma, loadFigmaPage, waitForFonts } from "./figma";
 
 // The Figma "Badge / dark" frame: the five statuses in dark mode, as a page. The page is rendered
 // with the system in dark mode, so the theme's dark tokens apply, as they do in Figma's dark mode.
@@ -8,7 +8,7 @@ const nodes = loadFigmaPage(new URL("../figma/badge-dark.json", import.meta.url)
 test("Badge / dark", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/badge/figma-dark");
-  await waitForInter(page);
+  await waitForFonts(page);
   await page.evaluate(() => document.fonts.load("500 12px 'Fira Code'"));
 
   const frame = page.locator('[data-figma-frame="badge-dark"]');

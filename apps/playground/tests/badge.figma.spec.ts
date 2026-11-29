@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { expectToMatchFigma, loadFigmaNodes, waitForInter } from "./figma";
+import { expectToMatchFigma, loadFigmaNodes, waitForFonts } from "./figma";
 
 // Every entry of the Figma "Badge" component set against the rendered Badge: the values each is
 // drawn with, exactly. A `> swatch` entry is measured on the swatch inside the matching badge.
@@ -12,8 +12,8 @@ for (const [name, node] of Object.entries(variants)) {
 
   test(name, async ({ page }) => {
     await page.goto("/badge/figma");
-    await waitForInter(page);
-    await page.evaluate(() => document.fonts.load("500 12px 'Fira Code'"));
+    await page.addStyleTag({ content: "* { transition: none !important; }" });
+    await waitForFonts(page);
 
     // The span badge for default; the link badge for focus, which takes keyboard focus the way a
     // person gives it.

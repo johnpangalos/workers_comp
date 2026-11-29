@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { waitForInter } from "./figma";
+import { waitForFonts } from "./figma";
 
 // A native checkbox, radio and select inside a TabPanel keep the browser's appearance and a size:
 // the components' reset (preflight) reaches an element's own controls, not these.
 test("native controls inside a TabPanel keep their browser appearance and size", async ({ page }) => {
   await page.goto("/tabs/native-controls");
-  await waitForInter(page);
+  await waitForFonts(page);
 
   const controls = [
     page.getByRole("checkbox", { name: "Email me" }),

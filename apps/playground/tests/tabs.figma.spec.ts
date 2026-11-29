@@ -1,5 +1,5 @@
 import { expect, test, type Locator } from "@playwright/test";
-import { expectToMatchFigma, loadFigmaNodes, waitForInter } from "./figma";
+import { expectToMatchFigma, loadFigmaNodes, waitForFonts } from "./figma";
 
 // Every entry of the Figma "Tabs" node set (Tab, TabList, TabPanel and Tabs) against the rendered
 // tabs on the figma page: the values each is drawn with, exactly. A `> child` entry is the child
@@ -21,7 +21,7 @@ for (const [name, node] of Object.entries(variants)) {
   test(name, async ({ page }) => {
     await page.goto("/tabs/figma");
     await page.addStyleTag({ content: "* { transition: none !important; }" });
-    await waitForInter(page);
+    await waitForFonts(page);
 
     const tablist = page.locator('[data-figma="tablist"] [role="tablist"]');
     const tabsRoot = page.locator('[data-figma="tabs"] > [data-slot="tabs"]');

@@ -77,7 +77,7 @@ wrong, say so and leave the code matching Figma.
 | Effect style `shadow-md` | `shadow-md` |
 | Auto layout | Flexbox: direction, `gap-*`, `p-*`, alignment; hug is the default, fill is `flex-1` or `w-full`. |
 | Component | The component of the same name from `@workers-comp/ui`. Never rebuild its markup. |
-| Component property `variant=outline` | The prop of the same name and value: `variant="outline"`. |
+| Component property `variant=outlined` | The prop of the same name and value: `variant="outlined"`. |
 | `state` variant (hover, active, focus, disabled) | Not a prop. comp0's `data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`. |
 | Text property (`Label`) | `children` |
 

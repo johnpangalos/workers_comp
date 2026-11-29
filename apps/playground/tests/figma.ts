@@ -10,9 +10,16 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
  * critical-CSS stylesheet and, on hydration, swaps it for Vite's `<style>` tags. Each declares
  * the `@font-face` rules again, and a face declared after the load starts unloaded, so the text
  * falls back until it loads. Once the critical CSS is gone the page has its final faces.
+ *
+ * The "without preflight" project takes the preflight out first, likely for the same reason:
+ * deleting a rule from a stylesheet makes the browser declare that sheet's `@font-face` rules
+ * again, unloaded, so a face loaded before it could still be loading when the test measured (a
+ * focused label read a few px wide, in the fallback's metrics, as `font-display: block` lays it
+ * out meanwhile).
  */
 export async function waitForFonts(page: Page) {
   await page.waitForFunction(() => !document.querySelector("[data-react-router-critical-css]"));
+  if (test.info().project.name === "without preflight") await removePreflight(page);
   await page.evaluate(async () => {
     // Each is a variable face (Inter 100 to 900, Crimson Pro and Fira Code from Fontsource), so
     // any weight loads it; the sample text is Latin, the subset the designs draw with.
@@ -23,7 +30,6 @@ export async function waitForFonts(page: Page) {
     ]);
     await document.fonts.ready;
   });
-  if (test.info().project.name === "without preflight") await removePreflight(page);
 }
 
 /**

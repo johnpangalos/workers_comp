@@ -3,7 +3,6 @@ import {
   Button,
   Card,
   CardCode,
-  CardContent,
   CardDate,
   CardDescription,
   CardDetail,
@@ -12,9 +11,20 @@ import {
   CardHeader,
   CardMeta,
   CardTitle,
+  type BadgeStatus,
 } from "@workers-comp/ui";
 
-const posts = [
+const posts: {
+  title: string;
+  code: string;
+  date: string;
+  dateLabel: string;
+  description: string;
+  adjuster: string;
+  employer: string;
+  status: BadgeStatus;
+  selected: boolean;
+}[] = [
   {
     title: "lower.back.strain",
     code: "WC-2026-0412",
@@ -23,6 +33,7 @@ const posts = [
     description: "Lifting a box off the bottom shelf. Light duty for two weeks.",
     adjuster: "R. Okafor",
     employer: "Northgate Print Supply",
+    status: "open",
     selected: true,
   },
   {
@@ -33,6 +44,7 @@ const posts = [
     description: "Rotator cuff strain from overhead shelving. Physio twice a week.",
     adjuster: "T. Lindqvist",
     employer: "Harbor Freight Lines",
+    status: "on-hold",
     selected: false,
   },
   {
@@ -43,6 +55,7 @@ const posts = [
     description: "Cut on a box cutter. Closed after one visit, with no lost time.",
     adjuster: "M. Adeyemi",
     employer: "Northgate Print Supply",
+    status: "closed",
     selected: false,
   },
 ];
@@ -57,7 +70,7 @@ export default function PostList() {
           <Card selected={post.selected} aria-current={post.selected || undefined}>
             <CardHeader>
               <CardMeta>
-                <Badge dot={false}>open</Badge>
+                <Badge status={post.status}>{post.status.replace("-", ".")}</Badge>
                 <CardCode>{post.code}</CardCode>
               </CardMeta>
               <CardTitle as="h2">{post.title}</CardTitle>
@@ -68,11 +81,8 @@ export default function PostList() {
               <CardDetail term="adjuster">{post.adjuster}</CardDetail>
               <CardDetail term="employer">{post.employer}</CardDetail>
             </CardDetails>
-            <CardContent>Seen at the clinic the same day.</CardContent>
             <CardFooter>
-              <Button variant="text" size="sm">
-                Go to claim
-              </Button>
+              <Button variant="text">Go to claim</Button>
             </CardFooter>
           </Card>
         </li>

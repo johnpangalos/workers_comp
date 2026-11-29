@@ -22,7 +22,7 @@ import {
 function Meta() {
   return (
     <CardMeta>
-      <Badge dot={false}>open</Badge>
+      <Badge status="open">open</Badge>
       <CardCode>WC-2026-0412</CardCode>
     </CardMeta>
   );

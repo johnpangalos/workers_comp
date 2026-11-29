@@ -117,5 +117,33 @@
     "layer": "",
     "field": "strokeWeight",
     "reason": "The Card's 2px edge (the 2px ink top, and the selected Card's 2px brand edge) is Tailwind's border-2, a bare width: Tailwind's theme has no variable for border widths beyond the default 1px (border-width/default), so there is none in Figma to bind it to. The export still records the 2px, and expectToMatchFigma compares it with the rendered border widths."
+  },
+  {
+    "node": "36:112",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "strokeWeight",
+    "reason": "The focus ring is drawn in code with CSS outline (outline-2, a bare 2px width, dotted). Tailwind's theme has no variable for outline widths, so there is none in Figma to bind it to; the export still records the 2px, and expectToMatchFigma compares it with the rendered outline-width and style."
+  },
+  {
+    "node": "36:112",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "width",
+    "reason": "The focus ring's size follows the badge through its stretch constraints (5px outside each edge), so it can't be a variable: it differs per label. In code it is the outline's offset (outline-offset-3) around the badge's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "36:112",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "height",
+    "reason": "The focus ring's size follows the badge through its stretch constraints (5px outside each edge), so it can't be a variable: it differs per label. In code it is the outline's offset (outline-offset-3) around the badge's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "36:112",
+    "rule": "raw-color",
+    "layer": "swatch",
+    "field": "fills",
+    "reason": "The on.hold swatch's 120° hazard stripes are a tiled image (the Alert page's Stripes component) over a solid bound to `hazard`: Figma can't draw repeating stripes from variables. The solid is measured as the swatch's fill; in code the stripes are the theme's `stripes-hazard-ink stripe-0.75` utilities, the same ones the Alert uses, and aren't measured."
   }
 ]

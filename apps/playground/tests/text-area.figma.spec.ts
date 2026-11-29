@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectToMatchFigma, loadFigmaNodes, waitForInter } from "./figma";
+import { expectToMatchFigma, loadFigmaNodes, waitForFonts } from "./figma";
 
 // Every entry of the Figma "TextArea" component set against the rendered TextArea on the figma page:
 // the values each is drawn with, exactly. "state=…, invalid=…" is the field (the column of label,
@@ -15,7 +15,7 @@ for (const [name, node] of Object.entries(variants)) {
   test(name, async ({ page }) => {
     await page.goto("/text-area/figma");
     await page.addStyleTag({ content: "* { transition: none !important; }" });
-    await waitForInter(page);
+    await waitForFonts(page);
 
     const field = page.locator(`[data-figma="${state}-${invalid}"] > div`);
     const textarea = field.getByRole("textbox");
@@ -56,7 +56,7 @@ test("TextArea: the placeholder is drawn in Figma's text colour, and typed text 
 }) => {
   await page.goto("/text-area/figma");
   await page.addStyleTag({ content: "* { transition: none !important; }" });
-  await waitForInter(page);
+  await waitForFonts(page);
   // Any CSS colour (oklch included) → "#rrggbb", as tests/figma.ts reads them.
   const colorOf = (state: string, pseudo: string | null) =>
     page.locator(`[data-figma="${state}-false"] textarea`).evaluate((el, pseudo) => {

@@ -3,7 +3,7 @@
 // the source. Returns the text of a lint file (apps/playground/figma/<name>-lint.json). Read-only.
 //
 // It takes the same ids as the export (export-node): component sets, whose variants it lints, and
-// components and frames, each linted as a variant of its own. An id inside another of the ids is
+// components, instances and frames, each linted as a variant of its own. An id inside another of the ids is
 // covered by it. With several ids, a set's variants are named `<set name>/<variant>`, as in the
 // export.
 //
@@ -39,8 +39,11 @@ async function lintNode(...nodeIds) {
     if (nodeIds.length > 1) prefix = `${node.name}/`;
     if (node.type === "COMPONENT_SET") {
       roots.push(node.children.map((variant) => [{ name: prefix + variant.name }, variant]));
-    } else if (node.type === "COMPONENT" || node.type === "FRAME") roots.push([[{ name: node.name }, node]]);
-    else throw new Error(`${nodeId} is not a component set, component or frame`);
+    } else if (node.type === "COMPONENT" || node.type === "FRAME" || node.type === "INSTANCE") {
+      // An instance (a component shown in another mode, as the dark exports are) is linted for its
+      // own overrides; its layers are its component's, linted with the component.
+      roots.push([[{ name: node.name }, node]]);
+    } else throw new Error(`${nodeId} is not a component set, component, instance or frame`);
   }
 
   const findings = [];
@@ -121,7 +124,7 @@ async function lintNode(...nodeIds) {
       textLinks.set(layer, links);
     }
     if (node.type === "FRAME" && node.detachedInfo) add(variant, layer, node, "detached", "", node.name);
-    if (node.type === "INSTANCE" || !("children" in node)) return;
+    if ((layer !== "" && node.type === "INSTANCE") || !("children" in node)) return;
     for (const child of node.children) lintLayer(variant, [layer, child.name].filter(Boolean).join(" > "), child);
   }
 

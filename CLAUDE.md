@@ -93,6 +93,8 @@ Components so far:
 | TextField | `98:232` | `TextField` from `@workers-comp/ui` (`packages/ui/src/text-field/text-field.tsx`); Figma's text properties `label`, `placeholder`, `value`, `description`, `errorMessage` are the props of the same name |
 | TextArea | `98:133` | `TextArea` from `@workers-comp/ui` (`packages/ui/src/text-area/text-area.tsx`) |
 | Alert | `98:250` | `Alert` from `@workers-comp/ui` (`packages/ui/src/alert/alert.tsx`); Figma's Title text property is `title`, its Description is `children` |
+| Link | `237:10` | `Link` from `@workers-comp/ui` (`packages/ui/src/link/link.tsx`); Figma's `external` property is the `external` prop, its Label is `children` |
+| Tooltip | `249:210` | `Tooltip` from `@workers-comp/ui` (`packages/ui/src/tooltip/tooltip.tsx`); Figma's Tooltip is the tip, its text property `content` is the `content` prop; TooltipTrigger `249:218` is the trigger, its Label is `children` |
 
 Rules:
 

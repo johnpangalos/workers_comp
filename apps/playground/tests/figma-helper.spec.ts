@@ -50,6 +50,8 @@ const PAGE = `<!doctype html>
   <p id="centred" style="width: 120px; height: 40px; margin: 0; text-align: center; font-family: Inter, sans-serif; font-size: 14px; font-weight: 400; line-height: 20px; color: #333333;">Some words that wrap onto more than one line of this text</p>
   <div id="inherited" style="width: 160px; height: 36px; padding: 8px 16px; border-radius: 6px; background: #a800b7; color: #ffffff; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; line-height: 20px; letter-spacing: 0.5px; text-transform: uppercase; text-decoration: underline;"><span>Save</span></div>
   <p id="under-p" style="margin: 0; width: 120px; text-decoration: underline; font-family: Inter, sans-serif; font-size: 14px; font-weight: 400; line-height: 20px; color: #333333;"><span id="under-span" style="display: block; width: 120px; height: 20px;">Save</span></p>
+  <div id="clear-underline" style="width: 160px; height: 36px; padding: 8px 16px; border-radius: 6px; background: #a800b7; color: #ffffff; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; line-height: 20px; letter-spacing: 0.5px; text-transform: uppercase; text-decoration: underline; text-decoration-color: transparent;"><span>Save</span></div>
+  <p id="clear-under-p" style="margin: 0; width: 120px; text-decoration: underline; text-decoration-color: transparent; font-family: Inter, sans-serif; font-size: 14px; font-weight: 400; line-height: 20px; color: #333333;"><span id="clear-under-span" style="display: block; width: 120px; height: 20px;">Save</span></p>
   <div id="wrap-row" style="display: flex; flex-wrap: wrap; width: 200px; height: 80px;"><div id="wrap-full" style="width: 100%; height: 30px;"></div><div style="width: 50px; height: 30px;"></div></div>
 </body>
 </html>`;
@@ -738,6 +740,36 @@ test.describe("the browser helper", () => {
     test.fail();
     await open(page);
     await expectTextToMatchFigma(page.locator("#under-span"), { ...underlinedText, textDecoration: "none" });
+  });
+
+  test("a label whose underline is fully transparent is not underlined", async ({ page }) => {
+    await open(page);
+    await expectToMatchFigma(page.locator("#clear-underline"), {
+      ...inherited,
+      label: { ...inherited.label!, textDecoration: "none" },
+    });
+  });
+
+  test("#clear-underline: a label whose underline is transparent fails against an underline", async ({
+    page,
+  }) => {
+    test.fail();
+    await open(page);
+    await expectToMatchFigma(page.locator("#clear-underline"), inherited);
+  });
+
+  test("a text whose underline, on its parent, is fully transparent is not underlined", async ({ page }) => {
+    await open(page);
+    await expectTextToMatchFigma(page.locator("#clear-under-span"), {
+      ...underlinedText,
+      textDecoration: "none",
+    });
+  });
+
+  test("a text whose underline is transparent fails against an underline", async ({ page }) => {
+    test.fail();
+    await open(page);
+    await expectTextToMatchFigma(page.locator("#clear-under-span"), underlinedText);
   });
 
   test("the same node, not a root, is fill-checked and fails", async ({ page }) => {

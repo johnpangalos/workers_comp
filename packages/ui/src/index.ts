@@ -2,6 +2,7 @@ export { Alert, type AlertProps, type AlertTone } from "./alert/alert";
 export { Badge, type BadgeColor, type BadgeProps } from "./badge/badge";
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from "./button/button";
 export { Chip, type ChipProps } from "./chip/chip";
+export { Link, type LinkProps } from "./link/link";
 export {
   Select,
   type SelectItem,
@@ -21,4 +22,5 @@ export {
 } from "./tabs/tabs";
 export { TextArea, type TextAreaProps } from "./text-area/text-area";
 export { TextField, type TextFieldProps } from "./text-field/text-field";
+export { Tooltip, type TooltipProps } from "./tooltip/tooltip";
 export { bindClassNames, type ClassValue } from "./class-names";

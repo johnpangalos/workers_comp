@@ -85,7 +85,10 @@ plain CSS) with a React Router 8 playground, in a pnpm workspace. Figma-driven.
   Smart Animate reaction in Figma, exported with `apps/playground/figma/export-motion.js` (run
   through `use_figma`) to `apps/playground/figma/<name>-motion.json`, and a spec that checks the
   CSS transition's duration and curve against it (`chip.motion.spec.ts`). Pick a curve Tailwind
-  has (`ease-in-out` is cubic-bezier(0.4, 0, 0.2, 1)), so the code stays on theme utilities.
+  has (`ease-in-out` is cubic-bezier(0.4, 0, 0.2, 1)), so the code stays on theme utilities. A
+  spring (export-motion records its mass, stiffness and damping) is a `linear()` easing token in
+  `theme.css`, sampled from the spring's analytic solution over Figma's duration, and its spec
+  recomputes the spring and checks the points (`--ease-spring`, `button.motion.spec.ts`).
 - Measure: `pnpm test:figma`, specs in `apps/playground/tests/` calling `expectToMatchFigma`.
   `figma-tokens.spec.ts` checks every export's `tokens` against `figma-tokens.json`, and
   `figma-helper.spec.ts` tests the measuring helper itself.
@@ -93,8 +96,11 @@ plain CSS) with a React Router 8 playground, in a pnpm workspace. Figma-driven.
   back. Each component is its own `use_figma` call, because a result over 48KB is refused.
 - Page: `apps/playground/app/examples/<component>/figma.tsx`, served at
   `/<component>/figma` by `pnpm playground`.
-- Can't be measured: a focus ring Figma draws as a separate rectangle, and positions across text-hugging siblings, whose fractions of a pixel add up, so a
-  container's width is compared only when it holds one of them.
+- A focus ring Figma draws as a separate, even, stroke-only frame around the box is measured as
+  the box's CSS `outline` (width, offset, colour). Any other absolutely positioned child is listed
+  in `unmeasured`, and the helper fails on it.
+- Can't be measured: positions across text-hugging siblings, whose fractions of a pixel add up,
+  so a container's width is compared only when it holds one of them.
   Widths that hug text are allowed under 1px of difference.
 - Measured exactly, though they look like exceptions: a label's x is where its text starts (after
   a leading dot or icon, not the padding), and radii are clamped to half the box on both sides,

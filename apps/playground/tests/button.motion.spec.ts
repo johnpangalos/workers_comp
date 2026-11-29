@@ -167,8 +167,14 @@ for (const [name, motion] of Object.entries(transitions)) {
     // a browser draws it), and never 0. A radius that starts far past half the box (rounded-full)
     // shows a pill, then square corners where the overshoot goes below 0, then a pill again.
     const nodes = loadFigmaNodes(new URL(`../figma/button-${from!.variant}.json`, import.meta.url));
-    const rest = nodes[name.split(" -> ")[0]!]!.radius;
-    const pressed = nodes[name.split(" -> ")[1]!]!.radius;
+    // The Button's corners are all the same, so each export has one radius for them.
+    const radiusOf = (key: string) => {
+      const radius = nodes[key]!.radius;
+      if (typeof radius !== "number") throw new Error(`${key}'s corners differ: ${JSON.stringify(radius)}`);
+      return radius;
+    };
+    const rest = radiusOf(name.split(" -> ")[0]!);
+    const pressed = radiusOf(name.split(" -> ")[1]!);
     const samples = await button.evaluate((el, ms) => {
       const corners = el
         .getAnimations()

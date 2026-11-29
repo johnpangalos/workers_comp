@@ -29,7 +29,7 @@ export default function InProse() {
           <Tooltip id="form" content="The person who saw it happen.">
             witness
           </Tooltip>{" "}
-          <button type="submit" className="border border-ink px-2 font-sans text-sm">
+          <button type="submit" className="border border-ink px-3 py-0.5 font-sans text-sm sm:px-2 sm:py-0">
             File
           </button>
         </p>

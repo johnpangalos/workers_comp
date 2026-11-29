@@ -8,7 +8,7 @@ export default function AccountSettings() {
   const [section, setSection] = useState("profile");
 
   return (
-    <div className="min-h-screen bg-gray-50 p-12">
+    <div className="min-h-screen bg-gray-50 p-4 sm:p-12">
       <div className="mx-auto max-w-lg rounded-lg bg-white p-6 shadow-sm ring-1 ring-gray-200">
         <h1 className="text-base font-semibold text-gray-900">Account</h1>
         <p className="mt-1 text-sm text-gray-500">Showing: {section}</p>

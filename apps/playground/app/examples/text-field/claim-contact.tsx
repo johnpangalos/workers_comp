@@ -24,7 +24,7 @@ export default function ClaimContact() {
   }
 
   return (
-    <div className="flex min-h-screen items-start justify-center bg-gray-50 p-12">
+    <div className="flex min-h-screen items-start justify-center bg-gray-50 p-4 sm:p-12">
       <form
         noValidate
         onSubmit={submit}

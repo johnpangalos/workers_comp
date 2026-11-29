@@ -31,7 +31,7 @@ export default function ClaimForm() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-12">
+    <div className="min-h-screen bg-gray-50 p-4 sm:p-12">
       <form
         noValidate
         onSubmit={submit}
@@ -54,8 +54,9 @@ export default function ClaimForm() {
             setMissing(false);
           }}
           items={bodyParts}
+          className="w-full sm:w-80"
         />
-        <Select name="injury" label="Kind of injury" defaultValue="strain">
+        <Select name="injury" label="Kind of injury" defaultValue="strain" className="w-full sm:w-80">
           <SelectOption value="strain">Strain or sprain</SelectOption>
           <SelectOption value="cut">Cut or puncture</SelectOption>
           <SelectOption value="fracture">Fracture</SelectOption>
@@ -70,14 +71,15 @@ export default function ClaimForm() {
           description="Set by your employer."
           defaultValue="day"
           disabled
+          className="w-full sm:w-80"
           items={[
             { value: "day", label: "Day (7am to 3pm)" },
             { value: "swing", label: "Swing (3pm to 11pm)" },
           ]}
         />
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <Button type="submit">Continue</Button>
-          {submitted && <p className="text-sm text-gray-600">Submitted: {submitted}</p>}
+          {submitted && <p className="text-sm wrap-anywhere text-gray-600">Submitted: {submitted}</p>}
         </div>
       </form>
     </div>

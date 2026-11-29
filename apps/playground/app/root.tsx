@@ -3,6 +3,7 @@ import firaCode from "@fontsource-variable/fira-code/files/fira-code-latin-wght-
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, type LinksFunction } from "react-router";
 import inter from "inter-ui/Inter (web)/Inter-roman.var.woff2?url";
 import { KeyDisplay } from "./key-display";
+import { ThemeToggle, themeScript } from "./theme-toggle";
 import "./styles.css";
 
 // The playground is a single-page app: its HTML has no text, so the browser only asks for a font
@@ -26,6 +27,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Workers Comp playground</title>
+        {/* The colour mode an example page was left in, put on <html> before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="icon" href="data:," />
         <Meta />
         <Links />
@@ -48,6 +51,7 @@ export default function App() {
   return (
     <>
       <Outlet />
+      <ThemeToggle />
       <KeyDisplay />
     </>
   );

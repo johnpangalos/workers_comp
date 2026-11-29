@@ -1,4 +1,4 @@
-export { Alert, type AlertProps, type AlertTone } from "./alert/alert";
+export { Alert, type AlertProps, type AlertTone, type AlertVariant } from "./alert/alert";
 export { Badge, type BadgeColor, type BadgeProps } from "./badge/badge";
 export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from "./button/button";
 export { Chip, type ChipProps } from "./chip/chip";

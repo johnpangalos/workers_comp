@@ -165,3 +165,22 @@
     --wc-hazard-warn: --theme(--color-orange-500 inline);
   }
 }
+
+/*
+ * Figma's stripes: the Footnote style's 120° hazard stripes (the blog's "NERD ALERT" banner). Figma draws
+ * them as a pattern fill (the "Stripes" tile on the Alert page) over a solid fill, so in code they
+ * are a background image over `bg-*`: `bg-hazard stripes-hazard-ink stripe-1.5` is yellow with
+ * gray bands, each band 6px (`--spacing` × 1.5) wide, at 120°. `stripes-<colour>` takes any theme
+ * colour, `stripe-<n>` any spacing step (the band, half a period).
+ */
+@utility stripes-* {
+  background-image: repeating-linear-gradient(
+    120deg,
+    transparent 0 var(--wc-stripe),
+    --value(--color-*) 0 calc(var(--wc-stripe) * 2)
+  );
+}
+
+@utility stripe-* {
+  --wc-stripe: --spacing(--value(number));
+}

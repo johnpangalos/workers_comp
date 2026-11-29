@@ -6,7 +6,7 @@ import {
   loadFigmaExport,
   loadFigmaNodes,
   nodesOf,
-  waitForInter,
+  waitForFonts,
 } from "./figma";
 
 // The Alert's Figma export (node 98:250, "Footnote"), measured on /alert/figma: the component
@@ -34,7 +34,7 @@ async function loadFonts(page: Page) {
 
 async function open(page: Page) {
   await page.goto("/alert/figma");
-  await waitForInter(page);
+  await waitForFonts(page);
   await loadFonts(page);
 }
 

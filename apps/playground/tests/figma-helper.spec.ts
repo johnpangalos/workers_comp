@@ -34,7 +34,10 @@ const PAGE = `<!doctype html>
   <div id="tinted" style="width: 200px; height: 120px; min-width: 100px; max-width: 300px; min-height: 40px; opacity: 0.5; background: rgba(168, 0, 183, 0.5); border: solid #111111; border-width: 1px 2px 3px 4px; border-radius: 4px 8px 12px 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), inset 0 0 0 2px #ff0000, 0 0 0 3px #00ff00;"></div>
   <div id="dashed" style="width: 120px; height: 40px; border: 2px dashed #222222;"></div>
   <div id="outlined" style="width: 120px; height: 40px; outline: 2px solid #0000ff; outline-offset: 0;"></div>
+  <div id="dotted" style="width: 120px; height: 40px; border-bottom: 2px dotted #222222;"></div>
+  <div id="ringed" style="width: 120px; height: 40px; outline: 2px dotted #0000ff; outline-offset: 3px;"></div>
   <div id="labelled" style="width: 160px; height: 36px; padding: 8px 16px; border-radius: 6px; background: #a800b7; color: #ffffff; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; line-height: 20px; letter-spacing: 0.5px; text-transform: uppercase;"><span style="text-decoration: underline;">Save</span></div>
+  <div id="centred-label" style="display: flex; align-items: center; width: 80px; height: 24px; padding: 0 8px; border: 1px solid #111111; color: #111111; font-family: Inter, sans-serif; font-size: 12px; font-weight: 500; line-height: 16px; white-space: nowrap;">open</div>
   <div id="small-caps" style="width: 160px; height: 36px; padding: 8px 16px; border-radius: 6px; background: #a800b7; color: #ffffff; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; line-height: 20px; font-variant-caps: small-caps; letter-spacing: normal;"><span>Save</span></div>
   <div id="placeholder" style="width: 120px; height: 40px; background: #ffffff; border-radius: 8px; box-shadow: 0 0 transparent, 0 2px 4px rgba(0, 0, 0, 0.2);"></div>
   <div id="flex" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; column-gap: 8px; row-gap: 6px; padding: 4px 8px; width: 200px; height: 60px;"><i style="width: 20px; height: 20px;"></i><i style="width: 30px; height: 10px;"></i><i style="width: 40px; height: 30px;"></i></div>
@@ -48,6 +51,9 @@ const PAGE = `<!doctype html>
   <p id="centred" style="width: 120px; height: 40px; margin: 0; text-align: center; font-family: Inter, sans-serif; font-size: 14px; font-weight: 400; line-height: 20px; color: #333333;">Some words that wrap onto more than one line of this text</p>
   <div id="inherited" style="width: 160px; height: 36px; padding: 8px 16px; border-radius: 6px; background: #a800b7; color: #ffffff; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; line-height: 20px; letter-spacing: 0.5px; text-transform: uppercase; text-decoration: underline;"><span>Save</span></div>
   <p id="under-p" style="margin: 0; width: 120px; text-decoration: underline; font-family: Inter, sans-serif; font-size: 14px; font-weight: 400; line-height: 20px; color: #333333;"><span id="under-span" style="display: block; width: 120px; height: 20px;">Save</span></p>
+  <div id="overlapped" style="display: flex; align-items: flex-start; width: 120px; height: 40px; border-bottom: 2px solid #222222;"><i style="width: 60px; height: 40px; margin-bottom: -2px;"></i><i style="width: 60px; height: 40px; margin-bottom: -2px;"></i></div>
+  <div id="short-reach" style="display: flex; flex-direction: column; width: 10px; height: 20px; border-bottom: 2px solid #222222;"><i style="height: 10px; margin-bottom: -2px;"></i><i style="height: 10px;"></i></div>
+  <div id="tall-sibling" style="display: flex; align-items: flex-start; width: 20px; height: 42px; border-bottom: 2px solid #222222;"><i style="width: 10px; height: 40px;"></i><i style="width: 10px; height: 20px; margin-bottom: -2px;"></i></div>
   <div id="wrap-row" style="display: flex; flex-wrap: wrap; width: 200px; height: 80px;"><div id="wrap-full" style="width: 100%; height: 30px;"></div><div style="width: 50px; height: 30px;"></div></div>
 </body>
 </html>`;
@@ -96,6 +102,19 @@ const dashed: FigmaNode = box(120, 40, {
   dashed: true,
 });
 
+// A dotted underline: every dash and gap of Figma's pattern is the stroke's width.
+const dotted: FigmaNode = box(120, 40, {
+  stroke: "#222222",
+  strokeWeight: [0, 0, 2, 0],
+  strokeAlign: "inside",
+  dotted: true,
+});
+
+// A dotted focus ring Figma draws as a separate frame, 3px out.
+const ringed: FigmaNode = box(120, 40, {
+  outline: { width: 2, offset: 3, color: "#0000ff", style: "dotted" },
+});
+
 const outlined: FigmaNode = box(120, 40, {
   stroke: "#0000ff",
   strokeWeight: 2,
@@ -117,6 +136,27 @@ const labelled: FigmaNode = box(160, 36, {
     letterSpacing: 0.5,
     textCase: "uppercase",
     textDecoration: "underline",
+    textAlign: "left",
+  },
+});
+
+// A fixed-height flex box with no vertical padding that centres its own text, as Figma's centred
+// auto layout does (the Footnote Badge): the label's line starts at 4, not at the padding.
+const centredLabel: FigmaNode = box(80, 24, {
+  stroke: "#111111",
+  strokeWeight: 1,
+  label: {
+    x: 9,
+    y: 4,
+    height: 16,
+    color: "#111111",
+    fontFamily: "Inter",
+    fontSize: 12,
+    fontWeight: 500,
+    lineHeight: 16,
+    letterSpacing: 0,
+    textCase: "none",
+    textDecoration: "none",
     textAlign: "left",
   },
 });
@@ -156,6 +196,14 @@ const flex: FigmaNode = box(200, 60, {
     wrap: true,
     rowGap: 6,
   },
+});
+
+// A row whose 2px underline lies over its children, outside the layout (a tab list's line).
+const overlapped: FigmaNode = box(120, 40, {
+  stroke: "#222222",
+  strokeWeight: [0, 0, 2, 0],
+  strokeAlign: "inside",
+  layout: { direction: "row", gap: 0, padding: [0, 0, 0, 0], strokesIncludedInLayout: false },
 });
 
 // The same box as `labelled`, its underline set on the box, not the text's own span.
@@ -289,7 +337,18 @@ test.describe("the loader", () => {
   });
 
   test("a format-2 node round-trips to the node it was written from", () => {
-    for (const node of [tinted, dashed, outlined, labelled, smallCaps, placeholder, flex, rootVariant]) {
+    for (const node of [
+      tinted,
+      dashed,
+      dotted,
+      ringed,
+      outlined,
+      labelled,
+      smallCaps,
+      placeholder,
+      flex,
+      rootVariant,
+    ]) {
       // Keyed "a", so a root: the loader marks it.
       expect(restored<FigmaNode>("a", node)).toEqual({ ...node, root: true });
     }
@@ -415,10 +474,14 @@ test.describe("the browser helper", () => {
     ["tinted", tinted],
     ["dashed", dashed],
     ["outlined", outlined],
+    ["dotted", dotted],
+    ["ringed", ringed],
     ["labelled", labelled],
     ["small-caps", smallCaps],
+    ["centred-label", centredLabel],
     ["placeholder", placeholder],
     ["flex", flex],
+    ["overlapped", overlapped],
   ];
   for (const [id, node] of fixtures) {
     for (const shape of ["old", "format 2"] as const) {
@@ -496,8 +559,43 @@ test.describe("the browser helper", () => {
     ["outlined", "strokeAlign", outlined, (node) => ({ ...node, strokeAlign: "inside" })],
     ["outlined", "stroke", outlined, (node) => ({ ...node, stroke: "#ff0000" })],
     ["outlined", "dashed", outlined, (node) => ({ ...node, dashed: true })],
+    ["outlined", "dotted", outlined, (node) => ({ ...node, dotted: true })],
+    [
+      "dotted",
+      "a dashed stroke",
+      dotted,
+      (node) => {
+        const copy = { ...node, dashed: true as const };
+        delete copy.dotted;
+        return copy;
+      },
+    ],
+    [
+      "dotted",
+      "a solid stroke",
+      dotted,
+      (node) => {
+        const copy = { ...node };
+        delete copy.dotted;
+        return copy;
+      },
+    ],
+    [
+      "ringed",
+      "a dashed ring",
+      ringed,
+      (node) => ({ ...node, outline: { ...node.outline!, style: "dashed" } }),
+    ],
+    [
+      "ringed",
+      "a solid ring",
+      ringed,
+      (node) => ({ ...node, outline: { width: 2, offset: 3, color: "#0000ff" } }),
+    ],
+    ["ringed", "ring offset", ringed, (node) => ({ ...node, outline: { ...node.outline!, offset: 2 } })],
     ["labelled", "label x", labelled, label({ x: 20 })],
     ["labelled", "label y", labelled, label({ y: 10 })],
+    ["centred-label", "label y at the padding, not centred", centredLabel, label({ y: 1 })],
     ["labelled", "label height", labelled, label({ height: 24 })],
     ["labelled", "label colour", labelled, label({ color: "#000000" })],
     ["labelled", "label fontSize", labelled, label({ fontSize: 16 })],
@@ -538,6 +636,40 @@ test.describe("the browser helper", () => {
     });
     await expectToMatchFigma(page.locator("#flex"), flex);
   });
+
+  test("#overlapped: children that sit above the line, not over it, fail", async ({ page }) => {
+    test.fail();
+    await open(page);
+    await page.locator("#overlapped > i").evaluateAll((els) => {
+      for (const el of els) (el as HTMLElement).style.marginBottom = "0";
+    });
+    await page.locator("#overlapped").evaluate((el) => {
+      el.style.height = "42px";
+    });
+    await expectToMatchFigma(page.locator("#overlapped"), { ...overlapped, height: 42 });
+  });
+
+  // A negative margin counts only where a child's box reaches past the content edge: here one child
+  // has it, but another ends the content above the line, so Figma's padding would be 2, not 0.
+  for (const [id, direction, width, height] of [
+    ["short-reach", "column", 10, 20],
+    ["tall-sibling", "row", 20, 42],
+  ] as const) {
+    test(`#${id}: a negative margin that doesn't reach the line fails`, async ({ page }) => {
+      test.fail();
+      await open(page);
+      await expectToMatchFigma(
+        page.locator(`#${id}`),
+        box(width, height, {
+          stroke: "#222222",
+          strokeWeight: [0, 0, 2, 0],
+          strokeAlign: "inside",
+          layout: { direction, gap: 0, padding: [0, 0, 0, 0], strokesIncludedInLayout: false },
+        }),
+        { sizing: false },
+      );
+    });
+  }
 
   const textPerturbations: [field: string, change: (node: FigmaText) => FigmaText][] = [
     ["textAlign", (node) => ({ ...node, textAlign: "left" })],

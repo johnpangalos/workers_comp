@@ -1,5 +1,5 @@
 import { test, type Locator, type Page } from "@playwright/test";
-import { expectPageToMatchFigma, loadFigmaPage, waitForInter } from "./figma";
+import { expectPageToMatchFigma, loadFigmaPage, waitForFonts } from "./figma";
 
 // The Alert's "Alert (dark)" frame (node 249:523): the eight alerts on the dark page, the four
 // inline and the four banners, each measured with its parts. The page is in the dark colour
@@ -49,7 +49,7 @@ function locateAll(page: Page): Record<string, Locator> {
 test("Alert (dark)", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/alert/figma");
-  await waitForInter(page);
+  await waitForFonts(page);
   await loadFonts(page);
   await expectPageToMatchFigma(nodes, locateAll(page));
 });

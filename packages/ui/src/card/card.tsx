@@ -122,9 +122,12 @@ export function CardTitle<TElement extends ElementType = "h3">({
   );
 }
 
-export type CardDateProps = ComponentProps<"time">;
+export type CardDateProps = ComponentProps<"time"> & {
+  /** The machine-readable date, e.g. `2026-10-14`. */
+  dateTime: string;
+};
 
-/** The post's date: a `time` element, so `dateTime` passes through. */
+/** The post's date: a `time` element, with the machine-readable `dateTime` it requires. */
 export function CardDate({ className, ...props }: CardDateProps) {
   return (
     <time

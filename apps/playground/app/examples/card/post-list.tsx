@@ -64,7 +64,7 @@ const posts: {
 // the selected post marked for assistive technology as well as drawn.
 export default function PostList() {
   return (
-    <ul className="grid gap-6 bg-paper p-8 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid gap-6 bg-paper p-8 pb-24 sm:grid-cols-2 lg:grid-cols-3">
       {posts.map((post) => (
         <li key={post.code}>
           <Card selected={post.selected} aria-current={post.selected || undefined}>

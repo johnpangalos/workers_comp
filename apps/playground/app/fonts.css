@@ -1,11 +1,13 @@
 /* Crimson Pro and Fira Code, the serif and mono of the Footnote style, from Google Fonts (the
    files Figma draws with) by way of Fontsource. Named as Figma names them, not "… Variable", so
-   the theme's font stacks find them before any copy installed on the machine. */
+   the theme's font stacks find them before any copy installed on the machine. `font-display:
+   block` (Fontsource ships `swap`) because the playground is where the type is checked against
+   Figma: text waits for its font, up to 3s, instead of showing a fallback and swapping. */
 /* crimson-pro-vietnamese-wght-normal */
 @font-face {
   font-family: "Crimson Pro";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 200 900;
   src: url("@fontsource-variable/crimson-pro/files/crimson-pro-vietnamese-wght-normal.woff2") format("woff2");
   unicode-range:
@@ -17,7 +19,7 @@
 @font-face {
   font-family: "Crimson Pro";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 200 900;
   src: url("@fontsource-variable/crimson-pro/files/crimson-pro-latin-ext-wght-normal.woff2") format("woff2");
   unicode-range:
@@ -29,7 +31,7 @@
 @font-face {
   font-family: "Crimson Pro";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 200 900;
   src: url("@fontsource-variable/crimson-pro/files/crimson-pro-latin-wght-normal.woff2") format("woff2");
   unicode-range:
@@ -39,7 +41,7 @@
 @font-face {
   font-family: "Crimson Pro";
   font-style: italic;
-  font-display: swap;
+  font-display: block;
   font-weight: 200 900;
   src: url("@fontsource-variable/crimson-pro/files/crimson-pro-vietnamese-wght-italic.woff2") format("woff2");
   unicode-range:
@@ -51,7 +53,7 @@
 @font-face {
   font-family: "Crimson Pro";
   font-style: italic;
-  font-display: swap;
+  font-display: block;
   font-weight: 200 900;
   src: url("@fontsource-variable/crimson-pro/files/crimson-pro-latin-ext-wght-italic.woff2") format("woff2");
   unicode-range:
@@ -63,7 +65,7 @@
 @font-face {
   font-family: "Crimson Pro";
   font-style: italic;
-  font-display: swap;
+  font-display: block;
   font-weight: 200 900;
   src: url("@fontsource-variable/crimson-pro/files/crimson-pro-latin-wght-italic.woff2") format("woff2");
   unicode-range:
@@ -73,7 +75,7 @@
 @font-face {
   font-family: "Fira Code";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 300 700;
   src: url("@fontsource-variable/fira-code/files/fira-code-cyrillic-ext-wght-normal.woff2") format("woff2");
   unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
@@ -83,7 +85,7 @@
 @font-face {
   font-family: "Fira Code";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 300 700;
   src: url("@fontsource-variable/fira-code/files/fira-code-cyrillic-wght-normal.woff2") format("woff2");
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
@@ -93,7 +95,7 @@
 @font-face {
   font-family: "Fira Code";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 300 700;
   src: url("@fontsource-variable/fira-code/files/fira-code-greek-ext-wght-normal.woff2") format("woff2");
   unicode-range: U+1F00-1FFF;
@@ -103,7 +105,7 @@
 @font-face {
   font-family: "Fira Code";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 300 700;
   src: url("@fontsource-variable/fira-code/files/fira-code-greek-wght-normal.woff2") format("woff2");
   unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
@@ -113,7 +115,7 @@
 @font-face {
   font-family: "Fira Code";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 300 700;
   src: url("@fontsource-variable/fira-code/files/fira-code-symbols2-wght-normal.woff2") format("woff2");
   unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F;
@@ -123,7 +125,7 @@
 @font-face {
   font-family: "Fira Code";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 300 700;
   src: url("@fontsource-variable/fira-code/files/fira-code-latin-ext-wght-normal.woff2") format("woff2");
   unicode-range:
@@ -135,7 +137,7 @@
 @font-face {
   font-family: "Fira Code";
   font-style: normal;
-  font-display: swap;
+  font-display: block;
   font-weight: 300 700;
   src: url("@fontsource-variable/fira-code/files/fira-code-latin-wght-normal.woff2") format("woff2");
   unicode-range:

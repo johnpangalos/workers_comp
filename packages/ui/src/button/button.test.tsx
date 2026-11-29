@@ -15,14 +15,14 @@ describe("Button", () => {
     expect(button).toHaveAttribute("type", "button");
   });
 
-  it("uses the Figma defaults: variant=filled, size=md", () => {
+  it("uses the Figma default, variant=filled, and has one size", () => {
     render(<Button>Save</Button>);
     const button = screen.getByRole("button");
     expect(button).toHaveAttribute("data-variant", "filled");
-    expect(button).toHaveAttribute("data-size", "md");
+    expect(button).not.toHaveAttribute("data-size");
   });
 
-  it.each(["filled", "tonal", "outlined", "text", "accent"] as const)(
+  it.each(["filled", "outlined", "text", "destructive"] as const)(
     "variant=%s sets data-variant",
     (variant) => {
       render(<Button variant={variant}>Label</Button>);
@@ -30,28 +30,21 @@ describe("Button", () => {
     },
   );
 
-  it.each(["xs", "sm", "md", "lg", "xl"] as const)("size=%s sets data-size", (size) => {
-    render(<Button size={size}>Label</Button>);
-    expect(screen.getByRole("button")).toHaveAttribute("data-size", size);
-  });
-
-  it("rejects the old variant and size values at the type level", () => {
-    // @ts-expect-error "default" was renamed "filled"
-    render(<Button variant="default">Old</Button>);
-    // @ts-expect-error "outline" was renamed "outlined"
-    render(<Button variant="outline">Old</Button>);
-    // @ts-expect-error "ghost" was renamed "text"
-    render(<Button variant="ghost">Old</Button>);
-    // @ts-expect-error size "default" was renamed "md"
-    render(<Button size="default">Old</Button>);
+  it("rejects the old variant values and the size prop at the type level", () => {
+    // @ts-expect-error "tonal" was removed in the Footnote style
+    render(<Button variant="tonal">Old</Button>);
+    // @ts-expect-error "accent" was removed in the Footnote style
+    render(<Button variant="accent">Old</Button>);
+    // @ts-expect-error the Button has one size
+    render(<Button size="md">Old</Button>);
     // From plain JS an old value still renders, with no variant styles of its own.
-    expect(screen.getAllByRole("button", { name: "Old" })[0]).toHaveAttribute("data-variant", "default");
+    expect(screen.getAllByRole("button", { name: "Old" })[0]).toHaveAttribute("data-variant", "tonal");
   });
 
   it("carries only its own classes by default", () => {
     render(<Button>Label</Button>);
     const button = screen.getByRole("button");
-    expect(button).toHaveClass("inline-flex", "data-[variant=filled]:bg-fuchsia-700");
+    expect(button).toHaveClass("inline-flex", "data-[variant=filled]:bg-brand");
     // No trace of the missing className: no empty, "undefined" or "false" entries.
     expect(button.getAttribute("class")).not.toMatch(/\bundefined\b|\bfalse\b|^\s|\s$|\s\s/);
   });
@@ -158,13 +151,33 @@ describe("Button", () => {
     expect(button).toHaveAttribute("data-disabled");
   });
 
-  it("selects its pressed shape and colours only when not disabled", () => {
+  it("selects its pressed look only when not disabled", () => {
     render(<Button>Label</Button>);
     // A button that turns disabled (or pending) mid-press keeps comp0's data-pressed until the
     // release; these classes don't match it then.
-    expect(screen.getByRole("button")).toHaveClass(
-      "data-[size=md]:not-data-disabled:data-pressed:rounded-2xl",
-      "data-[variant=filled]:not-data-disabled:data-pressed:bg-fuchsia-900",
+    const button = screen.getByRole("button");
+    expect(button).toHaveClass(
+      "not-data-disabled:data-pressed:bg-transparent",
+      "not-data-[variant=text]:not-data-disabled:data-pressed:border-0",
     );
+    expect(button.querySelector("[aria-hidden]")).toHaveClass(
+      "group-data-pressed/button:group-not-data-disabled/button:block",
+    );
+  });
+
+  it("draws the press shape behind the label, hidden from assistive technology", () => {
+    render(<Button>Label</Button>);
+    const button = screen.getByRole("button", { name: "Label" });
+    const press = button.firstElementChild!;
+    expect(press.tagName).toBe("SPAN");
+    expect(press).toHaveAttribute("aria-hidden", "true");
+    expect(press).toBeEmptyDOMElement();
+    expect(press).toHaveClass("hidden", "animate-breathe", "-z-10", "motion-reduce:scale-96");
+    expect(button).toHaveClass("group/button", "isolate", "relative");
+  });
+
+  it("keeps a touch press from selecting text, highlighting or opening a callout", () => {
+    render(<Button>Label</Button>);
+    expect(screen.getByRole("button")).toHaveClass("select-none", "tap-highlight-none", "touch-callout-none");
   });
 });

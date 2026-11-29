@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { expectToMatchFigma, loadFigmaNodes, waitForInter } from "./figma";
+import { expectToMatchFigma, loadFigmaNodes, waitForFonts } from "./figma";
 import { expectStripes, stripesChecked } from "./stripes";
 
 // Every entry of the Figma "TextField" component set against the rendered TextFields on the figma
@@ -46,7 +46,7 @@ for (const { mode, variants } of modes) {
       await page.emulateMedia({ colorScheme: mode });
       await page.goto("/text-field/figma");
       await page.addStyleTag({ content: "* { transition: none !important; }" });
-      await waitForInter(page);
+      await waitForFonts(page);
 
       const parts = field(page, state!, invalid!);
       if (state === "disabled") await expect(parts.input).toBeDisabled();
@@ -122,7 +122,7 @@ function drift(actual: string, expected: string) {
 
 test("the placeholder is drawn in the colour of Figma's placeholder text", async ({ page }) => {
   await page.goto("/text-field/figma");
-  await waitForInter(page);
+  await waitForFonts(page);
   await page.addStyleTag({ content: "* { transition: none !important; }" });
   for (const state of ["default", "hover", "disabled"] as const) {
     const { input } = field(page, state, "false");
@@ -138,7 +138,7 @@ test("the placeholder is drawn in the colour of Figma's placeholder text", async
 
 test("text typed into a valid field is drawn in the colour of Figma's value text", async ({ page }) => {
   await page.goto("/text-field/figma");
-  await waitForInter(page);
+  await waitForFonts(page);
   await page.addStyleTag({ content: "* { transition: none !important; }" });
   const { input } = field(page, "default", "false");
   await tabTo(page, input);

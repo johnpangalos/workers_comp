@@ -15,9 +15,10 @@ import {
 } from "@workers-comp/ui";
 
 // The page the Figma comparison drives (tests/card.figma.spec.ts): each Card part on its own, as
-// Figma draws them on the Card page, then the Card that holds them. Each part sits in a wrapper
-// with an id the spec finds it by. The standalone wrappers hug their content; the Cards are w-96,
-// as Figma draws them.
+// Figma draws them on the Card page, then the frames "Card light" and "Card dark", each holding an
+// unselected and a selected Card with the Theme mode set. Each part sits in a wrapper with an id the
+// spec finds it by. The standalone wrappers hug their content; the Cards are w-96 (spacing/96), as
+// Figma draws them.
 function Meta() {
   return (
     <CardMeta>
@@ -61,10 +62,9 @@ function Content() {
 
 function FullCard({ selected }: { selected?: boolean }) {
   return (
-    <Card selected={selected}>
+    <Card className="w-96" selected={selected}>
       <Header />
       <Details />
-      <Content />
       <Footer />
     </Card>
   );
@@ -103,25 +103,13 @@ export default function Figma() {
       <div id="footer">
         <Footer />
       </div>
-      <div id="card" className="w-96">
+      <section id="light" data-theme="light" className="flex items-start gap-10 bg-paper p-10">
         <FullCard />
-      </div>
-      <div id="card-selected" className="w-96">
         <FullCard selected />
-      </div>
-      <section data-theme="dark" className="flex gap-10 bg-paper p-10">
-        <Card className="w-96">
-          <Header />
-          <Details />
-          <Content />
-          <Footer />
-        </Card>
-        <Card className="w-96" selected>
-          <Header />
-          <Details />
-          <Content />
-          <Footer />
-        </Card>
+      </section>
+      <section id="dark" data-theme="dark" className="flex items-start gap-10 bg-paper p-10">
+        <FullCard />
+        <FullCard selected />
       </section>
     </div>
   );

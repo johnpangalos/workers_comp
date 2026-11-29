@@ -1,42 +1,108 @@
-import { test } from "@playwright/test";
-import { expectToMatchFigma, loadFigmaNodes, waitForInter } from "./figma";
+import { type Locator, type Page, test } from "@playwright/test";
+import {
+  expectPageToMatchFigma,
+  expectToMatchFigma,
+  loadFigmaNodes,
+  loadFigmaPage,
+  waitForInter,
+} from "./figma";
 
-// Every entry of the Figma Card export against the rendered parts: the values each is drawn with,
-// exactly. The parts on their own (CardTitle, CardHeader, CardFooter, …) are measured on the page's
-// standalone parts, and the `Card > …` entries on the parts inside the Card.
-const nodes = loadFigmaNodes(new URL("../figma/card.json", import.meta.url));
+// The Figma Card against /card/figma, exactly. card.json is the Card set (both variants) and each
+// part on its own; card-light.json and card-dark.json are the frames "Card light" and "Card dark",
+// an unselected and a selected Card with the Theme mode set, measured all the way down (the body
+// inside the Card, every part, Badge and Button, and every text). The page renders the same frames
+// as #light and #dark.
+const parts = loadFigmaNodes(new URL("../figma/card.json", import.meta.url));
+const light = loadFigmaPage(new URL("../figma/card-light.json", import.meta.url));
+const dark = loadFigmaPage(new URL("../figma/card-dark.json", import.meta.url));
 
-// Where each part renders on the page, by its export key's first segment and its data-slot.
+// Where each export key's first segment renders.
 const roots: Record<string, string> = {
+  "Card/selected=false": "#light [data-slot=card] >> nth=0",
+  "Card/selected=true": "#light [data-slot=card] >> nth=1",
+  CardHeader: "#header [data-slot=card-header]",
+  CardMeta: "#meta [data-slot=card-meta]",
   CardTitle: "#title [data-slot=card-title]",
+  CardDate: "#date [data-slot=card-date]",
   CardDescription: "#description [data-slot=card-description]",
   CardContent: "#content [data-slot=card-content]",
-  CardHeader: "#header [data-slot=card-header]",
+  CardDetails: "#details [data-slot=card-details]",
+  CardDetail: "#detail [data-slot=card-detail]",
+  CardCode: "#code [data-slot=card-code]",
   CardFooter: "#footer [data-slot=card-footer]",
-  Card: "#card [data-slot=card]",
+  "Card light": "#light",
+  "Card dark": "#dark",
 };
 
-// A child entry: the part inside its parent, by what the export names it.
-const children: Record<string, string> = {
-  "Report an injury": "[data-slot=card-title]",
-  "Tell us what happened and when it happened.": "[data-slot=card-description]",
-  "We review new claims within two working days.": "[data-slot=card-content]",
+// A part inside its parent, by the name the export gives it (a layer name, or an instance's label).
+const slots: Record<string, string> = {
+  body: "[data-slot=card-body]",
   CardHeader: "[data-slot=card-header]",
+  CardMeta: "[data-slot=card-meta]",
+  "WC-2026-0412": "[data-slot=card-code]",
+  "lower.back.strain": "[data-slot=card-title]",
+  "October 14, 2026": "[data-slot=card-date]",
+  "Lifting a box off the bottom shelf. Lig…": "[data-slot=card-description]",
+  "Lifting a box off the bottom shelf. Light duty for two weeks.": "[data-slot=card-description]",
+  CardDetails: "[data-slot=card-details]",
   CardFooter: "[data-slot=card-footer]",
-  Button: "button >> nth=0",
-  "Button (2)": "button >> nth=1",
+  "Go to claim": "button",
 };
 
-for (const [name, node] of Object.entries(nodes)) {
-  const [parent, child] = name.split(" > ");
+// The CardDetail rows, by their label: the value in a page export, the term in a component's.
+const rows = ["R. Okafor", "Northgate Print Supply", "adjuster", "employer"];
 
+function locate(page: Page, key: string): Locator {
+  const [root, ...path] = key.split(" > ");
+  let element = page.locator(roots[root!]!);
+  let previous = root!;
+  for (const name of path) {
+    const row = rows.indexOf(name) % 2;
+    if (name === "Card") element = element.locator("[data-slot=card]").nth(0);
+    else if (name === "Card (2)") element = element.locator("[data-slot=card]").nth(1);
+    else if (rows.slice(0, 2).includes(previous)) {
+      // A text inside a CardDetail: its term, or its value.
+      if (name === previous) element = element.locator("[data-slot=card-detail-value]");
+      else element = element.locator("[data-slot=card-detail-term]");
+    } else if (name === previous) {
+      // An instance's own text: the element that holds it.
+    } else if (row >= 0) element = element.locator("[data-slot=card-detail]").nth(row);
+    else if (name === "open") element = element.locator(":scope > *").first();
+    else element = element.locator(slots[name]!);
+    previous = name;
+  }
+  return element;
+}
+
+async function open(page: Page) {
+  await page.goto("/card/figma");
+  await page.addStyleTag({ content: "* { transition: none !important; }" });
+  await waitForInter(page);
+}
+
+// A CardDetail's label is its term, a child text in its own type, set on the baseline beside the
+// value, so the row's box isn't where it is drawn. Its box, gap and alignment are measured here,
+// and its term and value as texts, with their positions, in card-light.json and card-dark.json.
+const detailRows = ["CardDetail", "CardDetails > adjuster", "CardDetails > employer"];
+
+for (const [name, node] of Object.entries(parts)) {
   test(name, async ({ page }) => {
-    await page.goto("/card/figma");
-    await page.addStyleTag({ content: "* { transition: none !important; }" });
-    await waitForInter(page);
+    await open(page);
+    let measured = node;
+    if (detailRows.includes(name)) measured = { ...node, label: null };
+    await expectToMatchFigma(locate(page, name), measured);
+  });
+}
 
-    let measured = page.locator(roots[parent!]!);
-    if (child !== undefined) measured = measured.locator(children[child]!);
-    await expectToMatchFigma(measured, node);
+for (const [frame, nodes] of [
+  ["Card light", light],
+  ["Card dark", dark],
+] as const) {
+  test(frame, async ({ page }) => {
+    await open(page);
+    await expectPageToMatchFigma(
+      nodes,
+      Object.fromEntries(Object.keys(nodes).map((key) => [key, locate(page, key)])),
+    );
   });
 }

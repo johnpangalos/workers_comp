@@ -127,7 +127,7 @@ export function CardDate({ className, ...props }: CardDateProps) {
     <time
       {...props}
       data-slot="card-date"
-      className={[cx(`m-0 font-serif text-lg font-bold text-ink`), className].filter(Boolean).join(" ")}
+      className={[cx(`m-0 block font-serif text-lg font-bold text-ink`), className].filter(Boolean).join(" ")}
     />
   );
 }

@@ -1,7 +1,8 @@
 /*
  * The Tailwind theme the components are compiled against. Figma variables are Tailwind's
- * default tokens, so the only overrides are the font and the default border width; any Figma
- * variable that is not a Tailwind default gets added here under the same name.
+ * default tokens, so the overrides are the fonts and the default border width; any Figma
+ * variable that is not a Tailwind default gets added here under the same name, and Figma's
+ * Theme collection (colours by role, in a Light and a Dark mode) is at the end.
  *
  * Consumers don't import this: the built dist/styles.css carries every value it uses.
  */
@@ -9,6 +10,10 @@
 
 @theme inline {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Figma's font/serif and font/mono: the Footnote style's text face and its face for numbers,
+     codes and badges. The app loads the fonts (the playground's app/fonts.css). */
+  --font-serif: "Crimson Pro", ui-serif, Georgia, serif;
+  --font-mono: "Fira Code", ui-monospace, Menlo, Consolas, monospace;
   /* What plain `border` draws. Tailwind reads it but doesn't declare it (it falls back to 1px). */
   --default-border-width: 1px;
 
@@ -53,6 +58,110 @@
     0.993 84.75%,
     1
   );
+  /*
+   * Figma's Theme collection: the Footnote style's colours by role, each a Tailwind colour that
+   * changes with the mode (Light, Dark). `bg-paper` draws `var(--wc-paper)`, set below for each
+   * mode, so one class follows the theme and an app can still override a role.
+   */
+  --color-paper: var(--wc-paper);
+  --color-wash: var(--wc-wash);
+  --color-ink: var(--wc-ink);
+  --color-ink-2: var(--wc-ink-2);
+  --color-ink-3: var(--wc-ink-3);
+  --color-rule: var(--wc-rule);
+  --color-brand: var(--wc-brand);
+  --color-brand-hi: var(--wc-brand-hi);
+  --color-brand-wash: var(--wc-brand-wash);
+  --color-on-brand: var(--wc-on-brand);
+  --color-heading: var(--wc-heading);
+  --color-heading-2: var(--wc-heading-2);
+  --color-link: var(--wc-link);
+  --color-on-link: var(--wc-on-link);
+  --color-error: var(--wc-error);
+  --color-success: var(--wc-success);
+  --color-hazard: var(--wc-hazard);
+  --color-hazard-ink: var(--wc-hazard-ink);
+  --color-hazard-warn: var(--wc-hazard-warn);
+
   /* What `transition-colors` animates that the Button changes, and its corners, which spring when pressed. */
   --transition-property-colors-radius: color, background-color, border-color, border-radius;
+}
+
+/*
+ * The Theme collection's modes. Light is the default; dark follows the system unless an element
+ * (usually <html>) says `data-theme="light"`, and `data-theme="dark"` forces it anywhere. The
+ * selectors have no specificity, so an app's own rules win. theme.test.ts checks every value
+ * against Figma's, and that the two dark blocks agree.
+ */
+@layer theme {
+  /* mode: Light */
+  :where(:root, [data-theme="light"]) {
+    --wc-paper: --theme(--color-white inline);
+    --wc-wash: --theme(--color-stone-100 inline);
+    --wc-ink: --theme(--color-stone-900 inline);
+    --wc-ink-2: --theme(--color-stone-600 inline);
+    --wc-ink-3: --theme(--color-stone-500 inline);
+    --wc-rule: --theme(--color-stone-300 inline);
+    --wc-brand: --theme(--color-fuchsia-700 inline);
+    --wc-brand-hi: --theme(--color-fuchsia-800 inline);
+    --wc-brand-wash: --theme(--color-fuchsia-50 inline);
+    --wc-on-brand: --theme(--color-white inline);
+    --wc-heading: --theme(--color-amber-600 inline);
+    --wc-heading-2: --theme(--color-amber-700 inline);
+    --wc-link: --theme(--color-orange-700 inline);
+    --wc-on-link: --theme(--color-white inline);
+    --wc-error: --theme(--color-red-600 inline);
+    --wc-success: --theme(--color-green-700 inline);
+    --wc-hazard: --theme(--color-yellow-400 inline);
+    --wc-hazard-ink: --theme(--color-gray-700 inline);
+    --wc-hazard-warn: --theme(--color-orange-500 inline);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    /* mode: Dark */
+    :where(:root:not([data-theme="light"])) {
+      --wc-paper: --theme(--color-stone-900 inline);
+      --wc-wash: --theme(--color-stone-800 inline);
+      --wc-ink: --theme(--color-stone-50 inline);
+      --wc-ink-2: --theme(--color-stone-300 inline);
+      --wc-ink-3: --theme(--color-stone-400 inline);
+      --wc-rule: --theme(--color-stone-700 inline);
+      --wc-brand: --theme(--color-fuchsia-400 inline);
+      --wc-brand-hi: --theme(--color-fuchsia-300 inline);
+      --wc-brand-wash: --theme(--color-fuchsia-950 inline);
+      --wc-on-brand: --theme(--color-stone-900 inline);
+      --wc-heading: --theme(--color-amber-500 inline);
+      --wc-heading-2: --theme(--color-amber-400 inline);
+      --wc-link: --theme(--color-orange-400 inline);
+      --wc-on-link: --theme(--color-stone-900 inline);
+      --wc-error: --theme(--color-red-400 inline);
+      --wc-success: --theme(--color-green-400 inline);
+      --wc-hazard: --theme(--color-yellow-400 inline);
+      --wc-hazard-ink: --theme(--color-gray-600 inline);
+      --wc-hazard-warn: --theme(--color-orange-500 inline);
+    }
+  }
+
+  /* mode: Dark */
+  :where([data-theme="dark"]) {
+    --wc-paper: --theme(--color-stone-900 inline);
+    --wc-wash: --theme(--color-stone-800 inline);
+    --wc-ink: --theme(--color-stone-50 inline);
+    --wc-ink-2: --theme(--color-stone-300 inline);
+    --wc-ink-3: --theme(--color-stone-400 inline);
+    --wc-rule: --theme(--color-stone-700 inline);
+    --wc-brand: --theme(--color-fuchsia-400 inline);
+    --wc-brand-hi: --theme(--color-fuchsia-300 inline);
+    --wc-brand-wash: --theme(--color-fuchsia-950 inline);
+    --wc-on-brand: --theme(--color-stone-900 inline);
+    --wc-heading: --theme(--color-amber-500 inline);
+    --wc-heading-2: --theme(--color-amber-400 inline);
+    --wc-link: --theme(--color-orange-400 inline);
+    --wc-on-link: --theme(--color-stone-900 inline);
+    --wc-error: --theme(--color-red-400 inline);
+    --wc-success: --theme(--color-green-400 inline);
+    --wc-hazard: --theme(--color-yellow-400 inline);
+    --wc-hazard-ink: --theme(--color-gray-600 inline);
+    --wc-hazard-warn: --theme(--color-orange-500 inline);
+  }
 }

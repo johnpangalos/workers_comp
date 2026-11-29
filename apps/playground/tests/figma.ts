@@ -733,19 +733,20 @@ export async function expectToMatchFigma(
       labelX = range.getBoundingClientRect().left - el.getBoundingClientRect().left;
     }
     // Where the label's line box starts, measured from the element's top edge: below the padding,
-    // and lower still where a flex box taller than its content centres a label that is its own
-    // text (a 24px Badge with no vertical padding draws its 16px line at 4, as Figma's centred
+    // and lower (or, overflowing, higher) where a row flex box centres a label that is its own
+    // text across its height (a 24px Badge with no vertical padding draws its 16px line at 4, as Figma's centred
     // auto layout does).
     let labelY = px(style.paddingTop) + borders[0]!;
     const lineHeight = parseFloat(style.lineHeight);
     if (
       first?.parentElement === el &&
       style.display.endsWith("flex") &&
+      style.flexDirection.startsWith("row") &&
       style.alignItems === "center" &&
       lineHeight
     ) {
       const content = el.clientHeight - px(style.paddingTop) - px(style.paddingBottom);
-      labelY += Math.max(0, (content - lineHeight) / 2);
+      labelY += (content - lineHeight) / 2;
     }
     // The decorations drawn on the label: those set on its parent and each ancestor up to and
     // including the element (the decoration is drawn over what's inside it, not what's outside).

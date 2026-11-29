@@ -81,6 +81,17 @@ async function open(page: Page) {
   await page.goto("/card/figma");
   await page.addStyleTag({ content: "* { transition: none !important; }" });
   await waitForInter(page);
+  // The Card's own faces, in every weight it draws, before anything is measured.
+  await page.evaluate(() =>
+    Promise.all(
+      [
+        "400 18px 'Crimson Pro'",
+        "700 18px 'Crimson Pro'",
+        "400 12px 'Fira Code'",
+        "500 12px 'Fira Code'",
+      ].map((font) => document.fonts.load(font)),
+    ),
+  );
 }
 
 // A CardDetail's label is its term, a child text in its own type, set on the baseline beside the

@@ -15,7 +15,7 @@ import styles from "../tailwind.module.css";
  */
 export type BadgeStatus = "open" | "pending" | "on-hold" | "denied" | "closed";
 
-export type BadgeProps<TElement extends ElementType = "a"> = LinkProps<TElement> & {
+export type BadgeProps<TElement extends ElementType = "a"> = Omit<LinkProps<TElement>, "color"> & {
   /** The status the badge shows. Open, as in Figma's default. */
   status?: BadgeStatus;
 };

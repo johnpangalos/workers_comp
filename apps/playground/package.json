@@ -12,6 +12,8 @@
     "deploy:preview": "wrangler preview"
   },
   "dependencies": {
+    "@fontsource-variable/crimson-pro": "5.3.0",
+    "@fontsource-variable/fira-code": "5.3.0",
     "@workers-comp/ui": "workspace:*",
     "inter-ui": "3.19.3",
     "isbot": "^5",

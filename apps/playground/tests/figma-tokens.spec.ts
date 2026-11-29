@@ -266,6 +266,21 @@ function checkText(ctx: Context, at: string, token: unknown) {
   }
 }
 
+// The colours an effect style's colour can be drawn in. The snapshot records a style in the
+// first mode only, so a colour bound to a role that has modes (the Theme's `ink`, `#1c1917` in
+// Light) is drawn in that role's colour in each mode (`#fafaf9` in Dark): the role is found by its
+// first-mode value, which is the colour the snapshot records.
+function coloursOf(snapshot: Snapshot, colour: string | undefined): (string | undefined)[] {
+  const colours = [colour];
+  for (const { variable } of snapshot.variables) {
+    if (!variable.modes || variable.value !== colour) continue;
+    for (const value of Object.values(variable.modes)) {
+      if (typeof value === "string" && !colours.includes(value)) colours.push(value);
+    }
+  }
+  return colours;
+}
+
 function checkEffect(ctx: Context, at: string, token: unknown) {
   if (typeof token !== "string") {
     ctx.problems.push(`${at}: ${JSON.stringify(token)} is not an effect style in the token snapshot`);
@@ -302,7 +317,9 @@ function checkEffect(ctx: Context, at: string, token: unknown) {
     same(shadow.blur, layer.blur) &&
     same(shadow.spread, layer.spread ?? 0) &&
     shadow.inset === (layer.type === "INNER_SHADOW") &&
-    colourMatches(shadow.color, layer.color, layer.alpha ?? 1);
+    coloursOf(ctx.snapshot, layer.color).some((colour) =>
+      colourMatches(shadow.color, colour, layer.alpha ?? 1),
+    );
   if (!inOrder(shadows, listOf(entry.shadows), shadowMatches)) {
     ctx.problems.push(
       `${at}: the style's shadows are ${JSON.stringify(shadows)}, the export has ${JSON.stringify(entry.shadows ?? [])}`,
@@ -379,6 +396,9 @@ const fixture = readSnapshot({
   Sizing: { "size/80": { value: 320, web: "calc(var(--spacing) * 80)" } },
   Border: { "border-width/default": { value: 1, web: "1px" } },
   Opacity: { "opacity/50": { value: 0.5, web: "var(--opacity-50)" } },
+  Theme: {
+    ink: { value: "#1c1917", web: "var(--color-ink)", modes: { Light: "#1c1917", Dark: "#fafaf9" } },
+  },
   Typography: {
     "font/sans": { value: "Inter", web: "var(--font-sans)" },
     "font-weight/semibold": { value: 600, web: "var(--font-weight-semibold)" },
@@ -403,6 +423,7 @@ const fixture = readSnapshot({
     "focus-ring": [{ type: "DROP_SHADOW", x: 0, y: 0, blur: 0, spread: 2, color: "#155dfc", alpha: 1 }],
     "blur-md": [{ type: "LAYER_BLUR", blur: 8 }],
     nothing: [{ type: "INNER_SHADOW", x: 0, y: 0, blur: 0, spread: 0, color: "#000000", alpha: 1 }],
+    underline: [{ type: "INNER_SHADOW", x: 0, y: -2, blur: 0, spread: 0, color: "#1c1917", alpha: 1 }],
   },
 } as SnapshotFile);
 const staleFixture = readSnapshot({
@@ -553,6 +574,13 @@ test.describe("the checker", () => {
     expect(problemsOf({ shadows, tokens: { effect: "shadow-md" } })).toEqual([]);
     const wrongAlpha = [{ ...shadows[0]!, color: "#00000080" }];
     expect(problemsOf({ shadows: wrongAlpha, tokens: { effect: "shadow-md" } })).toHaveLength(1);
+  });
+
+  test("a shadow in a role's colour matches that role in any of its modes, and no other colour", () => {
+    const underline = (color: string) => [{ x: 0, y: -2, blur: 0, spread: 0, color, inset: true }];
+    expect(problemsOf({ shadows: underline("#1c1917"), tokens: { effect: "underline" } })).toEqual([]);
+    expect(problemsOf({ shadows: underline("#fafaf9"), tokens: { effect: "underline" } })).toEqual([]);
+    expect(problemsOf({ shadows: underline("#a800b7"), tokens: { effect: "underline" } })).toHaveLength(1);
   });
 
   test("a ring matches the style's ring, and a shadow that draws nothing is left out", () => {

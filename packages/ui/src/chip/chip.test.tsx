@@ -55,47 +55,49 @@ describe("Chip", () => {
   it.each([
     ["the inline-flex row", "inline-flex"],
     ["the centred label", "items-center"],
-    ["the full radius", "rounded-full"],
-    ["the 12px horizontal padding", "px-3"],
-    ["the 4px vertical padding", "py-1"],
-    ["the label size", "text-sm"],
-    ["the medium label", "font-medium"],
-    ["the focus ring", "data-focus-visible:ring-2"],
-    ["the focus ring colour", "data-focus-visible:ring-fuchsia-600"],
-    ["the focus ring offset", "data-focus-visible:ring-offset-2"],
+    ["the 6px gap to the check", "gap-1.5"],
+    ["the 1px border, always", "border"],
+    ["the 12px horizontal padding less the border", "px-2.75"],
+    ["the 4px vertical padding less the border", "py-0.75"],
+    ["the serif label", "font-serif"],
+    ["the label size", "text-base"],
+    ["the regular weight", "font-normal"],
     ["no wrapping of the label", "whitespace-nowrap"],
-    ["the fill's transition", "transition-colors"],
-    ["the transition's 150ms", "duration-150"],
-    ["the transition's curve", "ease-in-out"],
-    ["the default fill", "data-[tone=default]:bg-gray-100"],
-    ["the default label", "data-[tone=default]:text-gray-900"],
-    ["the default hover fill", "data-[tone=default]:not-data-pressed:data-hovered:bg-gray-200"],
-    ["the default pressed fill", "data-[tone=default]:data-pressed:bg-gray-300"],
-    ["the current fill", "data-[tone=current]:bg-fuchsia-700"],
-    ["the current label", "data-[tone=current]:text-white"],
-    ["the current hover fill", "data-[tone=current]:not-data-pressed:data-hovered:bg-fuchsia-800"],
-    ["the current pressed fill", "data-[tone=current]:data-pressed:bg-fuchsia-900"],
-    ["the muted fill", "data-[tone=muted]:bg-gray-50"],
-    ["the muted label", "data-[tone=muted]:text-gray-500"],
-    ["the muted hover fill", "data-[tone=muted]:not-data-pressed:data-hovered:bg-gray-100"],
-    ["the muted pressed fill", "data-[tone=muted]:data-pressed:bg-gray-200"],
-    ["the muted current fill", "data-[tone=muted-current]:bg-fuchsia-100"],
-    ["the muted current label", "data-[tone=muted-current]:text-fuchsia-900"],
-    [
-      "the muted current hover fill",
-      "data-[tone=muted-current]:not-data-pressed:data-hovered:bg-fuchsia-200",
-    ],
-    ["the muted current pressed fill", "data-[tone=muted-current]:data-pressed:bg-fuchsia-300"],
+    ["the focus outline's width", "data-focus-visible:outline-2"],
+    ["the focus outline's offset", "data-focus-visible:outline-offset-3"],
+    ["the focus outline's colour", "data-focus-visible:outline-brand"],
+    ["the focus outline's dots", "data-focus-visible:outline-dotted"],
+    ["the default fill", "data-[tone=default]:bg-paper"],
+    ["the default border", "data-[tone=default]:border-ink"],
+    ["the default label", "data-[tone=default]:text-ink"],
+    ["the default hover fill", "data-[tone=default]:data-hovered:bg-wash"],
+    ["the muted border", "data-[tone=muted]:border-rule"],
+    ["the muted label", "data-[tone=muted]:text-ink-2"],
+    ["the muted hover fill", "data-[tone=muted]:data-hovered:bg-wash"],
+    ["the current fill", "data-[tone=current]:bg-brand"],
+    ["the current border", "data-[tone=current]:border-brand"],
+    ["the current label", "data-[tone=current]:text-on-brand"],
+    ["the current hover fill", "data-[tone=current]:data-hovered:bg-brand-hi"],
+    ["the current hover border", "data-[tone=current]:data-hovered:border-brand-hi"],
+    ["the muted current fill", "data-[tone=muted-current]:bg-brand-wash"],
+    ["the muted current border", "data-[tone=muted-current]:border-brand"],
+    ["the muted current label", "data-[tone=muted-current]:text-brand"],
+    ["the muted current hover fill", "data-[tone=muted-current]:data-hovered:bg-wash"],
+    ["the disabled dashed border", "data-[tone=disabled]:border-dashed"],
+    ["the disabled border colour", "data-[tone=disabled]:border-ink-3"],
+    ["the disabled label", "data-[tone=disabled]:text-ink-3"],
+    ["the disabled lack of a fill", "data-[tone=disabled]:bg-transparent"],
   ])("the rendered chip has %s", (_, expected) => {
     render(<Chip href="#mon">Mon</Chip>);
     expect(screen.getByRole("link", { name: "Mon" })).toHaveClass(expected);
   });
 
-  it("is not uppercase or bold any more", () => {
+  it("is square, with no pill, gray or fuchsia classes, transition or pressed styles", () => {
     render(<Chip href="#mon">Mon</Chip>);
-    const chip = screen.getByRole("link", { name: "Mon" });
-    expect(chip).not.toHaveClass("uppercase");
-    expect(chip).not.toHaveClass("font-bold");
+    const classes = screen.getByRole("link", { name: "Mon" }).className;
+    expect(classes).not.toMatch(
+      /rounded|gray|fuchsia|transition|duration|ease|pressed|ring-|font-sans|font-medium/,
+    );
   });
 
   it("uses theme utilities only, never arbitrary values", () => {
@@ -110,6 +112,10 @@ describe("Chip", () => {
     ["muted", { muted: true }, "muted"],
     ["current", { current: true }, "current"],
     ["muted and current", { muted: true, current: true }, "muted-current"],
+    ["disabled", { disabled: true }, "disabled"],
+    ["disabled and muted", { disabled: true, muted: true }, "disabled"],
+    ["disabled and current", { disabled: true, current: true }, "disabled"],
+    ["disabled, muted and current", { disabled: true, muted: true, current: true }, "disabled"],
   ])("the tone of a %s chip is on data-tone", (_, props, tone) => {
     render(
       <Chip href="#mon" {...props}>
@@ -240,83 +246,99 @@ describe("Chip", () => {
     for (const chip of screen.getAllByRole("link")) expect(arbitraryValues(chip)).toEqual([]);
   });
 
-  it("pressing with the pointer sets data-pressed until the button is released", async () => {
+  it("has no pressed state: nothing sets data-pressed", async () => {
     const user = userEvent.setup();
     render(<Chip href="#mon">Mon</Chip>);
     const chip = screen.getByRole("link", { name: "Mon" });
-    expect(chip).not.toHaveAttribute("data-pressed");
-    await user.pointer({ keys: "[MouseLeft>]", target: chip });
-    expect(chip).toHaveAttribute("data-pressed", "");
-    await user.pointer({ keys: "[/MouseLeft]", target: chip });
-    expect(chip).not.toHaveAttribute("data-pressed");
-  });
-
-  it("pressing with Enter held sets data-pressed until Enter is released", async () => {
-    const user = userEvent.setup();
-    render(<Chip href="#mon">Mon</Chip>);
-    const chip = screen.getByRole("link", { name: "Mon" });
-    await user.tab();
-    await user.keyboard("[Enter>]");
-    expect(chip).toHaveAttribute("data-pressed", "");
-    await user.keyboard("[/Enter]");
-    expect(chip).not.toHaveAttribute("data-pressed");
-  });
-
-  it("holding Space on a link doesn't press it: links activate on Enter only", async () => {
-    const user = userEvent.setup();
-    render(<Chip href="#mon">Mon</Chip>);
-    const chip = screen.getByRole("link", { name: "Mon" });
-    await user.tab();
-    await user.keyboard("[Space>]");
-    expect(chip).not.toHaveAttribute("data-pressed");
-    await user.keyboard("[/Space]");
-  });
-
-  it("the user's onKeyDown still fires alongside the press", async () => {
-    const user = userEvent.setup();
-    const onKeyDown = vi.fn<() => void>();
-    render(
-      <Chip href="#mon" onKeyDown={onKeyDown}>
-        Mon
-      </Chip>,
-    );
-    const chip = screen.getByRole("link", { name: "Mon" });
-    await user.tab();
-    await user.keyboard("[Enter>]");
-    expect(onKeyDown).toHaveBeenCalledTimes(1);
-    expect(chip).toHaveAttribute("data-pressed", "");
-    await user.keyboard("[/Enter]");
-  });
-
-  it("a disabled chip never shows pressed", async () => {
-    const user = userEvent.setup();
-    render(
-      <Chip href="#mon" disabled>
-        Mon
-      </Chip>,
-    );
-    const chip = screen.getByText("Mon").closest("a")!;
     await user.pointer({ keys: "[MouseLeft>]", target: chip });
     expect(chip).not.toHaveAttribute("data-pressed");
     await user.pointer({ keys: "[/MouseLeft]", target: chip });
+    await user.tab();
+    await user.keyboard("[Enter>]");
+    expect(chip).not.toHaveAttribute("data-pressed");
+    await user.keyboard("[/Enter]");
   });
 
-  it("the user's onPointerDown and onClick still fire, and the chip is pressed in between", async () => {
+  it("Space on a focused chip does nothing: a link activates on Enter only", async () => {
     const user = userEvent.setup();
-    const onPointerDown = vi.fn<() => void>();
     const onClick = vi.fn<() => void>();
     render(
-      <Chip href="#mon" onPointerDown={onPointerDown} onClick={onClick}>
+      <Chip href="#mon" onClick={onClick}>
         Mon
       </Chip>,
     );
-    const chip = screen.getByRole("link", { name: "Mon" });
-    await user.pointer({ keys: "[MouseLeft>]", target: chip });
-    expect(onPointerDown).toHaveBeenCalledTimes(1);
-    expect(chip).toHaveAttribute("data-pressed", "");
-    await user.pointer({ keys: "[/MouseLeft]", target: chip });
+    await user.tab();
+    await user.keyboard(" ");
+    expect(onClick).not.toHaveBeenCalled();
+    await user.keyboard("{Enter}");
     expect(onClick).toHaveBeenCalledTimes(1);
-    expect(chip).not.toHaveAttribute("data-pressed");
+  });
+
+  it("the user's onKeyDown and onClick still fire", async () => {
+    const user = userEvent.setup();
+    const onKeyDown = vi.fn<() => void>();
+    const onClick = vi.fn<() => void>();
+    render(
+      <Chip href="#mon" onKeyDown={onKeyDown} onClick={onClick}>
+        Mon
+      </Chip>,
+    );
+    await user.tab();
+    await user.keyboard("{Enter}");
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("a click leaves no keyboard focus ring", async () => {
+    const user = userEvent.setup();
+    render(<Chip href="#mon">Mon</Chip>);
+    const chip = screen.getByRole("link", { name: "Mon" });
+    await user.click(chip);
+    expect(chip).not.toHaveAttribute("data-focus-visible");
+  });
+
+  it("a check renders before the label only when current", () => {
+    const { container, rerender } = render(<Chip href="#mon">Mon</Chip>);
+    expect(container.querySelector("svg")).toBeNull();
+    rerender(
+      <Chip href="#mon" current>
+        Mon
+      </Chip>,
+    );
+    const svg = container.querySelector("svg")!;
+    expect(svg).toHaveAttribute("aria-hidden", "true");
+    expect(svg).toHaveAttribute("viewBox", "0 0 12 12");
+    expect(svg).toHaveClass("size-3", "shrink-0", "fill-none", "stroke-current", "stroke-2");
+    expect(svg.querySelector("path")).toHaveAttribute("d", "M2 6.5 5 9.5 10 2.5");
+    expect(svg.querySelector("path")).toHaveAttribute("stroke-linecap", "square");
+    expect(container.querySelector("a")!.firstElementChild).toBe(svg);
+    expect(screen.getByRole("link", { name: "Mon" })).toBeInTheDocument();
+  });
+
+  it.each([
+    ["muted", { muted: true }],
+    ["default", {}],
+  ])("a %s chip that isn't current has no check", (_, props) => {
+    const { container } = render(
+      <Chip href="#mon" {...props}>
+        Mon
+      </Chip>,
+    );
+    expect(container.querySelector("svg")).toBeNull();
+  });
+
+  it("disabled wins over current and muted, and a disabled current chip keeps its check", () => {
+    const { container } = render(
+      <Chip href="#mon" disabled current muted>
+        Mon
+      </Chip>,
+    );
+    const chip = container.querySelector("a")!;
+    expect(chip).toHaveAttribute("data-tone", "disabled");
+    expect(chip).toHaveAttribute("data-current", "");
+    expect(chip).toHaveAttribute("data-muted", "");
+    expect(chip.querySelector("svg")).not.toBeNull();
+    expect(chip).not.toHaveAttribute("href");
   });
 
   // Hostile inputs
@@ -364,6 +386,55 @@ describe("Chip", () => {
     expect(chip).toHaveTextContent("Mon");
     expect(chip).not.toHaveAttribute("href");
     expect(chip).toHaveAttribute("class", own);
+  });
+
+  it("a consumer's onClick on a disabled chip never fires, by mouse or keyboard", async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn<() => void>();
+    render(
+      <Chip href="#mon" disabled current muted onClick={onClick}>
+        Mon
+      </Chip>,
+    );
+    const chip = screen.getByText("Mon").closest("a")!;
+    await user.click(chip);
+    // Out of the tab order, so focus it directly: the keys reach the chip itself.
+    chip.focus();
+    expect(chip).toHaveFocus();
+    await user.keyboard("{Enter} ");
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it("a consumer's onKeyDown on a disabled chip never fires, and does on an enabled one", async () => {
+    const user = userEvent.setup();
+    const onKeyDown = vi.fn<() => void>();
+    const { rerender } = render(
+      <Chip href="#mon" disabled onKeyDown={onKeyDown}>
+        Mon
+      </Chip>,
+    );
+    const chip = screen.getByText("Mon").closest("a")!;
+    chip.focus();
+    await user.keyboard("{Enter}");
+    expect(onKeyDown).not.toHaveBeenCalled();
+    rerender(
+      <Chip href="#mon" onKeyDown={onKeyDown}>
+        Mon
+      </Chip>,
+    );
+    screen.getByText("Mon").closest("a")!.focus();
+    await user.keyboard("{Enter}");
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
+  });
+
+  it("className can override the border and the corners", () => {
+    render(
+      <Chip href="#mon" className="rounded-full border-0">
+        Mon
+      </Chip>,
+    );
+    const classes = screen.getByRole("link", { name: "Mon" }).getAttribute("class")!;
+    expect(classes.endsWith(" rounded-full border-0")).toBe(true);
   });
 
   it("a long label stays on one line", () => {

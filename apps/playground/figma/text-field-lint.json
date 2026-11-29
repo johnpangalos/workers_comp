@@ -1,6 +1,25 @@
 {
   "file": "5OcRRw5a7qZGsgC43FjCp9",
   "node": "98:232",
-  "findings": [],
-  "hash": "d3c8fa81"
+  "findings": [
+    {"variant":"state=focus, invalid=false","layer":"Input > focus ring","node":"249:592","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"state=focus, invalid=false","layer":"Input > focus ring","node":"249:592","rule":"raw-number","field":"width","value":330},
+    {"variant":"state=focus, invalid=false","layer":"Input > focus ring","node":"249:592","rule":"raw-number","field":"height","value":50},
+    {"variant":"state=default, invalid=true","layer":"Input > Stripes","node":"249:595","rule":"raw-color","field":"fills","value":"GRADIENT_LINEAR"},
+    {"variant":"state=default, invalid=true","layer":"Input > Stripes","node":"249:595","rule":"raw-number","field":"width","value":320},
+    {"variant":"state=default, invalid=true","layer":"Input > Stripes","node":"249:595","rule":"raw-number","field":"height","value":3},
+    {"variant":"state=hover, invalid=true","layer":"Input > Stripes","node":"249:597","rule":"raw-color","field":"fills","value":"GRADIENT_LINEAR"},
+    {"variant":"state=hover, invalid=true","layer":"Input > Stripes","node":"249:597","rule":"raw-number","field":"width","value":320},
+    {"variant":"state=hover, invalid=true","layer":"Input > Stripes","node":"249:597","rule":"raw-number","field":"height","value":3},
+    {"variant":"state=focus, invalid=true","layer":"Input > Stripes","node":"249:599","rule":"raw-color","field":"fills","value":"GRADIENT_LINEAR"},
+    {"variant":"state=focus, invalid=true","layer":"Input > Stripes","node":"249:599","rule":"raw-number","field":"width","value":320},
+    {"variant":"state=focus, invalid=true","layer":"Input > Stripes","node":"249:599","rule":"raw-number","field":"height","value":3},
+    {"variant":"state=focus, invalid=true","layer":"Input > focus ring","node":"249:600","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"state=focus, invalid=true","layer":"Input > focus ring","node":"249:600","rule":"raw-number","field":"width","value":330},
+    {"variant":"state=focus, invalid=true","layer":"Input > focus ring","node":"249:600","rule":"raw-number","field":"height","value":50},
+    {"variant":"state=readonly, invalid=true","layer":"Input > Stripes","node":"249:604","rule":"raw-color","field":"fills","value":"GRADIENT_LINEAR"},
+    {"variant":"state=readonly, invalid=true","layer":"Input > Stripes","node":"249:604","rule":"raw-number","field":"width","value":320},
+    {"variant":"state=readonly, invalid=true","layer":"Input > Stripes","node":"249:604","rule":"raw-number","field":"height","value":3}
+  ],
+  "hash": "32ab1ee6"
 }

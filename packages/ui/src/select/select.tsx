@@ -1,3 +1,4 @@
+import { isValidElement } from "react";
 import type { ComponentProps, KeyboardEvent, PointerEvent, ReactNode } from "react";
 import { dataAttr, mergeProps, useFocusRing } from "@comp0/core";
 import {
@@ -31,6 +32,14 @@ import styles from "../tailwind.module.css";
  * comp0's data attributes: `data-hovered`, `data-focus-visible`, `data-disabled` and `data-open`.
  * An option's `state=highlighted` is the option that has focus: the arrow keys move focus, and so
  * does the pointer, so one option is highlighted at a time.
+ *
+ * The look is the Footnote style: Crimson Pro (`font-serif`) with Fira Code (`font-mono`) for the
+ * caret and the check, square edges, and colours by role (`paper`, `ink`, `rule`, `brand`, `link`,
+ * `error`) that follow the Light and Dark modes. The trigger is a 40px paper box with a 1px `rule`
+ * border on three sides and an ink underline (`inset-shadow-underline`) where the fourth would be;
+ * an invalid one swaps the underline for error stripes (`underline-stripes`), and a disabled one
+ * is a dashed `ink-3` box. The listbox is a paper box in a 2px ink frame, with no shadow. The
+ * selected option shows a `✓`, and the highlighted one is filled with `link`.
  */
 
 // Names in the module resolve to their scoped class.
@@ -52,7 +61,7 @@ export type SelectProps = Omit<ComponentProps<"div">, "children" | "defaultValue
   onOpenChange?: (open: boolean) => void;
   /** Figma's `state=disabled`: the trigger can't be focused or opened. */
   disabled?: boolean;
-  /** Figma's `invalid=true`: a red border, and `errorMessage` in place of `description`. */
+  /** Figma's `invalid=true`: error stripes under the trigger, a `×` after the label, and `errorMessage` in place of `description`. */
   invalid?: boolean;
   /** Required in a form: the hidden native select is `required`. */
   required?: boolean;
@@ -66,7 +75,7 @@ export type SelectProps = Omit<ComponentProps<"div">, "children" | "defaultValue
   description?: ReactNode;
   /** Shown under the trigger, in red, while `invalid` (Figma's `invalid=true`). */
   errorMessage?: ReactNode;
-  /** Shown in the trigger, in gray-500, while nothing is selected. */
+  /** Shown in the trigger, in `ink-3`, while nothing is selected. */
   placeholder?: ReactNode;
   /** The options, as data. Or give `SelectOption`s as children. */
   items?: Iterable<SelectItem>;
@@ -123,60 +132,92 @@ export function Select({
       invalid={invalid}
       onChange={onValueChange}
       // A column of the label, the trigger and the description or error message, 320px wide
-      // (`spacing/80`) like the Figma field. The label's type is set here: the label inherits it,
-      // and the description and error message set their own.
+      // (`spacing/80`) like the Figma field. The field's own type is the description's, `ink-2`
+      // serif text-base, and the error message's `error` while invalid; the label and the trigger
+      // set their own.
       className={[
-        cx(`preflight flex w-80 flex-col items-stretch gap-1.5 font-sans text-sm font-medium text-gray-900`),
+        cx(`
+          preflight flex w-80 flex-col items-stretch gap-1.5 font-serif text-base font-normal text-ink-2
+          data-invalid:text-error
+        `),
         className,
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      {label !== undefined && <Label>{label}</Label>}
+      {label !== undefined && (
+        // The label is bold ink, with a `×` after it, in error mono, while the field is invalid.
+        // The `×` is only a mark: `aria-invalid` and the error message carry the meaning.
+        <Label className={cx(`flex items-center gap-1 font-serif text-base font-bold text-ink`)}>
+          <span>{label}</span>
+          {invalid && (
+            <span aria-hidden="true" className={cx(`font-mono text-sm font-normal text-error`)}>
+              ×
+            </span>
+          )}
+        </Label>
+      )}
       <SelectTrigger
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
         data-invalid={dataAttr(Boolean(invalid))}
         onKeyDown={preventWhenDisabled}
-        // The browser's button styles are reset by the Select's `preflight`. Figma draws the
-        // chevron outside the auto layout, right-aligned, with `spacing/9` of right padding to keep
-        // the value clear of it; so does this. The border colour rules never match at the same
-        // time: disabled wins over invalid, invalid over open, open over hover, so no rule depends
-        // on the order of the stylesheet. The placeholder is gray-500, from the Select's
-        // `data-placeholder`.
+        // The browser's button styles are reset by the Select's `preflight`. Figma's 1px stroke is
+        // inside the box and not part of its layout, so the side padding is Figma's 12px less the
+        // border (`px-2.75` is 11px + 1px). The state rules never match at the same time, so no
+        // rule depends on the order of the stylesheet: disabled wins over invalid, open and hover;
+        // open wins over hover; invalid has stripes where the others have the underline.
+        //  - border: `rule` on three sides; hover is `ink-3`; disabled is a dashed `ink-3` box on all four.
+        //  - fill: `paper`; open is `brand-wash`; disabled has none.
+        //  - underline: `ink`; open is `brand`; invalid and disabled have none, invalid has stripes.
+        // The placeholder is `ink-3`, from the Select's `data-placeholder`.
         className={cx(`
-          relative flex w-full items-center rounded-md border border-gray-400 bg-white py-2 pr-9 pl-3
-          font-sans text-sm font-normal text-gray-900 transition-colors outline-none
-          in-data-placeholder:text-gray-500
-          data-disabled:pointer-events-none data-disabled:border-gray-200 data-disabled:bg-gray-100
-          data-disabled:text-gray-400
-          data-focus-visible:ring-2 data-focus-visible:ring-fuchsia-600 data-focus-visible:ring-offset-2
-          not-data-invalid:not-data-open:data-hovered:border-gray-500
-          not-data-invalid:data-open:border-fuchsia-600
-          data-invalid:not-data-disabled:border-red-600
+          flex h-10 w-full items-center gap-3 border px-2.75 pt-1.25 font-serif text-lg font-normal text-ink
+          outline-none
+          not-data-disabled:border-b-0 not-data-disabled:pb-1.5
+          not-data-disabled:not-data-hovered:border-rule
+          not-data-disabled:not-data-invalid:inset-shadow-underline
+          not-data-disabled:not-data-invalid:not-data-open:inset-shadow-ink
+          not-data-disabled:not-data-invalid:data-open:inset-shadow-brand
+          not-data-disabled:not-data-open:bg-paper
+          not-data-disabled:not-data-open:data-hovered:border-ink-3
+          not-data-disabled:data-invalid:underline-stripes
+          not-data-disabled:data-open:border-rule not-data-disabled:data-open:bg-brand-wash
+          in-data-placeholder:text-ink-3
+          data-disabled:pointer-events-none data-disabled:border-dashed data-disabled:border-ink-3
+          data-disabled:bg-transparent data-disabled:pb-1.25 data-disabled:text-ink-3
+          data-focus-visible:outline-2 data-focus-visible:outline-offset-3 data-focus-visible:outline-brand
+          data-focus-visible:outline-dotted
         `)}
       >
         {/* The value or placeholder fills the trigger and truncates, as in Figma. */}
         <SelectValue placeholder={placeholder} className={cx(`min-w-0 flex-1 truncate text-left`)} />
-        {/* The chevron: a 16px frame (`spacing/4`) right-aligned in the trigger, gray-500, gray-400 disabled. */}
-        <svg
-          viewBox="0 0 16 16"
-          fill="currentColor"
+        {/* Figma's "Caret": a 12px box (`spacing/3`) holding a triangle, `ink-2` and `ink-3` disabled; it points up while open. */}
+        <span
           aria-hidden="true"
           className={cx(`
-            absolute top-1/2 right-3 size-4 -translate-y-1/2 text-gray-500
-            in-data-disabled:text-gray-400
+            size-3 shrink-0 text-ink-2
+            in-data-disabled:text-ink-3
           `)}
         >
-          <path d="M3 6.06 4.06 5 8 8.94 11.94 5 13 6.06 8 11Z" />
-        </svg>
+          <svg viewBox="0 0 12 12" focusable="false" className={cx(`size-3 fill-current`)}>
+            <path d="M2 4h8l-4 4z" className={cx(`in-data-open:hidden`)} />
+            <path
+              d="M2 8h8l-4-4z"
+              className={cx(`
+                hidden
+                in-data-open:inline
+              `)}
+            />
+          </svg>
+        </span>
       </SelectTrigger>
-      {/* The description, gray-600, and the error message, red-600: both text-sm/normal. */}
+      {/* The description, `ink-2`, and the error message, `error`: both serif text-base/normal. */}
       {description !== undefined && !invalid && (
-        <Description className={cx(`text-sm font-normal text-gray-600`)}>{description}</Description>
+        <Description className={cx(`font-serif text-base font-normal text-ink-2`)}>{description}</Description>
       )}
       {errorMessage !== undefined && (
-        <FieldError className={cx(`text-sm font-normal text-red-600`)}>{errorMessage}</FieldError>
+        <FieldError className={cx(`font-serif text-base font-normal text-error`)}>{errorMessage}</FieldError>
       )}
       <SelectPopover
         aria-label={ariaLabel}
@@ -184,13 +225,13 @@ export function Select({
         placement="bottom start"
         offset={4}
         onKeyDown={closeOnTab}
-        // Figma's "Listbox": white, a gray-200 border, `radius/md` and `shadow-md`, as wide as the
+        // Figma's "Listbox": `paper` in a 2px `ink` frame, square, with no shadow, as wide as the
         // Select. The UA popover styles (padding, border, colours) are reset by the Select's
         // `preflight`: the popover stays inside the Select's element.
-        className={cx(`w-80 rounded-md border border-gray-200 bg-white font-sans text-gray-900 shadow-md`)}
+        className={cx(`w-80 border-2 border-ink bg-paper font-serif text-ink`)}
       >
-        {/* The column the options sit in, Figma's "Options": `spacing/1` of padding. */}
-        <div className={cx(`flex flex-col p-1`)}>{options}</div>
+        {/* The column the options sit in, Figma's "Options": `spacing/1` of padding above and below. */}
+        <div className={cx(`flex flex-col py-1`)}>{options}</div>
       </SelectPopover>
     </Comp0Select>
   );
@@ -198,12 +239,34 @@ export function Select({
 
 export type SelectOptionProps = Comp0SelectOptionProps;
 
+// The text of an option's children, which the Select knows the option by when there is no
+// `textValue`: strings and numbers, and the children of elements, in order. Read from the
+// consumer's children, so the `✓` the option adds is never part of it. Undefined when there is none.
+function textOf(children: ReactNode): string | undefined {
+  const parts: string[] = [];
+  const walk = (node: ReactNode) => {
+    if (typeof node === "string" || typeof node === "number") parts.push(String(node));
+    else if (Array.isArray(node)) node.forEach(walk);
+    else if (isValidElement<{ children?: ReactNode }>(node)) walk(node.props.children);
+  };
+  walk(children);
+  const text = parts.join("").replace(/\s+/g, " ").trim();
+  if (text === "") return undefined;
+  return text;
+}
+
 /**
- * One option: `value` is what the Select reports, children are its label. Pointing at an option
- * focuses it, as the arrow keys do, so the highlighted option is always the focused one. A disabled
- * option can't be focused or picked. A consumer's handlers run after the focus and pointer ones.
+ * One option: `value` is what the Select reports, children are its label. The selected option has
+ * a `✓` (mono text-xs/medium) after its label; it is `aria-hidden`, and `aria-selected` carries
+ * the state.
+ * Pointing at an option focuses it, as the arrow keys do, so the highlighted option is always
+ * the focused one. A disabled option can't be focused or picked. A consumer's handlers run after
+ * the focus and pointer ones.
+ *
+ * The option is known to the Select by its label: `textValue` when given, else the text of its
+ * children (never the `✓`). Give `textValue` when the children's text isn't the label.
  */
-export function SelectOption({ className, disabled, ...props }: SelectOptionProps) {
+export function SelectOption({ className, disabled, children, textValue, ...props }: SelectOptionProps) {
   const { focusProps, isFocused } = useFocusRing({ disabled });
   const pointerProps = {
     onPointerMove(event: PointerEvent<HTMLElement>) {
@@ -216,21 +279,37 @@ export function SelectOption({ className, disabled, ...props }: SelectOptionProp
     <Comp0SelectOption
       {...(mergeProps(focusProps, pointerProps, props) as SelectOptionProps)}
       disabled={disabled}
+      textValue={textValue ?? textOf(children)}
       data-highlighted={dataAttr(isFocused && !disabled)}
-      // Highlighted is the option with focus; selected is fuchsia-700 and disabled gray-400, which
-      // never match together (a disabled option shows as disabled).
+      // The label is `ink`; highlighted (the option with focus) is `on-link` on `link`; selected
+      // is `brand`; disabled is `ink-3` struck through (Figma draws a solid line). The rules never
+      // match together: a disabled option is never highlighted or shown as selected, and a
+      // highlighted one beats selected, so the stylesheet's order doesn't matter.
       className={[
         cx(`
-          flex cursor-default items-center rounded-sm px-2 py-1.5 font-sans text-sm font-normal text-gray-900
-          outline-none
-          data-disabled:text-gray-400
-          data-highlighted:bg-gray-100
-          not-data-disabled:data-selected:text-fuchsia-700
+          flex cursor-default items-center gap-2 px-3 py-2 font-serif text-lg font-normal outline-none
+          not-data-disabled:not-data-highlighted:not-data-selected:text-ink
+          not-data-disabled:not-data-highlighted:data-selected:text-brand
+          not-data-disabled:data-highlighted:bg-link not-data-disabled:data-highlighted:text-on-link
+          data-disabled:text-ink-3 data-disabled:line-through
         `),
         className,
       ]
         .filter(Boolean)
         .join(" ")}
-    />
+    >
+      <span className={cx(`min-w-0 truncate`)}>{children}</span>
+      {/* Figma's "Check": the `✓`, after the label, in an 8px box in the option's colour. Only the
+          selected option shows it. */}
+      <span
+        aria-hidden="true"
+        className={cx(`
+          hidden w-2 shrink-0 font-mono text-xs font-medium
+          in-data-selected:block
+        `)}
+      >
+        ✓
+      </span>
+    </Comp0SelectOption>
   );
 }

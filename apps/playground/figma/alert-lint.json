@@ -1,6 +1,25 @@
 {
   "file": "5OcRRw5a7qZGsgC43FjCp9",
-  "node": "98:250",
-  "findings": [],
-  "hash": "1c4bf645"
+  "node": "98:250 249:472 249:474 249:476 249:478 249:455 249:460 249:465 249:470",
+  "findings": [
+    {"variant":"Alert/variant=inline, tone=info","layer":"","node":"98:234","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"Alert/variant=inline, tone=info","layer":"Band","node":"249:471","rule":"raw-color","field":"fills","value":"IMAGE"},
+    {"variant":"Alert/variant=inline, tone=info","layer":"Band","node":"249:471","rule":"raw-number","field":"strokeRightWeight","value":2},
+    {"variant":"Alert/variant=inline, tone=success","layer":"","node":"98:238","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"Alert/variant=inline, tone=success","layer":"Band","node":"249:473","rule":"raw-number","field":"strokeRightWeight","value":2},
+    {"variant":"Alert/variant=inline, tone=warning","layer":"","node":"98:242","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"Alert/variant=inline, tone=warning","layer":"Band","node":"249:475","rule":"raw-color","field":"fills","value":"IMAGE"},
+    {"variant":"Alert/variant=inline, tone=warning","layer":"Band","node":"249:475","rule":"raw-number","field":"strokeRightWeight","value":2},
+    {"variant":"Alert/variant=inline, tone=error","layer":"","node":"98:246","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"Alert/variant=inline, tone=error","layer":"Band","node":"249:477","rule":"raw-color","field":"fills","value":"IMAGE"},
+    {"variant":"Alert/variant=inline, tone=error","layer":"Band","node":"249:477","rule":"raw-number","field":"strokeRightWeight","value":2},
+    {"variant":"Alert/variant=banner, tone=info","layer":"","node":"249:451","rule":"raw-color","field":"fills","value":"IMAGE"},
+    {"variant":"Alert/variant=banner, tone=info","layer":"Box info","node":"249:455","rule":"raw-number","field":"strokeWeight","value":8},
+    {"variant":"Alert/variant=banner, tone=success","layer":"Box success","node":"249:460","rule":"raw-number","field":"strokeWeight","value":8},
+    {"variant":"Alert/variant=banner, tone=warning","layer":"","node":"249:461","rule":"raw-color","field":"fills","value":"IMAGE"},
+    {"variant":"Alert/variant=banner, tone=warning","layer":"Box warning","node":"249:465","rule":"raw-number","field":"strokeWeight","value":8},
+    {"variant":"Alert/variant=banner, tone=error","layer":"","node":"249:466","rule":"raw-color","field":"fills","value":"IMAGE"},
+    {"variant":"Alert/variant=banner, tone=error","layer":"Box error","node":"249:470","rule":"raw-number","field":"strokeWeight","value":8}
+  ],
+  "hash": "ce45f710"
 }

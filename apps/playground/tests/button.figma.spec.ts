@@ -41,6 +41,12 @@ for (const { mode, colorScheme, file, press } of modes) {
       await page.goto("/button/figma");
       await page.addStyleTag({ content: "* { transition: none !important; animation: none !important; }" });
       await waitForInter(page);
+      // The label is Crimson Pro, which waitForInter doesn't load: a test that measures before it
+      // arrives measures the fallback serif, which is wider.
+      await page.evaluate(async () => {
+        await document.fonts.load("700 16px 'Crimson Pro'");
+        await document.fonts.ready;
+      });
 
       let index = 0;
       if (state === "disabled") index = 1;

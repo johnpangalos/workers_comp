@@ -60,12 +60,6 @@
 }
 
 /*
- * The Theme collection's modes. Light is the default; dark follows the system unless an element
- * (usually <html>) says `data-theme="light"`, and `data-theme="dark"` forces it anywhere. The
- * selectors have no specificity, so an app's own rules win. theme.test.ts checks every value
- * against Figma's, and that the two dark blocks agree.
- */
-/*
  * What a touch press would otherwise draw over a control: the tap highlight (iOS, Android) and the
  * long-press callout (iOS). Tailwind has no utility for either.
  */
@@ -77,6 +71,12 @@
   -webkit-touch-callout: none;
 }
 
+/*
+ * The Theme collection's modes. Light is the default; dark follows the system unless an element
+ * (usually <html>) says `data-theme="light"`, and `data-theme="dark"` forces it anywhere. The
+ * selectors have no specificity, so an app's own rules win. theme.test.ts checks every value
+ * against Figma's, and that the two dark blocks agree.
+ */
 @layer theme {
   /* mode: Light */
   :where(:root, [data-theme="light"]) {

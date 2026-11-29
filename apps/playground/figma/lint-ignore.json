@@ -130,6 +130,6 @@
     "rule": "raw-color",
     "layer": "swatch",
     "field": "fills",
-    "reason": "The on.hold swatch's 120° hazard stripes are a tiled image (the Alert page's Stripes component) over a solid bound to `hazard`: Figma can't draw repeating stripes from variables. The solid is measured as the swatch's fill; in code the stripes are the theme's `stripes-hazard-ink stripe-0.75` utilities, the same ones the Alert uses, and aren't measured."
+    "reason": "The on.hold swatch's 120° hazard stripes are a tiled image (the Alert page's Stripes component) over a solid bound to `hazard`: Figma can't draw repeating stripes from variables. The solid is measured as the swatch's fill; in code the stripes are the theme's `stripes-hazard-ink stripe-0.75` utilities, the same ones the Alert restyle draws its bands with; the stripes themselves aren't measured."
   }
 ]

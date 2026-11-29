@@ -5,7 +5,7 @@ import {
   loadFigmaNodes,
   loadFigmaPage,
   skip,
-  waitForInter,
+  waitForFonts,
 } from "./figma";
 import { waitForFootnoteFonts } from "./footnote-fonts";
 
@@ -21,7 +21,7 @@ const dark = loadFigmaPage(new URL("../figma/link-dark.json", import.meta.url));
 async function prepare(page: Page, path: string) {
   await page.goto(path);
   await page.addStyleTag({ content: "* { transition: none !important; }" });
-  await waitForInter(page);
+  await waitForFonts(page);
   await waitForFootnoteFonts(page);
 }
 

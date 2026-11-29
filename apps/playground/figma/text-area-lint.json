@@ -1,6 +1,25 @@
 {
   "file": "5OcRRw5a7qZGsgC43FjCp9",
   "node": "98:133",
-  "findings": [],
-  "hash": "6eccb783"
+  "findings": [
+    {"variant":"state=focus, invalid=false","layer":"Control > focus ring","node":"249:755","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"state=focus, invalid=false","layer":"Control > focus ring","node":"249:755","rule":"raw-number","field":"width","value":330},
+    {"variant":"state=focus, invalid=false","layer":"Control > focus ring","node":"249:755","rule":"raw-number","field":"height","value":122},
+    {"variant":"state=default, invalid=true","layer":"Control > Stripes","node":"249:756","rule":"raw-color","field":"fills","value":"GRADIENT_LINEAR"},
+    {"variant":"state=default, invalid=true","layer":"Control > Stripes","node":"249:756","rule":"raw-number","field":"width","value":320},
+    {"variant":"state=default, invalid=true","layer":"Control > Stripes","node":"249:756","rule":"raw-number","field":"height","value":3},
+    {"variant":"state=hover, invalid=true","layer":"Control > Stripes","node":"249:757","rule":"raw-color","field":"fills","value":"GRADIENT_LINEAR"},
+    {"variant":"state=hover, invalid=true","layer":"Control > Stripes","node":"249:757","rule":"raw-number","field":"width","value":320},
+    {"variant":"state=hover, invalid=true","layer":"Control > Stripes","node":"249:757","rule":"raw-number","field":"height","value":3},
+    {"variant":"state=focus, invalid=true","layer":"Control > Stripes","node":"249:758","rule":"raw-color","field":"fills","value":"GRADIENT_LINEAR"},
+    {"variant":"state=focus, invalid=true","layer":"Control > Stripes","node":"249:758","rule":"raw-number","field":"width","value":320},
+    {"variant":"state=focus, invalid=true","layer":"Control > Stripes","node":"249:758","rule":"raw-number","field":"height","value":3},
+    {"variant":"state=focus, invalid=true","layer":"Control > focus ring","node":"249:759","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"state=focus, invalid=true","layer":"Control > focus ring","node":"249:759","rule":"raw-number","field":"width","value":330},
+    {"variant":"state=focus, invalid=true","layer":"Control > focus ring","node":"249:759","rule":"raw-number","field":"height","value":122},
+    {"variant":"state=readonly, invalid=true","layer":"Control > Stripes","node":"249:760","rule":"raw-color","field":"fills","value":"GRADIENT_LINEAR"},
+    {"variant":"state=readonly, invalid=true","layer":"Control > Stripes","node":"249:760","rule":"raw-number","field":"width","value":320},
+    {"variant":"state=readonly, invalid=true","layer":"Control > Stripes","node":"249:760","rule":"raw-number","field":"height","value":3}
+  ],
+  "hash": "33c2496f"
 }

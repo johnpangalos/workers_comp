@@ -1,0 +1,8 @@
+{
+  "file": "5OcRRw5a7qZGsgC43FjCp9",
+  "node": "249:432",
+  "findings": [
+    {"variant":"Tabs (dark)","layer":"States > focus","node":"249:446","rule":"raw-number","field":"strokeBottomWeight","value":4}
+  ],
+  "hash": "88df5499"
+}

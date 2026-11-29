@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test";
 
 /**
  * Waits until the page's serif (Crimson Pro) and mono (Fira Code) text is drawn in those faces, the
- * Footnote style's. Call it after `waitForInter(page)` and before measuring: in a fallback face,
+ * Footnote style's. Call it after `waitForFonts(page)` and before measuring: in a fallback face,
  * anything that hugs text has the wrong width.
  */
 export async function waitForFootnoteFonts(page: Page) {

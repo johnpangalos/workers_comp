@@ -1,0 +1,9 @@
+{
+  "file": "5OcRRw5a7qZGsgC43FjCp9",
+  "node": "249:383",
+  "findings": [
+    {"variant":"Card dark","layer":"Card","node":"249:384","rule":"raw-number","field":"strokeTopWeight","value":2},
+    {"variant":"Card dark","layer":"Card","node":"249:408","rule":"raw-number","field":"strokeWeight","value":2}
+  ],
+  "hash": "c951479a"
+}

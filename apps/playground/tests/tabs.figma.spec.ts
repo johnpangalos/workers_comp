@@ -1,27 +1,37 @@
-import { expect, test, type Locator } from "@playwright/test";
-import { expectToMatchFigma, loadFigmaNodes, waitForInter } from "./figma";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expectToMatchFigma, loadFigmaNodes, waitForFonts } from "./figma";
 
-// Every entry of the Figma "Tabs" node set (Tab, TabList, TabPanel and Tabs) against the rendered
-// tabs on the figma page: the values each is drawn with, exactly. A `> child` entry is the child
-// inside its parent: its y is its place in the parent, and its x too for the first child.
+// Every entry of the Figma "Tabs" node set (Tab, TabList, TabPanel and Tabs, Footnote style) against
+// the rendered tabs on the figma page: the values each is drawn with, exactly. A `> child` entry is
+// the child inside its parent: its y is its place in the parent, and its x too for the first child.
 const variants = loadFigmaNodes(new URL("../figma/tabs.json", import.meta.url));
 
 // The entries whose x is their place in the parent. The other children's x comes from the widths
 // of the text before them, which add up past a pixel, so only their y is compared.
-const firstChildren = ["TabList > Overview", "Tabs > TabList", "Tabs > Overview panel"];
+const firstChildren = ["TabList > overview", "Tabs > TabList", "Tabs > Overview panel"];
 
 // The entries that hold several text-hugging children: their width can't be compared exactly.
 const holdChildren = ["TabList", "Tabs", "Tabs > TabList"];
 
+// The labels are Crimson Pro (the Footnote serif): wait until its weights are loaded too.
+async function waitForSerif(page: Page) {
+  await page.evaluate(async () => {
+    await document.fonts.load("700 16px 'Crimson Pro'");
+    await document.fonts.load("400 18px 'Crimson Pro'");
+    await document.fonts.ready;
+  });
+}
+
 for (const [name, node] of Object.entries(variants)) {
-  // "Tab/selected=false, state=hover" → the Tab in the wrapper "false-hover". "TabList > Overview" →
-  // the Overview tab inside the TabList. "Tabs > Overview panel" → the panel inside the Tabs.
+  // "Tab/selected=false, state=hover" → the Tab in the wrapper "false-hover". "TabList > overview" →
+  // the overview tab inside the TabList. "Tabs > Overview panel" → the panel inside the Tabs.
   const [key, child] = name.split(" > ");
 
   test(name, async ({ page }) => {
     await page.goto("/tabs/figma");
     await page.addStyleTag({ content: "* { transition: none !important; }" });
-    await waitForInter(page);
+    await waitForFonts(page);
+    await waitForSerif(page);
 
     const tablist = page.locator('[data-figma="tablist"] [role="tablist"]');
     const tabsRoot = page.locator('[data-figma="tabs"] > [data-slot="tabs"]');

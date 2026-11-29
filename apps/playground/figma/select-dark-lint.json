@@ -1,0 +1,8 @@
+{
+  "file": "5OcRRw5a7qZGsgC43FjCp9",
+  "node": "249:661",
+  "findings": [
+    {"variant":"Select dark","layer":"Listbox","node":"249:681","rule":"raw-number","field":"strokeWeight","value":2}
+  ],
+  "hash": "d1d71dd1"
+}

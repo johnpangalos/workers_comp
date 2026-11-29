@@ -8,8 +8,8 @@ import { loadFigmaExport, nodesOf } from "./figma";
 //
 // A name in `var(...)` or `calc(...)` form is a variable's web code syntax. Any other name is a
 // variable's name (or its web, like `1px`), except `text` (a text style's name) and `effect` (an
-// effect style's name). A name that is none of these fails. A paint style (fill, stroke or
-// textColor bound to a colour style) isn't in the snapshot: its name is "figma: not measured".
+// effect style's name). A name that is none of these fails. A paint style (fill, stroke, textColor
+// or outline bound to a colour style) isn't in the snapshot: its name is "figma: not measured".
 // `opacity` is not measured either: Figma's opacity variables may be in percent.
 //
 // A variable matches when the export's value equals its value or one of its modes' values. A colour
@@ -60,7 +60,7 @@ function readSnapshot(file: SnapshotFile): Snapshot {
 
 const TOLERANCE = 0.01; // the export rounds to 2 decimals; so does the snapshot's alpha
 const CSS_NAME = /^(var|calc)\(/;
-const PAINT = new Set(["fill", "stroke", "textColor"]);
+const PAINT = new Set(["fill", "stroke", "textColor", "outline"]);
 const SIDED = new Set(["strokeWeight", "radius", "padding"]);
 // Recorded only inside `layout`, which an entry has when two or more children are laid out.
 const LAYOUT = new Set(["gap", "rowGap", "padding"]);
@@ -160,6 +160,8 @@ type Read = (entry: Json, text: Json | null) => unknown;
 const READ: Record<string, Read> = {
   fill: (entry) => entry.fill,
   stroke: (entry) => entry.stroke,
+  // A focus ring drawn as a separate frame: its token is the ring's colour.
+  outline: (entry) => (entry.outline as Json | null | undefined)?.color,
   strokeWeight: (entry) => entry.strokeWeight,
   radius: (entry) => entry.radius,
   opacity: (entry) => entry.opacity,
@@ -482,6 +484,13 @@ test.describe("the checker", () => {
   test("a colour with the variable's mode matches", () => {
     expect(problemsOf({ fill: "#101828", tokens: { fill: "var(--color-surface)" } })).toEqual([]);
     expect(problemsOf({ fill: "#202020", tokens: { fill: "var(--color-surface)" } })).toHaveLength(1);
+  });
+
+  test("an outline's token is checked against the outline's colour", () => {
+    const outline = { width: 2, offset: 2, color: "#155dfc" };
+    expect(problemsOf({ outline, tokens: { outline: "var(--color-blue-600)" } })).toEqual([]);
+    const off = { ...outline, color: "#101828" };
+    expect(problemsOf({ outline: off, tokens: { outline: "var(--color-blue-600)" } })).toHaveLength(1);
   });
 
   test("a bare web name (1px) resolves to its variable", () => {

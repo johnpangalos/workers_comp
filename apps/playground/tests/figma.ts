@@ -83,6 +83,14 @@ export type FigmaNode = Region & {
    */
   radius: number | [number, number, number, number] | null;
   rings: [color: string, spread: number][];
+  /**
+   * A focus ring Figma draws as a separate frame around the box, which CSS draws as the box's
+   * outline: its width, the gap from the box's edge to its inner edge, and its colour. Null where
+   * there is none; absent from an export that doesn't record it, which isn't compared.
+   */
+  outline?: { width: number; offset: number; color: string } | null;
+  /** Absolutely positioned children the export couldn't read as the outline, by layer name. */
+  unmeasured?: string[];
   /** Set by loadFigmaNodes and loadFigmaPage on a root (see nodesOf). Copies of the node keep it. */
   root?: true;
   /** Every shadow that isn't a ring (a blur, an offset, an inset ring), in the order CSS lists them. */
@@ -190,6 +198,10 @@ function restore(node: Json): Json {
  * an older export is taken as it is, and its absent fields are skipped. A root (a component's
  * variant, or a page entry with no parent) gets `root: true`: the fill check skips it, since its
  * DOM parent is the page's, not Figma's. The mark is on the data, so a copy of it keeps it.
+ *
+ * An export that records an outline on any node records it wherever there is one, so in a
+ * format-2 export its other boxes get `outline: null`: none is drawn. An export with no outline
+ * anywhere may not record them, so its boxes are left without one and the outline isn't compared.
  */
 export function nodesOf<T>(exported: Json): Record<string, T> {
   const { format, variants } = exported;
@@ -198,10 +210,13 @@ export function nodesOf<T>(exported: Json): Record<string, T> {
       `format ${JSON.stringify(format)} isn't one this helper reads: export it again with the current figma-flow`,
     );
   }
+  const entries = Object.entries(variants as Record<string, Json>);
+  const recordsOutline = entries.some(([, node]) => "outline" in node);
   const nodes: Record<string, T> = {};
-  for (const [key, value] of Object.entries(variants as Record<string, Json>)) {
+  for (const [key, value] of entries) {
     let node = value;
     if (format === 2) node = restore(structuredClone(value));
+    if (format === 2 && recordsOutline && node.type !== "TEXT") fillIn(node, { outline: null });
     // A page entry is a root when its parent is null; a component variant when its key has no " > ".
     let root = !key.includes(" > ");
     if ("parent" in node) root = node.parent === null;
@@ -603,9 +618,9 @@ async function expectFillMatches(element: Locator, sizing: [Sizing, Sizing]) {
 
 /**
  * Compares the values an element is drawn with against its Figma node, exactly: size, opacity,
- * fill, border (or outline), radius, shadows, focus rings, the layout's justify, align, wrap and
- * padding, the min and max sizes, and the label's colour and type. Screenshots are for a person or
- * a model to look at; this is the part that can't be fuzzy.
+ * fill, border (or outline), radius, shadows, focus rings (spread shadows, or an outline), the
+ * layout's justify, align, wrap and padding, the min and max sizes, and the label's colour and
+ * type. Screenshots are for a person or a model to look at; this is the part that can't be fuzzy.
  *
  * Two allowances. The box may be under a pixel off: Figma snaps a text box to whole pixels
  * and a browser doesn't, so anything that hugs text differs by a fraction. Colours may
@@ -876,6 +891,21 @@ export async function expectToMatchFigma(
       expectSameColor(rendered.rings[i]?.[0] ?? null, color, `ring ${i + 1}`),
     );
   }
+
+  // A focus ring Figma draws as a separate frame is the element's outline in CSS: solid, at the
+  // ring's width, offset and colour. Where the export says there is none, none is drawn, unless
+  // the outline is the node's outside stroke, which is compared above.
+  if (figma.outline) {
+    expect.soft(rendered.outline.style, "outline style").toBe("solid");
+    expect.soft(rendered.outline.width, "outline width").toBe(figma.outline.width);
+    expect.soft(rendered.outline.offset, "outline offset").toBe(figma.outline.offset);
+    expectSameColor(rendered.outline.color, figma.outline.color, "outline colour");
+  }
+  if (figma.outline === null && figma.strokeAlign !== "outside") {
+    expect.soft(rendered.outline.width, "outline width").toBe(0);
+  }
+  // A child the export couldn't read isn't compared; say so rather than pass quietly.
+  expect.soft(figma.unmeasured ?? [], "layers the export couldn't read as the outline").toEqual([]);
 
   if (figma.shadows) {
     expect

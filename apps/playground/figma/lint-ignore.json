@@ -487,7 +487,7 @@
     "rule": "raw-number",
     "layer": "",
     "field": "strokeBottomWeight",
-    "reason": "The selected tab's 4px brand underline (Tab) and the list's 2px ink line (TabList). Tailwind's theme has no variable for border widths (border-2 and border-4 are bare widths, not theme tokens), so there is none in Figma to bind it to; the export still records the width, and expectToMatchFigma compares it with the rendered border."
+    "reason": "The selected tab's 4px brand underline, an unselected tab's own 2px ink line (which keeps the list's line drawn under a hovered tab), and the list's 2px ink line (TabList). Tailwind's theme has no variable for border widths (border-2 and border-4 are bare widths, not theme tokens), so there is none in Figma to bind it to; the export still records the width, and expectToMatchFigma compares it with the rendered border."
   },
   {
     "node": "18:13 18:14 18:21 18:23",
@@ -522,7 +522,7 @@
     "rule": "raw-number",
     "layer": "Tab",
     "field": "strokeBottomWeight",
-    "reason": "The selected tab instance's 4px brand underline in the TabList. Tailwind's theme has no variable for border widths (border-2 and border-4 are bare widths, not theme tokens), so there is none in Figma to bind it to; the export still records the width, and expectToMatchFigma compares it with the rendered border."
+    "reason": "The tab instances' bottom lines in the TabList: the selected tab's 4px brand underline and the others' own 2px ink line. Tailwind's theme has no variable for border widths (border-2 and border-4 are bare widths, not theme tokens), so there is none in Figma to bind it to; the export still records the width, and expectToMatchFigma compares it with the rendered border."
   },
   {
     "node": "18:13 18:14 18:21 18:23",
@@ -656,5 +656,19 @@
     "layer": "arrow",
     "field": "height",
     "reason": "The arrow is a vector, a 10 by 5 triangle, which the export can't read; in code it is a fixed 10 by 5 SVG drawn at those numbers, because Figma has no spacing variable for 5px to bind its height to. The tooltip spec checks it explicitly: 10 by 5, in the box's colour, centred under the box."
+  },
+  {
+    "node": "249:432",
+    "rule": "raw-number",
+    "layer": "States > hover",
+    "field": "strokeBottomWeight",
+    "reason": "The unselected tab's own 2px ink line (hovered tab), in Dark mode, which keeps the list's line drawn under a hovered tab. Tailwind's theme has no variable for border widths (border-2 and border-4 are bare widths, not theme tokens), so there is none in Figma to bind it to; the export still records the width, and expectToMatchFigma compares it with the rendered border."
+  },
+  {
+    "node": "249:432",
+    "rule": "raw-number",
+    "layer": "States > disabled",
+    "field": "strokeBottomWeight",
+    "reason": "The unselected tab's own 2px ink line (disabled tab), in Dark mode, which keeps the list's line drawn under a hovered tab. Tailwind's theme has no variable for border widths (border-2 and border-4 are bare widths, not theme tokens), so there is none in Figma to bind it to; the export still records the width, and expectToMatchFigma compares it with the rendered border."
   }
 ]

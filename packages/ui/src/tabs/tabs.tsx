@@ -93,19 +93,20 @@ export function Tab({ className, disabled, ...props }: TabProps) {
       disabled={disabled}
       data-hovered={dataAttr(isHovered && !disabled)}
       data-focus-visible={dataAttr(isFocusVisible)}
-      // The native button is reset by the Tabs' `preflight`. A selected disabled tab keeps the
-      // disabled colours, and a hovered selected tab keeps its brand label.
+      // The native button is reset by the Tabs' `preflight`. Each tab draws its own piece of the
+      // list's line (ink, or the selected tab's brand underline) over the list's own border, so a
+      // hovered tab's fill never hides it. A selected disabled tab keeps the disabled colours, and a
+      // hovered selected tab keeps its brand label.
       className={[
         cx(`
-          -mb-0.5 inline-flex items-center justify-center px-4 py-2 font-serif text-base font-bold text-ink-2
-          outline-none
+          -mb-0.5 inline-flex items-center justify-center border-b-2 border-solid border-ink px-4 pt-2 pb-1.5
+          font-serif text-base font-bold text-ink-2 outline-none
           data-disabled:pointer-events-none data-disabled:text-ink-3 data-disabled:line-through
           data-focus-visible:outline-2 data-focus-visible:-outline-offset-4 data-focus-visible:outline-brand
           data-focus-visible:outline-dotted
           data-hovered:bg-wash
           not-data-selected:data-hovered:text-ink
-          data-selected:border-b-4 data-selected:border-solid data-selected:border-brand data-selected:pb-1
-          data-selected:text-brand
+          data-selected:border-b-4 data-selected:border-brand data-selected:pb-1 data-selected:text-brand
           data-selected:data-disabled:text-ink-3
         `),
         className,

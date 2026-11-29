@@ -1,6 +1,6 @@
 export { Alert, type AlertProps, type AlertTone } from "./alert/alert";
 export { Badge, type BadgeProps, type BadgeStatus } from "./badge/badge";
-export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from "./button/button";
+export { Button, type ButtonProps, type ButtonVariant } from "./button/button";
 export {
   Card,
   CardCode,

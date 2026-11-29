@@ -1,7 +1,11 @@
-// Returns the prototype transitions of a component set as the text of an export file
-// (apps/playground/figma/<name>-motion.json): for each variant that changes to another one, the
-// trigger, the duration and the easing curve. Read-only. The figma-flow skill's export-node
-// doesn't read prototype reactions, so this fills that gap until it does.
+// Returns the motion of a component set as the text of an export file
+// (apps/playground/figma/<name>-motion.json). Read-only. The figma-flow skill's export-node reads
+// neither, so this fills that gap until it does:
+// - Prototype transitions: for each variant that changes to another one, the trigger, the duration
+//   and the easing curve, keyed `<variant> -> <variant>`.
+// - Keyframes: for each layer inside a variant that has manual keyframe tracks (Figma's motion
+//   timeline), each track's keyframes as `ms` (the timeline position), `value` (a number; a scale
+//   whose x and y differ is [x, y]) and the easing into it, keyed `<variant> > <layer>`.
 //
 // Run it with the Figma MCP's `use_figma`: paste this file and end with
 // `return await exportMotion("39:15");`, then save the result exactly as returned. Its last line
@@ -39,6 +43,38 @@ async function exportMotion(setId) {
             transition: transition.type,
             durationMs: round(transition.duration * 1000, 0),
             easing,
+          },
+        ]);
+      }
+    }
+  }
+
+  // Keyframe tracks on the layers inside each variant. A keyframe's easing is how it is reached from
+  // the one before, so the first one's is left out.
+  const easingOf = (easing) => {
+    const curve = easing?.easingFunctionCubicBezier;
+    if (curve) return [curve.x1, curve.y1, curve.x2, curve.y2].map((n) => round(n, 3));
+    return easing?.type ?? null;
+  };
+  const valueOf = ({ value }) => {
+    if (typeof value === "number") return round(value, 3);
+    if (value.x === value.y) return round(value.x, 3);
+    return [round(value.x, 3), round(value.y, 3)];
+  };
+  for (const variant of set.children) {
+    for (const layer of variant.findAll(() => true)) {
+      const tracks = layer.manualKeyframeTracks ?? {};
+      for (const [field, track] of Object.entries(tracks)) {
+        if (!track?.keyframes) continue;
+        entries.push([
+          `${variant.name} > ${layer.name}`,
+          {
+            track: field,
+            keyframes: track.keyframes.map((keyframe, i) => ({
+              ms: round(keyframe.timelinePosition * 1000, 0),
+              value: valueOf(keyframe.value),
+              ...(i > 0 && { easing: easingOf(keyframe.easing) }),
+            })),
           },
         ]);
       }

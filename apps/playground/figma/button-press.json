@@ -1,0 +1,12 @@
+{
+  "file": "5OcRRw5a7qZGsgC43FjCp9",
+  "node": "249:771 249:773 249:775 249:777",
+  "format": 2,
+  "variants": {
+    "press": {"id":"249:771","x":0,"y":0,"width":84,"height":40,"fill":"#8a0194","stroke":"#8a0194","strokeWeight":2,"radius":12,"sizing":["fixed","fixed"],"tokens":{"fill":"var(--color-brand-hi)","stroke":"var(--color-brand-hi)","radius":"var(--radius-xl)"},"type":"FRAME","parent":null},
+    "press (2)": {"id":"249:773","x":0,"y":0,"width":84,"height":40,"fill":"#f5f5f4","stroke":"#1c1917","strokeWeight":2,"radius":12,"sizing":["fixed","fixed"],"tokens":{"fill":"var(--color-wash)","stroke":"var(--color-ink)","radius":"var(--radius-xl)"},"type":"FRAME","parent":null},
+    "press (3)": {"id":"249:775","x":0,"y":0,"width":72,"height":40,"fill":"#f5f5f4","radius":12,"sizing":["fixed","fixed"],"tokens":{"fill":"var(--color-wash)","radius":"var(--radius-xl)"},"type":"FRAME","parent":null},
+    "press (4)": {"id":"249:777","x":0,"y":0,"width":84,"height":40,"fill":"#f5f5f4","stroke":"#e7000b","strokeWeight":2,"radius":12,"sizing":["fixed","fixed"],"tokens":{"fill":"var(--color-wash)","stroke":"var(--color-error)","radius":"var(--radius-xl)"},"type":"FRAME","parent":null}
+  },
+  "hash": "7f06adbd"
+}

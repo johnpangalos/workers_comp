@@ -1,24 +1,26 @@
 import { TextArea } from "@workers-comp/ui";
 
-const states = ["default", "hover", "focus", "disabled"] as const;
+const states = ["default", "hover", "focus", "readonly", "disabled"] as const;
 const invalids = [false, true] as const;
 
 // The page the Figma comparison drives (tests/text-area.figma.spec.ts): one TextArea per Figma
-// variant (state × invalid), on white with the Figma texts, each in a wrapper the spec can find.
-// Each wrapper is the Figma component's width (spacing/80); the spec puts the hover and focus ones
-// in their state the way a person would.
+// variant (state × invalid), on paper with the Figma texts and its count of 500, each in a wrapper
+// the spec can find. The spec puts the hover and focus ones in their state the way a person would;
+// read-only and disabled are props. It runs the page in light and in dark, against Figma's two modes.
 export default function Figma() {
   return (
-    <div className="flex w-fit flex-col items-start gap-8 bg-white p-8">
+    <div className="grid w-fit grid-cols-5 gap-12 bg-paper p-8">
       {invalids.flatMap((invalid) =>
         states.map((state) => (
-          <div key={`${state}-${invalid}`} data-figma={`${state}-${invalid}`} className="w-80">
+          <div key={`${state}-${invalid}`} data-figma={`${state}-${invalid}`}>
             <TextArea
-              label="Injury description"
-              placeholder="What happened, and how were you hurt?"
-              description="Say when, where and how it happened."
-              errorMessage="Describe the injury before you continue."
+              label="what.happened"
+              placeholder="In your own words."
+              description="Where you were and what you did."
+              errorMessage="Tell us what happened before you continue."
+              maxLength={500}
               invalid={invalid}
+              readOnly={state === "readonly"}
               disabled={state === "disabled"}
             />
           </div>

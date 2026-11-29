@@ -740,6 +740,14 @@ export async function expectToMatchFigma(
       range.setEnd(last, last.length);
       labelX = range.getBoundingClientRect().left - el.getBoundingClientRect().left;
     }
+    // Where the label's text starts, measured from the element's top edge: below the padding, and in
+    // an <input>, which has no text nodes to measure, also as far down as the browser centres its one
+    // line in the content box, as Figma centres a text in a box of a fixed height.
+    let labelY = px(style.paddingTop) + borders[0]!;
+    if (el.tagName === "INPUT") {
+      const content = el.clientHeight - px(style.paddingTop) - px(style.paddingBottom);
+      labelY += (content - parseFloat(style.lineHeight)) / 2;
+    }
     // The decorations drawn on the label: those set on its parent and each ancestor up to and
     // including the element (the decoration is drawn over what's inside it, not what's outside).
     const owner = first?.parentElement ?? el;
@@ -837,7 +845,7 @@ export async function expectToMatchFigma(
       },
       label: {
         x: labelX,
-        y: px(style.paddingTop) + borders[0]!,
+        y: labelY,
         height: parseFloat(style.lineHeight),
         color: hex(style.color),
         fontSize: parseFloat(style.fontSize),

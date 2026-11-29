@@ -49,7 +49,7 @@ describe("Tabs", () => {
     const root = container.firstElementChild!;
     expect(root.tagName).toBe("DIV");
     expect(root).toHaveAttribute("data-slot", "tabs");
-    expect(root).toHaveClass("flex", "flex-col", "items-start", "gap-3");
+    expect(root).toHaveClass("flex", "flex-col", "items-start", "gap-4");
     expect(root.getAttribute("class")).not.toMatch(noStrayClasses);
   });
 
@@ -116,14 +116,8 @@ describe("Tabs", () => {
 describe("TabList", () => {
   it("is role=tablist with its own classes, and appends className", () => {
     const own = ownClasses();
-    expect(own.tabList.split(" ")).toEqual([
-      "inline-flex",
-      "items-start",
-      "gap-1",
-      "rounded-lg",
-      "bg-gray-100",
-      "p-1",
-    ]);
+    // A row 2px apart, with no track: no fill, padding or corners of its own.
+    expect(own.tabList.split(" ")).toEqual(["inline-flex", "items-start", "gap-0.5"]);
     render(
       <Tabs defaultValue="a">
         <TabList className="w-full" aria-label="Account">
@@ -308,20 +302,41 @@ describe("Tab", () => {
   });
 
   it.each([
-    ["the medium label", "font-medium"],
-    ["the grey label", "text-gray-600"],
-    ["the rounded corners", "rounded-md"],
-    ["the horizontal padding", "px-3"],
-    ["the vertical padding", "py-1.5"],
+    ["the semibold label", "font-semibold"],
+    ["the tonal fill", "bg-fuchsia-100"],
+    ["the tonal label", "text-fuchsia-950"],
+    ["the start corners inside the group", "rounded-s-lg"],
+    ["the end corners inside the group", "rounded-e-lg"],
+    ["the pill start corners when first", "first:rounded-s-pill-sm"],
+    ["the pill end corners when last", "last:rounded-e-pill-sm"],
+    ["the tight start corners right after the selected tab", "[[data-selected]+&]:rounded-s-sm"],
+    ["the tight end corners right before the selected tab", "has-[+[data-selected]]:rounded-e-sm"],
+    ["the horizontal padding", "px-4"],
+    ["the vertical padding", "py-2.5"],
     ["the 14px label", "text-sm"],
-    ["the hover label", "data-hovered:text-gray-900"],
-    ["the selected background", "data-selected:bg-white"],
-    ["the selected label", "data-selected:text-gray-900"],
+    [
+      "the hover fill, only while unselected and enabled",
+      "not-data-disabled:not-data-selected:data-hovered:bg-fuchsia-200",
+    ],
+    ["the hover's 150ms", "not-data-disabled:not-data-selected:data-hovered:duration-150"],
+    ["the hover's curve", "not-data-disabled:not-data-selected:data-hovered:ease-in-out"],
+    ["the selected start corners", "data-selected:rounded-s-pill-sm"],
+    ["the selected end corners", "data-selected:rounded-e-pill-sm"],
+    ["the selected fill", "data-selected:bg-fuchsia-700"],
+    ["the selected label", "data-selected:text-white"],
+    ["the disabled fill", "data-disabled:bg-gray-100"],
     ["the disabled label", "data-disabled:text-gray-400"],
+    ["the selected disabled fill", "data-selected:data-disabled:bg-gray-100"],
     ["the selected disabled label", "data-selected:data-disabled:text-gray-400"],
-    ["the focus ring", "data-focus-visible:ring-2"],
-    ["the focus ring colour", "data-focus-visible:ring-fuchsia-600"],
-    ["the focus ring offset", "data-focus-visible:ring-offset-2"],
+    ["the focus ring", "data-focus-visible:outline-2"],
+    ["the focus ring offset", "data-focus-visible:outline-offset-2"],
+    ["the focus ring colour", "data-focus-visible:outline-fuchsia-600"],
+    ["the focus ring style", "data-focus-visible:outline-solid"],
+    ["no outline otherwise", "outline-none"],
+    ["the colours and corners transitioned", "transition-colors-radius"],
+    ["the spring's 400ms", "duration-400"],
+    ["the spring", "ease-spring"],
+    ["no motion when reduced", "motion-reduce:transition-none"],
   ])("the rendered tab has %s", (_, expected) => {
     render(<Example defaultValue="overview" />);
     expect(tab("Activity")).toHaveClass(expected);
@@ -365,6 +380,60 @@ describe("Tab", () => {
     await user.hover(tab("B"));
     expect(tab("B")).not.toHaveAttribute("data-hovered");
   });
+
+  it("the tabs are the tablist's only children, siblings in order, so first, last and the neighbour rules see them", () => {
+    render(<Example defaultValue="activity" />);
+    const list = screen.getByRole("tablist");
+    expect([...list.children]).toEqual([tab("Overview"), tab("Activity"), tab("Settings")]);
+    // The neighbour selectors find the selected tab as a sibling.
+    expect(tab("Overview").nextElementSibling).toHaveAttribute("data-selected", "");
+    expect(tab("Settings").previousElementSibling).toHaveAttribute("data-selected", "");
+  });
+
+  it("data-selected moves with the selection, by click and by arrow keys, so the neighbours follow", async () => {
+    const user = userEvent.setup();
+    render(<Example defaultValue="overview" />);
+    await user.click(tab("Activity"));
+    expect(screen.getByRole("tablist").querySelectorAll("[data-selected]")).toEqual(
+      expect.objectContaining({ length: 1 }),
+    );
+    expect(tab("Activity")).toHaveAttribute("data-selected", "");
+    expect(tab("Overview")).not.toHaveAttribute("data-selected");
+    await user.keyboard("{ArrowLeft}");
+    expect(tab("Overview")).toHaveAttribute("data-selected", "");
+    expect(tab("Activity")).not.toHaveAttribute("data-selected");
+  });
+
+  it("a defaultValue matching no tab leaves no tab data-selected, so no corner tightens", () => {
+    render(<Example defaultValue="missing" />);
+    expect(screen.getByRole("tablist").querySelector("[data-selected]")).toBeNull();
+  });
+
+  it("position and neighbor are not props: the same classes render wherever a tab sits", () => {
+    render(<Example defaultValue="activity" />);
+    const classes = ["Overview", "Activity", "Settings"].map((name) => tab(name).getAttribute("class"));
+    expect(new Set(classes).size).toBe(1);
+  });
+
+  it("a consumer's rounded-none comes after every corner class, on a neighbour and on the selected tab", () => {
+    render(
+      <Tabs defaultValue="b">
+        <TabList>
+          <Tab value="a" className="rounded-none">
+            A
+          </Tab>
+          <Tab value="b" className="rounded-none">
+            B
+          </Tab>
+        </TabList>
+      </Tabs>,
+    );
+    for (const name of ["A", "B"]) {
+      const classes = tab(name).getAttribute("class")!.split(" ");
+      expect(classes.at(-1)).toBe("rounded-none");
+      expect(classes.slice(0, -1)).not.toContain("rounded-none");
+    }
+  });
 });
 
 describe("TabPanel", () => {
@@ -404,7 +473,7 @@ describe("TabPanel", () => {
   it.each([
     ["the column layout", "flex-col"],
     ["the start alignment", "items-start"],
-    ["the 16px padding", "p-4"],
+    ["the 24px padding", "p-6"],
     ["the 14px text", "text-sm"],
     ["the regular weight", "font-normal"],
     ["the grey text", "text-gray-700"],
@@ -466,8 +535,12 @@ describe("Tabs classes", () => {
     (part) => {
       const classes = ownClasses()[part].split(" ");
       expect(classes.length).toBeGreaterThan(0);
-      // An arbitrary value is `w-[137px]` or `text-[#…]`; a data attribute selector is `data-[…]`.
-      expect(classes.filter((name) => /(?<!data)-\[/.test(name))).toEqual([]);
+      // An arbitrary value is `w-[137px]` or `text-[#…]`: brackets in the utility itself. Brackets
+      // in a variant (`data-[…]:`, `has-[…]:`, `[[data-selected]+&]:`) are selectors, not values.
+      const utility = (name: string) => name.replace(/^(?:(?:[^:[]|\[[^\]]*\]+)*:)*/, "");
+      expect(classes.map(utility).filter((name) => name.includes("["))).toEqual([]);
+      expect(utility("hover:w-[137px]")).toBe("w-[137px]");
+      expect(utility("[[data-selected]+&]:rounded-s-sm")).toBe("rounded-s-sm");
     },
   );
 });

@@ -1,0 +1,9 @@
+{
+  "file": "5OcRRw5a7qZGsgC43FjCp9",
+  "node": "18:13",
+  "variants": {
+    "selected=false, state=default, position=middle, neighbor=none -> selected=false, state=hover, position=middle, neighbor=none": {"trigger":"ON_HOVER","transition":"SMART_ANIMATE","durationMs":150,"easing":[0.4,0,0.2,1]},
+    "selected=false, state=hover, position=middle, neighbor=none -> selected=true, state=default, position=middle, neighbor=none": {"trigger":"ON_CLICK","transition":"SMART_ANIMATE","durationMs":400,"easing":{"spring":{"mass":1,"stiffness":700,"damping":30}}}
+  },
+  "hash": "e01a7f07"
+}

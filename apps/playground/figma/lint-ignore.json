@@ -103,5 +103,26 @@
     "layer": "focus ring",
     "field": "height",
     "reason": "The focus ring's size follows the button through its stretch constraints (2px outside each edge), so it can't be a variable: it differs per size. In code it is the outline's offset (outline-offset-2) around the button's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "18:13 18:14 18:21 18:23",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "strokeWeight",
+    "reason": "The focus ring is drawn in code with CSS outline (outline-2, a bare 2px width). Tailwind's theme has no variable for outline widths, so there is none in Figma to bind it to; the export still records the 2px, and expectToMatchFigma compares it with the rendered outline-width."
+  },
+  {
+    "node": "18:13 18:14 18:21 18:23",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "width",
+    "reason": "The focus ring's size follows the tab through its stretch constraints (2px outside each edge), so it can't be a variable: it differs per label. In code it is the outline's offset (outline-offset-2) around the tab's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "18:13 18:14 18:21 18:23",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "height",
+    "reason": "The focus ring's size follows the tab through its stretch constraints (2px outside each edge), so it can't be a variable. In code it is the outline's offset (outline-offset-2) around the tab's own box, which expectToMatchFigma measures."
   }
 ]

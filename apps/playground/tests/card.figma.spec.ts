@@ -66,7 +66,7 @@ function locate(page: Page, key: string): Locator {
       else element = element.locator("[data-slot=card-detail-term]");
     } else if (name === previous && ["open", "Go to claim"].includes(name)) {
       // A Badge's or Button's label: the page wraps it in a span, as the Badge and Button pages do.
-      element = element.locator(":scope > span:not([data-slot])");
+      element = element.locator(":scope > span:not([data-slot]):not([aria-hidden])");
     } else if (name === previous) {
       // An instance's own text: the element that holds it.
     } else if (row >= 0) element = element.locator("[data-slot=card-detail]").nth(row);

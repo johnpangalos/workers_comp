@@ -77,7 +77,7 @@ wrong, say so and leave the code matching Figma.
 | Effect style `shadow-md` | `shadow-md` |
 | Auto layout | Flexbox: direction, `gap-*`, `p-*`, alignment; hug is the default, fill is `flex-1` or `w-full`. |
 | Component | The component of the same name from `@workers-comp/ui`. Never rebuild its markup. |
-| Component property `variant=outline` | The prop of the same name and value: `variant="outline"`. |
+| Component property `variant=outlined` | The prop of the same name and value: `variant="outlined"`. |
 | `state` variant (hover, active, focus, disabled) | Not a prop. comp0's `data-hovered`, `data-pressed`, `data-focus-visible`, `data-disabled`. |
 | Text property (`Label`) | `children` |
 
@@ -92,6 +92,7 @@ Components so far:
 | Tabs | `18:23` | `Tabs`, `TabList`, `Tab`, `TabPanel` from `@workers-comp/ui` (`packages/ui/src/tabs/tabs.tsx`); Figma's parts are TabList `18:14`, Tab `18:13`, TabPanel `18:21` |
 | TextField | `98:232` | `TextField` from `@workers-comp/ui` (`packages/ui/src/text-field/text-field.tsx`); Figma's text properties `label`, `placeholder`, `value`, `description`, `errorMessage` are the props of the same name |
 | TextArea | `98:133` | `TextArea` from `@workers-comp/ui` (`packages/ui/src/text-area/text-area.tsx`) |
+| Alert | `98:250` | `Alert` from `@workers-comp/ui` (`packages/ui/src/alert/alert.tsx`); Figma's Title text property is `title`, its Description is `children` |
 
 Rules:
 

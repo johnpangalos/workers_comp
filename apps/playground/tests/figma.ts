@@ -645,11 +645,19 @@ async function expectFillMatches(element: Locator, sizing: [Sizing, Sizing]) {
  * whose fractions add up past a pixel. Not where the font differs from the design's: that is a
  * failure to report, and turning the check off hides it. Pass `sizing: false` where the parent's
  * layout differs from Figma's on purpose.
+ *
+ * `unmeasured` names, with the reason, a layer the export lists in `unmeasured` that the spec
+ * checks another way (a field's error stripes, which Figma draws as a gradient the export can't
+ * read). Each one named must be in the export's list, and every other layer there still fails.
  */
 export async function expectToMatchFigma(
   element: Locator,
   figma: FigmaNode,
-  { width = true, sizing = true } = {},
+  {
+    width = true,
+    sizing = true,
+    unmeasured = {},
+  }: { width?: boolean; sizing?: boolean; unmeasured?: Record<string, string> } = {},
 ) {
   const box = await element.boundingBox();
   expect(box, "element is not rendered").not.toBeNull(); // hard: nothing else can be measured
@@ -935,7 +943,16 @@ export async function expectToMatchFigma(
     expect.soft(rendered.outline.width, "outline width").toBe(0);
   }
   // A child the export couldn't read isn't compared; say so rather than pass quietly.
-  expect.soft(figma.unmeasured ?? [], "layers the export couldn't read as the outline").toEqual([]);
+  const listed = figma.unmeasured ?? [];
+  for (const layer of Object.keys(unmeasured)) {
+    expect.soft(listed, `"${layer}" is checked another way, but the export doesn't list it`).toContain(layer);
+  }
+  expect
+    .soft(
+      listed.filter((layer) => !(layer in unmeasured)),
+      "layers the export couldn't read as the outline",
+    )
+    .toEqual([]);
 
   if (figma.shadows) {
     expect

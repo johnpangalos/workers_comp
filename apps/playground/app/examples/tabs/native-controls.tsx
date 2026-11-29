@@ -4,7 +4,7 @@ import { Tab, TabList, TabPanel, Tabs } from "@workers-comp/ui";
 // reset must leave them with the browser's look and size (tests/tabs.native-controls.spec.ts).
 export default function NativeControls() {
   return (
-    <div className="flex w-fit flex-col items-start bg-white p-8">
+    <div className="flex w-fit flex-col items-start bg-paper p-8 text-ink">
       <Tabs defaultValue="notify">
         <TabList>
           <Tab value="notify">Notify</Tab>

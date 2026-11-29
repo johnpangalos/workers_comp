@@ -24,15 +24,15 @@ export default function ClaimContact() {
   }
 
   return (
-    <div className="flex min-h-screen items-start justify-center bg-gray-50 p-4 sm:p-12">
+    <div className="flex min-h-screen items-start justify-center bg-wash p-4 sm:p-12">
       <form
         noValidate
         onSubmit={submit}
-        className="flex w-full max-w-md flex-col gap-5 rounded-lg bg-white p-6 shadow-sm ring-1 ring-gray-200"
+        className="flex w-full max-w-md flex-col gap-5 rounded-lg bg-paper p-6 shadow-sm ring-1 ring-rule"
       >
         <div>
-          <h1 className="text-base font-semibold text-gray-900">Who should we contact about this claim?</h1>
-          <p className="mt-1 text-sm text-gray-500">Step 2 of 4: contact details</p>
+          <h1 className="text-base font-semibold text-ink">Who should we contact about this claim?</h1>
+          <p className="mt-1 text-sm text-ink-3">Step 2 of 4: contact details</p>
         </div>
         <TextField
           label="Claim number"
@@ -90,7 +90,7 @@ export default function ClaimContact() {
           errorMessage={errors.phone}
           className="w-full"
         />
-        {sent && <p className="text-sm text-gray-600">Saved. Next: details of the injury.</p>}
+        {sent && <p className="text-sm text-ink-2">Saved. Next: details of the injury.</p>}
         <div className="flex justify-end">
           <Button type="submit">Continue</Button>
         </div>

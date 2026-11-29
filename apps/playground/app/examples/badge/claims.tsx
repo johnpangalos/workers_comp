@@ -12,7 +12,7 @@ const claims: [id: string, title: string, status: BadgeStatus, label: string][] 
 // the status in the Footnote style's dot.case, as the badge's `children`.
 export default function Claims() {
   return (
-    <div className="flex min-h-screen items-start justify-center bg-paper p-12">
+    <div className="flex min-h-screen items-start justify-center bg-paper p-4 sm:p-12">
       <ul className="w-full max-w-xl divide-y divide-rule">
         {claims.map(([id, title, status, label]) => (
           <li key={id} className="flex items-center gap-4 py-3">

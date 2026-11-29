@@ -1,6 +1,27 @@
 {
   "file": "5OcRRw5a7qZGsgC43FjCp9",
   "node": "100:43 100:52 100:53 100:54 100:79",
-  "findings": [],
-  "hash": "7acdfc2b"
+  "findings": [
+    {"variant":"SelectTrigger/state=focus, invalid=false","layer":"focus ring","node":"249:128","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"SelectTrigger/state=focus, invalid=false","layer":"focus ring","node":"249:128","rule":"raw-number","field":"width","value":330},
+    {"variant":"SelectTrigger/state=focus, invalid=false","layer":"focus ring","node":"249:128","rule":"raw-number","field":"height","value":50},
+    {"variant":"SelectTrigger/state=default, invalid=true","layer":"Stripes","node":"249:656","rule":"raw-color","field":"fills","value":"GRADIENT_LINEAR"},
+    {"variant":"SelectTrigger/state=default, invalid=true","layer":"Stripes","node":"249:656","rule":"raw-number","field":"width","value":320},
+    {"variant":"SelectTrigger/state=default, invalid=true","layer":"Stripes","node":"249:656","rule":"raw-number","field":"height","value":3},
+    {"variant":"SelectTrigger/state=hover, invalid=true","layer":"Stripes","node":"249:657","rule":"raw-color","field":"fills","value":"GRADIENT_LINEAR"},
+    {"variant":"SelectTrigger/state=hover, invalid=true","layer":"Stripes","node":"249:657","rule":"raw-number","field":"width","value":320},
+    {"variant":"SelectTrigger/state=hover, invalid=true","layer":"Stripes","node":"249:657","rule":"raw-number","field":"height","value":3},
+    {"variant":"SelectTrigger/state=focus, invalid=true","layer":"focus ring","node":"249:134","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"SelectTrigger/state=focus, invalid=true","layer":"focus ring","node":"249:134","rule":"raw-number","field":"width","value":330},
+    {"variant":"SelectTrigger/state=focus, invalid=true","layer":"focus ring","node":"249:134","rule":"raw-number","field":"height","value":50},
+    {"variant":"SelectTrigger/state=focus, invalid=true","layer":"Stripes","node":"249:658","rule":"raw-color","field":"fills","value":"GRADIENT_LINEAR"},
+    {"variant":"SelectTrigger/state=focus, invalid=true","layer":"Stripes","node":"249:658","rule":"raw-number","field":"width","value":320},
+    {"variant":"SelectTrigger/state=focus, invalid=true","layer":"Stripes","node":"249:658","rule":"raw-number","field":"height","value":3},
+    {"variant":"SelectTrigger/state=open, invalid=true","layer":"Stripes","node":"249:659","rule":"raw-color","field":"fills","value":"GRADIENT_LINEAR"},
+    {"variant":"SelectTrigger/state=open, invalid=true","layer":"Stripes","node":"249:659","rule":"raw-number","field":"width","value":320},
+    {"variant":"SelectTrigger/state=open, invalid=true","layer":"Stripes","node":"249:659","rule":"raw-number","field":"height","value":3},
+    {"variant":"SelectOption/state=disabled","layer":"Label","node":"249:376","rule":"unlinked-text","field":"characters","value":"Option"},
+    {"variant":"Listbox","layer":"","node":"100:53","rule":"raw-number","field":"strokeWeight","value":2}
+  ],
+  "hash": "687b4f04"
 }

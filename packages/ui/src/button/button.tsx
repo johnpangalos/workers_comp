@@ -81,12 +81,13 @@ export function Button<TElement extends ElementType = "button">({
        * The press shape: Figma's "press" layer (figma/button-press.json), the size of the button
        * and drawn behind its label. While the button is held it breathes between scale 1 and 0.94
        * (`animate-breathe`, figma/button-motion.json); it only shrinks, so nothing is drawn outside
-       * the button. Under reduced motion it holds at 0.96.
+       * the button. Under reduced motion it holds at 0.96. Its corners are the button's own
+       * (`rounded-inherit`), so a consumer's radius in `className` reaches it too.
        */}
       <span
         aria-hidden="true"
         className={cx(`
-          absolute inset-0 -z-10 hidden animate-breathe rounded-xl border-2
+          absolute inset-0 -z-10 hidden animate-breathe rounded-inherit border-2
           group-data-pressed/button:group-not-data-disabled/button:block
           motion-reduce:scale-96 motion-reduce:animate-none
           group-data-[variant=destructive]/button:border-error group-data-[variant=destructive]/button:bg-wash

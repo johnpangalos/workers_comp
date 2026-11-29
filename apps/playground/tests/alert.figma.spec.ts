@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { expectToMatchFigma, loadFigmaNodes, waitForInter } from "./figma";
+import { expectToMatchFigma, loadFigmaNodes, waitForFonts } from "./figma";
 
 // Every entry of the Figma "Alert" component set against the rendered Alert: the values each is
 // drawn with, exactly. A `> …` entry is the description, measured on the description inside the
@@ -13,7 +13,7 @@ for (const [name, node] of Object.entries(variants)) {
 
   test(name, async ({ page }) => {
     await page.goto("/alert/figma");
-    await waitForInter(page);
+    await waitForFonts(page);
 
     const alert = page.locator(`div[data-tone="${tone}"]:not([data-slot])`);
     let measured = alert;

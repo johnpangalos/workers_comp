@@ -4,7 +4,7 @@ import {
   expectToMatchFigma,
   loadFigmaNodes,
   loadFigmaPage,
-  waitForInter,
+  waitForFonts,
 } from "./figma";
 
 // The Figma Card against /card/figma, exactly. card.json is the Card set (both variants) and each
@@ -80,7 +80,7 @@ function locate(page: Page, key: string): Locator {
 async function open(page: Page) {
   await page.goto("/card/figma");
   await page.addStyleTag({ content: "* { transition: none !important; }" });
-  await waitForInter(page);
+  await waitForFonts(page);
   // The Card's own faces, in every weight it draws, before anything is measured.
   await page.evaluate(() =>
     Promise.all(

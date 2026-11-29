@@ -84,6 +84,14 @@
 }
 
 /*
+ * The Button's press shape takes the Button's corners, Figma's radius/xl, or whatever radius an
+ * app's `className` gives the Button, so the shape never shows past a squared-off button.
+ */
+@utility rounded-inherit {
+  border-radius: inherit;
+}
+
+/*
  * The Theme collection's modes. Light is the default; dark follows the system unless an element
  * (usually <html>) says `data-theme="light"`, and `data-theme="dark"` forces it anywhere. The
  * selectors have no specificity, so an app's own rules win. theme.test.ts checks every value

@@ -24,6 +24,10 @@ test("className overrides the Button's own styles", async ({ page }) => {
   await page.mouse.down();
   await expect(page.getByRole("button", { name: "Square", exact: true })).toHaveAttribute("data-pressed");
   expect(await radius("Square")).toBe(0);
+  // The press shape behind the label takes the consumer's corners too, so none show past them.
+  const shape = page.getByRole("button", { name: "Square", exact: true }).locator("> span[aria-hidden]");
+  await expect(shape).toBeVisible();
+  expect(await shape.evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius))).toBe(0);
   await page.mouse.up();
 
   const outlined = page.getByRole("button", { name: "Full-width outlined, recoloured" });

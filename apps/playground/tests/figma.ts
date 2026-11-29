@@ -822,6 +822,18 @@ export async function expectToMatchFigma(
         gap,
         // Without the borders: the caller adds them where Figma measures padding from the edge.
         padding: sides.map((side) => px(style[`padding${side}`])),
+        // How far the children reach into the border and padding on each side: the most negative
+        // margin among the children in the flow, or 0. CSS draws a stroke that is outside the
+        // layout (Figma's children overlapping it, as tabs overlap their list's line) this way.
+        overlap: sides.map((side) =>
+          Math.min(
+            0,
+            ...[...el.children]
+              .map((child) => getComputedStyle(child))
+              .filter((child) => child.display !== "none" && !["absolute", "fixed"].includes(child.position))
+              .map((child) => px(child[`margin${side}`])),
+          ),
+        ),
         justify: justifies[style.justifyContent] ?? style.justifyContent,
         align: alignments[style.alignItems] ?? style.alignItems,
         wrap: style.flexWrap !== "nowrap",
@@ -952,12 +964,15 @@ export async function expectToMatchFigma(
 
   if (figma.layout) {
     const { strokesIncludedInLayout, ...layout } = figma.layout;
+    const { overlap, ...renderedLayout } = rendered.layout;
     // Figma measures padding from the node's edge, so the CSS border counts towards it, unless the
-    // stroke is in the layout: then the padding starts inside it, as CSS padding does.
-    const padding = rendered.layout.padding.map(
-      (side, i) => side + Number(!strokesIncludedInLayout) * rendered.borders[i]!,
+    // stroke is in the layout: then the padding starts inside it, as CSS padding does. A stroke
+    // outside the layout may lie over the children: in CSS they reach into it with a negative
+    // margin, which takes that much back off the padding.
+    const padding = renderedLayout.padding.map(
+      (side, i) => side + Number(!strokesIncludedInLayout) * (rendered.borders[i]! + overlap[i]!),
     );
-    expectFields({ ...rendered.layout, padding }, layout, "layout");
+    expectFields({ ...renderedLayout, padding }, layout, "layout");
   }
 
   if (figma.label) {

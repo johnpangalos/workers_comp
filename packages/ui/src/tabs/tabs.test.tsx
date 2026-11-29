@@ -49,7 +49,8 @@ describe("Tabs", () => {
     const root = container.firstElementChild!;
     expect(root.tagName).toBe("DIV");
     expect(root).toHaveAttribute("data-slot", "tabs");
-    expect(root).toHaveClass("flex", "flex-col", "items-start", "gap-3");
+    expect(root).toHaveClass("flex", "flex-col", "items-start");
+    expect(root).not.toHaveClass("gap-3");
     expect(root.getAttribute("class")).not.toMatch(noStrayClasses);
   });
 
@@ -119,10 +120,9 @@ describe("TabList", () => {
     expect(own.tabList.split(" ")).toEqual([
       "inline-flex",
       "items-start",
-      "gap-1",
-      "rounded-lg",
-      "bg-gray-100",
-      "p-1",
+      "border-b-2",
+      "border-solid",
+      "border-ink",
     ]);
     render(
       <Tabs defaultValue="a">
@@ -308,23 +308,36 @@ describe("Tab", () => {
   });
 
   it.each([
-    ["the medium label", "font-medium"],
-    ["the grey label", "text-gray-600"],
-    ["the rounded corners", "rounded-md"],
-    ["the horizontal padding", "px-3"],
-    ["the vertical padding", "py-1.5"],
-    ["the 14px label", "text-sm"],
-    ["the hover label", "data-hovered:text-gray-900"],
-    ["the selected background", "data-selected:bg-white"],
-    ["the selected label", "data-selected:text-gray-900"],
-    ["the disabled label", "data-disabled:text-gray-400"],
-    ["the selected disabled label", "data-selected:data-disabled:text-gray-400"],
-    ["the focus ring", "data-focus-visible:ring-2"],
-    ["the focus ring colour", "data-focus-visible:ring-fuchsia-600"],
-    ["the focus ring offset", "data-focus-visible:ring-offset-2"],
+    ["the serif label", "font-serif"],
+    ["the 16px label", "text-base"],
+    ["the bold weight", "font-bold"],
+    ["the ink-2 label", "text-ink-2"],
+    ["the top and bottom padding", "py-2"],
+    ["the side padding", "px-4"],
+    ["the 2px overlap onto the list's line", "-mb-0.5"],
+    ["no outline unless focused", "outline-none"],
+    ["the hover fill", "data-hovered:bg-wash"],
+    ["the unselected hover label", "not-data-selected:data-hovered:text-ink"],
+    ["the selected underline width", "data-selected:border-b-4"],
+    ["the selected underline style", "data-selected:border-solid"],
+    ["the selected underline colour", "data-selected:border-brand"],
+    ["the selected bottom padding", "data-selected:pb-1"],
+    ["the selected label", "data-selected:text-brand"],
+    ["the disabled label", "data-disabled:text-ink-3"],
+    ["the disabled strikethrough", "data-disabled:line-through"],
+    ["the selected disabled label", "data-selected:data-disabled:text-ink-3"],
+    ["the focus ring width", "data-focus-visible:outline-2"],
+    ["the focus ring style", "data-focus-visible:outline-dotted"],
+    ["the focus ring offset", "data-focus-visible:-outline-offset-4"],
+    ["the focus ring colour", "data-focus-visible:outline-brand"],
   ])("the rendered tab has %s", (_, expected) => {
     render(<Example defaultValue="overview" />);
     expect(tab("Activity")).toHaveClass(expected);
+  });
+
+  it("is square, unanimated and unshadowed, as the Footnote tab is", () => {
+    render(<Example defaultValue="overview" />);
+    expect(tab("Activity").getAttribute("class")).not.toMatch(/rounded|transition|shadow|ring/);
   });
 
   // Hostile inputs
@@ -404,10 +417,12 @@ describe("TabPanel", () => {
   it.each([
     ["the column layout", "flex-col"],
     ["the start alignment", "items-start"],
-    ["the 16px padding", "p-4"],
-    ["the 14px text", "text-sm"],
+    ["the 20px top padding", "pt-5"],
+    ["the 4px bottom padding", "pb-1"],
+    ["the serif text", "font-serif"],
+    ["the 18px text", "text-lg"],
     ["the regular weight", "font-normal"],
-    ["the grey text", "text-gray-700"],
+    ["the ink text", "text-ink"],
     ["the hidden rule that beats the flex class", "not-data-selected:hidden"],
   ])("the rendered panel has %s", (_, expected) => {
     render(<Example defaultValue="overview" />);
@@ -470,6 +485,78 @@ describe("Tabs classes", () => {
       expect(classes.filter((name) => /(?<!data)-\[/.test(name))).toEqual([]);
     },
   );
+});
+
+describe("Tabs with a consumer's classes and odd values", () => {
+  it("a consumer's border-b-0 on TabList is appended after the line, so it can override it", () => {
+    const own = ownClasses();
+    render(
+      <Tabs defaultValue="a">
+        <TabList className="border-b-0">
+          <Tab value="a">A</Tab>
+        </TabList>
+      </Tabs>,
+    );
+    const list = screen.getByRole("tablist");
+    expect(list).toHaveAttribute("class", `${own.tabList} border-b-0`);
+    expect(list).toHaveClass("border-b-2", "border-b-0");
+    expect(list.className.split(" ").at(-1)).toBe("border-b-0");
+  });
+
+  it("a consumer's text-ink on a selected Tab is appended after its brand label", () => {
+    const own = ownClasses();
+    render(
+      <Tabs defaultValue="a">
+        <TabList>
+          <Tab value="a" className="text-ink">
+            A
+          </Tab>
+        </TabList>
+      </Tabs>,
+    );
+    expect(tab("A")).toHaveAttribute("aria-selected", "true");
+    expect(tab("A")).toHaveAttribute("class", `${own.tab} text-ink`);
+    expect(tab("A").className.split(" ").at(-1)).toBe("text-ink");
+  });
+
+  it("a single-tab Tabs selects its only tab, and the arrow keys keep it selected", async () => {
+    const user = userEvent.setup();
+    render(
+      <Tabs defaultValue="only">
+        <TabList>
+          <Tab value="only">Only</Tab>
+        </TabList>
+        <TabPanel value="only">Only panel</TabPanel>
+      </Tabs>,
+    );
+    await user.tab();
+    expect(tab("Only")).toHaveFocus();
+    expect(tab("Only")).toHaveAttribute("aria-selected", "true");
+    await user.keyboard("{ArrowRight}");
+    expect(tab("Only")).toHaveFocus();
+    expect(tab("Only")).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByText("Only panel")).not.toHaveAttribute("hidden");
+  });
+
+  it("a defaultValue matching no tab selects none, so no tab shows the underline", () => {
+    render(<Example defaultValue="missing" />);
+    for (const name of ["Overview", "Activity", "Settings"]) {
+      expect(tab(name)).not.toHaveAttribute("data-selected");
+    }
+  });
+
+  it("a selected tab that is also disabled is selected, keeps its disabled state and can't be clicked away from", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn<(value: string) => void>();
+    render(<Example defaultValue="settings" onValueChange={onValueChange} />);
+    expect(tab("Settings")).toHaveAttribute("data-selected", "");
+    expect(tab("Settings")).toHaveAttribute("data-disabled", "");
+    expect(tab("Settings")).toHaveClass("data-selected:data-disabled:text-ink-3");
+    await user.click(tab("Overview"));
+    expect(onValueChange).toHaveBeenCalledWith("overview");
+    expect(tab("Settings")).toHaveAttribute("aria-selected", "false");
+    expect(tab("Settings")).not.toHaveAttribute("data-hovered");
+  });
 });
 
 describe("Tabs keyboard navigation", () => {

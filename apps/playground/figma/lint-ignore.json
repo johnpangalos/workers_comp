@@ -1,108 +1,444 @@
 [
   {
-    "node": "192:419 192:389 192:392 192:395 192:398 192:401 192:404 192:407 192:410 192:413 192:416 192:422 192:425 192:428 192:431 192:434 192:437 192:440 192:443 192:446 192:449 192:452 192:455 192:458 192:461",
+    "node": "1:91",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "strokeWeight",
+    "reason": "The Button's 2px edge is Tailwind's `border-2`, a bare width with no theme variable (only the 1px default is a variable, border-width/default), so there is nothing in Figma to bind it to. The export records the 2px and expectToMatchFigma compares it with the rendered border width."
+  },
+  {
+    "node": "1:91",
+    "rule": "raw-number",
+    "layer": "press",
+    "field": "strokeWeight",
+    "reason": "The press shape's 2px edge is the Button's own edge moved behind the label (`border-2` on the shape), a bare width with no theme variable. The export records it and expectToMatchFigma compares it with the rendered shape."
+  },
+  {
+    "node": "1:91",
+    "rule": "raw-number",
+    "layer": "press",
+    "field": "width",
+    "reason": "The press shape covers the Button exactly through stretch constraints, so its size follows the label and can't be a variable. In code it is `absolute inset-0` on the shape, and expectToMatchFigma compares its size with Figma's."
+  },
+  {
+    "node": "1:91",
+    "rule": "raw-number",
+    "layer": "press",
+    "field": "height",
+    "reason": "The press shape covers the Button exactly through stretch constraints, so its size follows the label and can't be a variable. In code it is `absolute inset-0` on the shape, and expectToMatchFigma compares its size with Figma's."
+  },
+  {
+    "node": "1:91",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "strokeWeight",
+    "reason": "The focus ring is the CSS outline (`outline-2`), a bare 2px width; Tailwind's theme has no outline-width variable to bind it to. The export records it and expectToMatchFigma compares it with the rendered outline-width."
+  },
+  {
+    "node": "1:91",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "topLeftRadius",
+    "reason": "The ring's corners are the Button's radius/xl (12) grown by its 3px offset, which is how CSS draws an outline's corners; there is no variable for 15, and none is needed in code (the outline follows the box). export-node checks the corners are exactly the box's plus the offset before it reads the ring as the outline."
+  },
+  {
+    "node": "1:91",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "topRightRadius",
+    "reason": "The ring's corners are the Button's radius/xl (12) grown by its 3px offset, which is how CSS draws an outline's corners; there is no variable for 15, and none is needed in code (the outline follows the box). export-node checks the corners are exactly the box's plus the offset before it reads the ring as the outline."
+  },
+  {
+    "node": "1:91",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "bottomRightRadius",
+    "reason": "The ring's corners are the Button's radius/xl (12) grown by its 3px offset, which is how CSS draws an outline's corners; there is no variable for 15, and none is needed in code (the outline follows the box). export-node checks the corners are exactly the box's plus the offset before it reads the ring as the outline."
+  },
+  {
+    "node": "1:91",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "bottomLeftRadius",
+    "reason": "The ring's corners are the Button's radius/xl (12) grown by its 3px offset, which is how CSS draws an outline's corners; there is no variable for 15, and none is needed in code (the outline follows the box). export-node checks the corners are exactly the box's plus the offset before it reads the ring as the outline."
+  },
+  {
+    "node": "1:91",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "width",
+    "reason": "The focus ring's size follows the Button through stretch constraints (3px outside each edge), so it differs with the label and can't be a variable. In code it is the outline's offset (outline-offset-3), which expectToMatchFigma measures."
+  },
+  {
+    "node": "1:91",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "height",
+    "reason": "The focus ring's size follows the Button through stretch constraints (3px outside each edge), so it differs with the label and can't be a variable. In code it is the outline's offset (outline-offset-3), which expectToMatchFigma measures."
+  },
+  {
+    "node": "249:1020 249:1022 249:1024 249:1027 249:1030 249:1033 249:1035 249:1037 249:1040 249:1043 249:1046 249:1048 249:1050 249:1053 249:1056 249:1059 249:1061 249:1063 249:1066 249:1069",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "strokeWeight",
+    "reason": "The Button's 2px edge is Tailwind's `border-2`, a bare width with no theme variable (only the 1px default is a variable, border-width/default), so there is nothing in Figma to bind it to. The export records the 2px and expectToMatchFigma compares it with the rendered border width."
+  },
+  {
+    "node": "249:1020 249:1022 249:1024 249:1027 249:1030 249:1033 249:1035 249:1037 249:1040 249:1043 249:1046 249:1048 249:1050 249:1053 249:1056 249:1059 249:1061 249:1063 249:1066 249:1069",
+    "rule": "raw-number",
+    "layer": "press",
+    "field": "strokeWeight",
+    "reason": "The press shape's 2px edge is the Button's own edge moved behind the label (`border-2` on the shape), a bare width with no theme variable. The export records it and expectToMatchFigma compares it with the rendered shape."
+  },
+  {
+    "node": "249:1020 249:1022 249:1024 249:1027 249:1030 249:1033 249:1035 249:1037 249:1040 249:1043 249:1046 249:1048 249:1050 249:1053 249:1056 249:1059 249:1061 249:1063 249:1066 249:1069",
+    "rule": "raw-number",
+    "layer": "press",
+    "field": "width",
+    "reason": "The press shape covers the Button exactly through stretch constraints, so its size follows the label and can't be a variable. In code it is `absolute inset-0` on the shape, and expectToMatchFigma compares its size with Figma's."
+  },
+  {
+    "node": "249:1020 249:1022 249:1024 249:1027 249:1030 249:1033 249:1035 249:1037 249:1040 249:1043 249:1046 249:1048 249:1050 249:1053 249:1056 249:1059 249:1061 249:1063 249:1066 249:1069",
+    "rule": "raw-number",
+    "layer": "press",
+    "field": "height",
+    "reason": "The press shape covers the Button exactly through stretch constraints, so its size follows the label and can't be a variable. In code it is `absolute inset-0` on the shape, and expectToMatchFigma compares its size with Figma's."
+  },
+  {
+    "node": "249:1020 249:1022 249:1024 249:1027 249:1030 249:1033 249:1035 249:1037 249:1040 249:1043 249:1046 249:1048 249:1050 249:1053 249:1056 249:1059 249:1061 249:1063 249:1066 249:1069",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "strokeWeight",
+    "reason": "The focus ring is the CSS outline (`outline-2`), a bare 2px width; Tailwind's theme has no outline-width variable to bind it to. The export records it and expectToMatchFigma compares it with the rendered outline-width."
+  },
+  {
+    "node": "249:1020 249:1022 249:1024 249:1027 249:1030 249:1033 249:1035 249:1037 249:1040 249:1043 249:1046 249:1048 249:1050 249:1053 249:1056 249:1059 249:1061 249:1063 249:1066 249:1069",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "topLeftRadius",
+    "reason": "The ring's corners are the Button's radius/xl (12) grown by its 3px offset, which is how CSS draws an outline's corners; there is no variable for 15, and none is needed in code (the outline follows the box). export-node checks the corners are exactly the box's plus the offset before it reads the ring as the outline."
+  },
+  {
+    "node": "249:1020 249:1022 249:1024 249:1027 249:1030 249:1033 249:1035 249:1037 249:1040 249:1043 249:1046 249:1048 249:1050 249:1053 249:1056 249:1059 249:1061 249:1063 249:1066 249:1069",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "topRightRadius",
+    "reason": "The ring's corners are the Button's radius/xl (12) grown by its 3px offset, which is how CSS draws an outline's corners; there is no variable for 15, and none is needed in code (the outline follows the box). export-node checks the corners are exactly the box's plus the offset before it reads the ring as the outline."
+  },
+  {
+    "node": "249:1020 249:1022 249:1024 249:1027 249:1030 249:1033 249:1035 249:1037 249:1040 249:1043 249:1046 249:1048 249:1050 249:1053 249:1056 249:1059 249:1061 249:1063 249:1066 249:1069",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "bottomRightRadius",
+    "reason": "The ring's corners are the Button's radius/xl (12) grown by its 3px offset, which is how CSS draws an outline's corners; there is no variable for 15, and none is needed in code (the outline follows the box). export-node checks the corners are exactly the box's plus the offset before it reads the ring as the outline."
+  },
+  {
+    "node": "249:1020 249:1022 249:1024 249:1027 249:1030 249:1033 249:1035 249:1037 249:1040 249:1043 249:1046 249:1048 249:1050 249:1053 249:1056 249:1059 249:1061 249:1063 249:1066 249:1069",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "bottomLeftRadius",
+    "reason": "The ring's corners are the Button's radius/xl (12) grown by its 3px offset, which is how CSS draws an outline's corners; there is no variable for 15, and none is needed in code (the outline follows the box). export-node checks the corners are exactly the box's plus the offset before it reads the ring as the outline."
+  },
+  {
+    "node": "249:1020 249:1022 249:1024 249:1027 249:1030 249:1033 249:1035 249:1037 249:1040 249:1043 249:1046 249:1048 249:1050 249:1053 249:1056 249:1059 249:1061 249:1063 249:1066 249:1069",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "width",
+    "reason": "The focus ring's size follows the Button through stretch constraints (3px outside each edge), so it differs with the label and can't be a variable. In code it is the outline's offset (outline-offset-3), which expectToMatchFigma measures."
+  },
+  {
+    "node": "249:1020 249:1022 249:1024 249:1027 249:1030 249:1033 249:1035 249:1037 249:1040 249:1043 249:1046 249:1048 249:1050 249:1053 249:1056 249:1059 249:1061 249:1063 249:1066 249:1069",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "height",
+    "reason": "The focus ring's size follows the Button through stretch constraints (3px outside each edge), so it differs with the label and can't be a variable. In code it is the outline's offset (outline-offset-3), which expectToMatchFigma measures."
+  },
+  {
+    "node": "249:771 249:773 249:775 249:777",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "strokeWeight",
+    "reason": "The press shape's 2px edge is the Button's own edge moved behind the label (`border-2` on the shape), a bare width with no theme variable. The export records it and expectToMatchFigma compares it with the rendered shape."
+  },
+  {
+    "node": "249:771 249:773 249:775 249:777",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "width",
+    "reason": "The press shape covers the Button exactly through stretch constraints, so its size follows the label and can't be a variable. In code it is `absolute inset-0` on the shape, and expectToMatchFigma compares its size with Figma's."
+  },
+  {
+    "node": "249:771 249:773 249:775 249:777",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "height",
+    "reason": "The press shape covers the Button exactly through stretch constraints, so its size follows the label and can't be a variable. In code it is `absolute inset-0` on the shape, and expectToMatchFigma compares its size with Figma's."
+  },
+  {
+    "node": "I249:1024;249:771 I249:1037;249:773 I249:1050;249:775 I249:1063;249:777",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "strokeWeight",
+    "reason": "The press shape's 2px edge is the Button's own edge moved behind the label (`border-2` on the shape), a bare width with no theme variable. The export records it and expectToMatchFigma compares it with the rendered shape."
+  },
+  {
+    "node": "I249:1024;249:771 I249:1037;249:773 I249:1050;249:775 I249:1063;249:777",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "width",
+    "reason": "The press shape covers the Button exactly through stretch constraints, so its size follows the label and can't be a variable. In code it is `absolute inset-0` on the shape, and expectToMatchFigma compares its size with Figma's."
+  },
+  {
+    "node": "I249:1024;249:771 I249:1037;249:773 I249:1050;249:775 I249:1063;249:777",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "height",
+    "reason": "The press shape covers the Button exactly through stretch constraints, so its size follows the label and can't be a variable. In code it is `absolute inset-0` on the shape, and expectToMatchFigma compares its size with Figma's."
+  },
+  {
+    "node": "249:353 98:258 249:240 98:252 249:228 98:254 98:256 249:233 249:230 249:226 98:263",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "strokeTopWeight",
+    "reason": "The Card's 2px edge (the 2px ink top, and the selected Card's 2px brand edge) is Tailwind's border-2, a bare width: Tailwind's theme has no variable for border widths beyond the default 1px (border-width/default), so there is none in Figma to bind it to. The export still records the 2px, and expectToMatchFigma compares it with the rendered border widths."
+  },
+  {
+    "node": "249:353 98:258 249:240 98:252 249:228 98:254 98:256 249:233 249:230 249:226 98:263",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "strokeWeight",
+    "reason": "The Card's 2px edge (the 2px ink top, and the selected Card's 2px brand edge) is Tailwind's border-2, a bare width: Tailwind's theme has no variable for border widths beyond the default 1px (border-width/default), so there is none in Figma to bind it to. The export still records the 2px, and expectToMatchFigma compares it with the rendered border widths."
+  },
+  {
+    "node": "36:112",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "strokeWeight",
+    "reason": "The focus ring is drawn in code with CSS outline (outline-2, a bare 2px width, dotted). Tailwind's theme has no variable for outline widths, so there is none in Figma to bind it to; the export still records the 2px, and expectToMatchFigma compares it with the rendered outline-width and style."
+  },
+  {
+    "node": "36:112",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "width",
+    "reason": "The focus ring's size follows the badge through its stretch constraints (5px outside each edge), so it can't be a variable: it differs per label. In code it is the outline's offset (outline-offset-3) around the badge's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "36:112",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "height",
+    "reason": "The focus ring's size follows the badge through its stretch constraints (5px outside each edge), so it can't be a variable: it differs per label. In code it is the outline's offset (outline-offset-3) around the badge's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "36:112",
+    "rule": "raw-color",
+    "layer": "swatch",
+    "field": "fills",
+    "reason": "The on.hold swatch's 120° hazard stripes are a tiled image (the Alert page's Stripes component) over a solid bound to `hazard`: Figma can't draw repeating stripes from variables. The solid is measured as the swatch's fill; in code the stripes are the theme's `stripes-hazard-ink stripe-0.75` utilities, the same ones the Alert restyle draws its bands with; the stripes themselves aren't measured."
+  },
+  {
+    "node": "249:607",
+    "rule": "raw-number",
+    "layer": "Card",
+    "field": "strokeTopWeight",
+    "reason": "The Card's 2px edge (the 2px ink top, and the selected Card's 2px brand edge) is Tailwind's border-2, a bare width: Tailwind's theme has no variable for border widths beyond the default 1px (border-width/default), so there is none in Figma to bind it to. The export still records the 2px, and expectToMatchFigma compares it with the rendered border widths."
+  },
+  {
+    "node": "249:607",
+    "rule": "raw-number",
+    "layer": "Card",
+    "field": "strokeWeight",
+    "reason": "The Card's 2px edge (the 2px ink top, and the selected Card's 2px brand edge) is Tailwind's border-2, a bare width: Tailwind's theme has no variable for border widths beyond the default 1px (border-width/default), so there is none in Figma to bind it to. The export still records the 2px, and expectToMatchFigma compares it with the rendered border widths."
+  },
+  {
+    "node": "249:383",
+    "rule": "raw-number",
+    "layer": "Card",
+    "field": "strokeTopWeight",
+    "reason": "The Card's 2px edge (the 2px ink top, and the selected Card's 2px brand edge) is Tailwind's border-2, a bare width: Tailwind's theme has no variable for border widths beyond the default 1px (border-width/default), so there is none in Figma to bind it to. The export still records the 2px, and expectToMatchFigma compares it with the rendered border widths."
+  },
+  {
+    "node": "249:383",
+    "rule": "raw-number",
+    "layer": "Card",
+    "field": "strokeWeight",
+    "reason": "The Card's 2px edge (the 2px ink top, and the selected Card's 2px brand edge) is Tailwind's border-2, a bare width: Tailwind's theme has no variable for border widths beyond the default 1px (border-width/default), so there is none in Figma to bind it to. The export still records the 2px, and expectToMatchFigma compares it with the rendered border widths."
+  },
+  {
+    "node": "98:232",
+    "rule": "raw-number",
+    "layer": "Input > focus ring",
+    "field": "strokeWeight",
+    "reason": "The focus ring is drawn in code with CSS outline (outline-2, a bare 2px width). Tailwind's theme has no variable for outline widths, so there is none in Figma to bind it to; the export still records the 2px, and expectToMatchFigma compares it with the rendered outline-width."
+  },
+  {
+    "node": "98:232",
+    "rule": "raw-number",
+    "layer": "Input > focus ring",
+    "field": "width",
+    "reason": "The focus ring's size follows the input through its stretch constraints (5px outside each edge), so it can't be a variable. In code it is the outline's offset (outline-offset-3) around the input's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "98:232",
+    "rule": "raw-number",
+    "layer": "Input > focus ring",
+    "field": "height",
+    "reason": "The focus ring's size follows the input through its stretch constraints (5px outside each edge), so it can't be a variable. In code it is the outline's offset (outline-offset-3) around the input's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "98:232",
+    "rule": "raw-color",
+    "layer": "Input > Stripes",
+    "field": "fills",
+    "reason": "The error stripes are a hard-stop linear gradient whose stops are bound to error and hazard-ink; the lint reads any gradient as a raw colour. In code they are the underline-stripes utility (a repeating-linear-gradient of the same two roles), which expectStripes checks."
+  },
+  {
+    "node": "98:232",
+    "rule": "raw-number",
+    "layer": "Input > Stripes",
+    "field": "width",
+    "reason": "The stripes stretch with the input through their constraints, so their width is the input's and can't be a variable. In code the background spans the box (background-size 100%), which expectStripes checks."
+  },
+  {
+    "node": "98:232",
+    "rule": "raw-number",
+    "layer": "Input > Stripes",
+    "field": "height",
+    "reason": "The stripes are 3px tall, and Figma's spacing scale has no 3px step (it goes 0.5 to 1) to bind it to. In code it is the underline-stripes utility's background-size of calc(var(--spacing) * 0.75), which expectStripes checks."
+  },
+  {
+    "node": "98:133",
+    "rule": "raw-number",
+    "layer": "Control > focus ring",
+    "field": "strokeWeight",
+    "reason": "The focus ring is drawn in code with CSS outline (outline-2, a bare 2px width). Tailwind's theme has no variable for outline widths, so there is none in Figma to bind it to; the export still records the 2px, and expectToMatchFigma compares it with the rendered outline-width."
+  },
+  {
+    "node": "98:133",
+    "rule": "raw-number",
+    "layer": "Control > focus ring",
+    "field": "width",
+    "reason": "The focus ring's size follows the text box through its stretch constraints (5px outside each edge), so it can't be a variable. In code it is the outline's offset (outline-offset-3) around the text box's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "98:133",
+    "rule": "raw-number",
+    "layer": "Control > focus ring",
+    "field": "height",
+    "reason": "The focus ring's size follows the text box through its stretch constraints (5px outside each edge), so it can't be a variable. In code it is the outline's offset (outline-offset-3) around the text box's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "98:133",
+    "rule": "raw-color",
+    "layer": "Control > Stripes",
+    "field": "fills",
+    "reason": "The error stripes are a hard-stop linear gradient whose stops are bound to error and hazard-ink; the lint reads any gradient as a raw colour. In code they are the underline-stripes utility (a repeating-linear-gradient of the same two roles), which expectStripes checks."
+  },
+  {
+    "node": "98:133",
+    "rule": "raw-number",
+    "layer": "Control > Stripes",
+    "field": "width",
+    "reason": "The stripes stretch with the text box through their constraints, so their width is the text box's and can't be a variable. In code the background spans the box (background-size 100%), which expectStripes checks."
+  },
+  {
+    "node": "98:133",
+    "rule": "raw-number",
+    "layer": "Control > Stripes",
+    "field": "height",
+    "reason": "The stripes are 3px tall, and Figma's spacing scale has no 3px step (it goes 0.5 to 1) to bind it to. In code it is the underline-stripes utility's background-size of calc(var(--spacing) * 0.75), which expectStripes checks."
+  },
+  {
+    "node": "100:43 100:52 100:53 100:54 100:79",
+    "rule": "raw-number",
+    "layer": "Caret > caret-down",
+    "field": "width",
+    "reason": "The caret is a shape inside the 12px Caret box (bound to spacing/3), drawn in code as an SVG path in a size-3 box. Its 8x4 outline is the glyph's geometry, not a layout size, so it takes no variable; the export and expectToMatchFigma measure the Caret box."
+  },
+  {
+    "node": "100:43 100:52 100:53 100:54 100:79",
+    "rule": "raw-number",
+    "layer": "Caret > caret-down",
+    "field": "height",
+    "reason": "The caret is a shape inside the 12px Caret box (bound to spacing/3), drawn in code as an SVG path in a size-3 box. Its 8x4 outline is the glyph's geometry, not a layout size, so it takes no variable; the export and expectToMatchFigma measure the Caret box."
+  },
+  {
+    "node": "100:43 100:52 100:53 100:54 100:79",
+    "rule": "raw-number",
+    "layer": "Caret > caret-up",
+    "field": "width",
+    "reason": "The caret is a shape inside the 12px Caret box (bound to spacing/3), drawn in code as an SVG path in a size-3 box. Its 8x4 outline is the glyph's geometry, not a layout size, so it takes no variable; the export and expectToMatchFigma measure the Caret box."
+  },
+  {
+    "node": "100:43 100:52 100:53 100:54 100:79",
+    "rule": "raw-number",
+    "layer": "Caret > caret-up",
+    "field": "height",
+    "reason": "The caret is a shape inside the 12px Caret box (bound to spacing/3), drawn in code as an SVG path in a size-3 box. Its 8x4 outline is the glyph's geometry, not a layout size, so it takes no variable; the export and expectToMatchFigma measure the Caret box."
+  },
+  {
+    "node": "100:43 100:52 100:53 100:54 100:79",
     "rule": "raw-number",
     "layer": "focus ring",
     "field": "strokeWeight",
     "reason": "The focus ring is drawn in code with CSS outline (outline-2, a bare 2px width). Tailwind's theme has no variable for outline widths, so there is none in Figma to bind it to; the export still records the 2px, and expectToMatchFigma compares it with the rendered outline-width."
   },
   {
-    "node": "192:419 192:389 192:392 192:395 192:398 192:401 192:404 192:407 192:410 192:413 192:416 192:422 192:425 192:428 192:431 192:434 192:437 192:440 192:443 192:446 192:449 192:452 192:455 192:458 192:461",
+    "node": "100:43 100:52 100:53 100:54 100:79",
     "rule": "raw-number",
     "layer": "focus ring",
     "field": "width",
-    "reason": "The focus ring's size follows the button through its stretch constraints (2px outside each edge), so it can't be a variable: it differs per size and per label. In code it is the outline's offset (outline-offset-2) around the button's own box, which expectToMatchFigma measures."
+    "reason": "The focus ring's size follows the trigger through its stretch constraints (3px outside each edge), so it can't be a variable. In code it is the outline's offset (outline-offset-3) around the trigger's own box, which expectToMatchFigma measures."
   },
   {
-    "node": "192:419 192:389 192:392 192:395 192:398 192:401 192:404 192:407 192:410 192:413 192:416 192:422 192:425 192:428 192:431 192:434 192:437 192:440 192:443 192:446 192:449 192:452 192:455 192:458 192:461",
+    "node": "100:43 100:52 100:53 100:54 100:79",
     "rule": "raw-number",
     "layer": "focus ring",
     "field": "height",
-    "reason": "The focus ring's size follows the button through its stretch constraints (2px outside each edge), so it can't be a variable: it differs per size. In code it is the outline's offset (outline-offset-2) around the button's own box, which expectToMatchFigma measures."
+    "reason": "The focus ring's size follows the trigger through its stretch constraints (3px outside each edge), so it can't be a variable. In code it is the outline's offset (outline-offset-3) around the trigger's own box, which expectToMatchFigma measures."
   },
   {
-    "node": "192:464 192:467 192:470 192:473 192:476 192:479 192:482 192:485 192:488 192:491 192:494 192:497 192:500 192:503 192:506 192:509 192:512 192:515 192:518 192:521 192:524 192:527 192:530 192:533 192:536",
+    "node": "100:43 100:52 100:53 100:54 100:79",
+    "rule": "raw-color",
+    "layer": "Stripes",
+    "field": "fills",
+    "reason": "The invalid underline's stripes are a repeating gradient, as in TextField; Figma can't bind a gradient's stops to variables. In code they are the underline-stripes utility, built from theme colours, and expectStripes checks them."
+  },
+  {
+    "node": "100:43 100:52 100:53 100:54 100:79",
     "rule": "raw-number",
-    "layer": "focus ring",
+    "layer": "Stripes",
+    "field": "width",
+    "reason": "The stripes follow the trigger's width through their constraints and sit along its bottom edge; in code they are the underline-stripes utility on the trigger, which expectStripes checks."
+  },
+  {
+    "node": "100:43 100:52 100:53 100:54 100:79",
+    "rule": "raw-number",
+    "layer": "Stripes",
+    "field": "height",
+    "reason": "The stripes follow the trigger's width through their constraints and sit along its bottom edge; in code they are the underline-stripes utility on the trigger, which expectStripes checks."
+  },
+  {
+    "node": "100:43 100:52 100:53 100:54 100:79",
+    "rule": "unlinked-text",
+    "layer": "Label",
+    "field": "characters",
+    "reason": "In this file a linked text property shares its decoration and fills across the variants that use it, so linking the disabled option's label would strike through every option, or clear the disabled one's strikethrough. The disabled label is left unlinked on purpose; in code every option's label is its children."
+  },
+  {
+    "node": "100:43 100:52 100:53 100:54 100:79",
+    "rule": "raw-number",
+    "layer": "",
     "field": "strokeWeight",
-    "reason": "The focus ring is drawn in code with CSS outline (outline-2, a bare 2px width). Tailwind's theme has no variable for outline widths, so there is none in Figma to bind it to; the export still records the 2px, and expectToMatchFigma compares it with the rendered outline-width."
+    "reason": "The listbox frame is a 2px ink border, border-2 in code. Tailwind's theme has no variable for a 2px border width (only the 1px default), so there is none in Figma to bind it to; the export records the 2px and expectToMatchFigma compares it with the rendered border."
   },
   {
-    "node": "192:464 192:467 192:470 192:473 192:476 192:479 192:482 192:485 192:488 192:491 192:494 192:497 192:500 192:503 192:506 192:509 192:512 192:515 192:518 192:521 192:524 192:527 192:530 192:533 192:536",
+    "node": "249:661",
     "rule": "raw-number",
-    "layer": "focus ring",
-    "field": "width",
-    "reason": "The focus ring's size follows the button through its stretch constraints (2px outside each edge), so it can't be a variable: it differs per size and per label. In code it is the outline's offset (outline-offset-2) around the button's own box, which expectToMatchFigma measures."
-  },
-  {
-    "node": "192:464 192:467 192:470 192:473 192:476 192:479 192:482 192:485 192:488 192:491 192:494 192:497 192:500 192:503 192:506 192:509 192:512 192:515 192:518 192:521 192:524 192:527 192:530 192:533 192:536",
-    "rule": "raw-number",
-    "layer": "focus ring",
-    "field": "height",
-    "reason": "The focus ring's size follows the button through its stretch constraints (2px outside each edge), so it can't be a variable: it differs per size. In code it is the outline's offset (outline-offset-2) around the button's own box, which expectToMatchFigma measures."
-  },
-  {
-    "node": "192:539 192:542 192:545 192:548 192:551 192:554 192:557 192:560 192:563 192:566 192:569 192:572 192:575 192:578 192:581 192:584 192:587 192:590 192:593 192:596 192:599 192:602 192:605 192:608 192:611",
-    "rule": "raw-number",
-    "layer": "focus ring",
+    "layer": "Listbox",
     "field": "strokeWeight",
-    "reason": "The focus ring is drawn in code with CSS outline (outline-2, a bare 2px width). Tailwind's theme has no variable for outline widths, so there is none in Figma to bind it to; the export still records the 2px, and expectToMatchFigma compares it with the rendered outline-width."
-  },
-  {
-    "node": "192:539 192:542 192:545 192:548 192:551 192:554 192:557 192:560 192:563 192:566 192:569 192:572 192:575 192:578 192:581 192:584 192:587 192:590 192:593 192:596 192:599 192:602 192:605 192:608 192:611",
-    "rule": "raw-number",
-    "layer": "focus ring",
-    "field": "width",
-    "reason": "The focus ring's size follows the button through its stretch constraints (2px outside each edge), so it can't be a variable: it differs per size and per label. In code it is the outline's offset (outline-offset-2) around the button's own box, which expectToMatchFigma measures."
-  },
-  {
-    "node": "192:539 192:542 192:545 192:548 192:551 192:554 192:557 192:560 192:563 192:566 192:569 192:572 192:575 192:578 192:581 192:584 192:587 192:590 192:593 192:596 192:599 192:602 192:605 192:608 192:611",
-    "rule": "raw-number",
-    "layer": "focus ring",
-    "field": "height",
-    "reason": "The focus ring's size follows the button through its stretch constraints (2px outside each edge), so it can't be a variable: it differs per size. In code it is the outline's offset (outline-offset-2) around the button's own box, which expectToMatchFigma measures."
-  },
-  {
-    "node": "192:614 192:617 192:620 192:623 192:626 192:629 192:632 192:635 192:638 192:641 192:644 192:647 192:650 192:653 192:656 192:659 192:662 192:665 192:668 192:671 192:674 192:677 192:680 192:683 192:686",
-    "rule": "raw-number",
-    "layer": "focus ring",
-    "field": "strokeWeight",
-    "reason": "The focus ring is drawn in code with CSS outline (outline-2, a bare 2px width). Tailwind's theme has no variable for outline widths, so there is none in Figma to bind it to; the export still records the 2px, and expectToMatchFigma compares it with the rendered outline-width."
-  },
-  {
-    "node": "192:614 192:617 192:620 192:623 192:626 192:629 192:632 192:635 192:638 192:641 192:644 192:647 192:650 192:653 192:656 192:659 192:662 192:665 192:668 192:671 192:674 192:677 192:680 192:683 192:686",
-    "rule": "raw-number",
-    "layer": "focus ring",
-    "field": "width",
-    "reason": "The focus ring's size follows the button through its stretch constraints (2px outside each edge), so it can't be a variable: it differs per size and per label. In code it is the outline's offset (outline-offset-2) around the button's own box, which expectToMatchFigma measures."
-  },
-  {
-    "node": "192:614 192:617 192:620 192:623 192:626 192:629 192:632 192:635 192:638 192:641 192:644 192:647 192:650 192:653 192:656 192:659 192:662 192:665 192:668 192:671 192:674 192:677 192:680 192:683 192:686",
-    "rule": "raw-number",
-    "layer": "focus ring",
-    "field": "height",
-    "reason": "The focus ring's size follows the button through its stretch constraints (2px outside each edge), so it can't be a variable: it differs per size. In code it is the outline's offset (outline-offset-2) around the button's own box, which expectToMatchFigma measures."
-  },
-  {
-    "node": "192:689 192:692 192:695 192:698 192:701 192:704 192:707 192:710 192:713 192:716 192:719 192:722 192:725 192:728 192:731 192:734 192:737 192:740 192:743 192:746 192:749 192:752 192:755 192:758 192:761",
-    "rule": "raw-number",
-    "layer": "focus ring",
-    "field": "strokeWeight",
-    "reason": "The focus ring is drawn in code with CSS outline (outline-2, a bare 2px width). Tailwind's theme has no variable for outline widths, so there is none in Figma to bind it to; the export still records the 2px, and expectToMatchFigma compares it with the rendered outline-width."
-  },
-  {
-    "node": "192:689 192:692 192:695 192:698 192:701 192:704 192:707 192:710 192:713 192:716 192:719 192:722 192:725 192:728 192:731 192:734 192:737 192:740 192:743 192:746 192:749 192:752 192:755 192:758 192:761",
-    "rule": "raw-number",
-    "layer": "focus ring",
-    "field": "width",
-    "reason": "The focus ring's size follows the button through its stretch constraints (2px outside each edge), so it can't be a variable: it differs per size and per label. In code it is the outline's offset (outline-offset-2) around the button's own box, which expectToMatchFigma measures."
-  },
-  {
-    "node": "192:689 192:692 192:695 192:698 192:701 192:704 192:707 192:710 192:713 192:716 192:719 192:722 192:725 192:728 192:731 192:734 192:737 192:740 192:743 192:746 192:749 192:752 192:755 192:758 192:761",
-    "rule": "raw-number",
-    "layer": "focus ring",
-    "field": "height",
-    "reason": "The focus ring's size follows the button through its stretch constraints (2px outside each edge), so it can't be a variable: it differs per size. In code it is the outline's offset (outline-offset-2) around the button's own box, which expectToMatchFigma measures."
+    "reason": "The listbox frame is a 2px ink border, border-2 in code. Tailwind's theme has no variable for a 2px border width (only the 1px default), so there is none in Figma to bind it to; the export records the 2px and expectToMatchFigma compares it with the rendered border."
   },
   {
     "node": "39:15",

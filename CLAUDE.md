@@ -73,7 +73,9 @@ wrong, say so and leave the code matching Figma.
 | In Figma | In code |
 |---|---|
 | Variable | The Tailwind utility for its WEB code syntax: `var(--color-fuchsia-700)` is `bg-fuchsia-700` / `text-fuchsia-700`, `calc(var(--spacing) * 4)` is `p-4` / `gap-4`, `var(--radius-md)` is `rounded-md`. Go by the code syntax, not the name (`spacing/0_5` is `0.5`). |
+| Theme variable (a colour role: `paper`, `ink`, `rule`, `brand`, …) | The role's utility, never the primitive it aliases: `var(--color-paper)` is `bg-paper`, `var(--color-ink)` is `text-ink`, `var(--color-rule)` is `border-rule`. The Theme collection has a Light and a Dark mode, and one class follows both. Use a Colors primitive only where Figma binds one, for a value that stays the same in both modes. Each mode is exported and measured on its own: `<name>.json` is Light, `<name>-dark.json` is a page export of a frame of instances with its Theme mode set to Dark, checked against the page rendered dark (FEATURE_FLOW.md has how). |
 | Text style `text-sm/semibold` | `text-sm font-semibold` |
+| Text style with a family prefix, `serif/text-base/bold` | The prefix is the family: `font-serif text-base font-bold`; `mono/text-xs/medium` is `font-mono text-xs font-medium`. With no prefix the family is Inter, the default, so no font class. |
 | Effect style `shadow-md` | `shadow-md` |
 | Auto layout | Flexbox: direction, `gap-*`, `p-*`, alignment; hug is the default, fill is `flex-1` or `w-full`. |
 | Component | The component of the same name from `@workers-comp/ui`. Never rebuild its markup. |
@@ -93,6 +95,7 @@ Components so far:
 | TextField | `98:232` | `TextField` from `@workers-comp/ui` (`packages/ui/src/text-field/text-field.tsx`); Figma's text properties `label`, `placeholder`, `value`, `description`, `errorMessage` are the props of the same name |
 | TextArea | `98:133` | `TextArea` from `@workers-comp/ui` (`packages/ui/src/text-area/text-area.tsx`) |
 | Alert | `98:250` | `Alert` from `@workers-comp/ui` (`packages/ui/src/alert/alert.tsx`); Figma's Title text property is `title`, its Description is `children` |
+| Card | `249:353` | `Card` (`selected`), `CardHeader`, `CardMeta`, `CardCode`, `CardTitle`, `CardDate`, `CardDescription`, `CardContent`, `CardDetails`, `CardDetail` (`term`), `CardFooter` from `@workers-comp/ui` (`packages/ui/src/card/card.tsx`); Figma's parts are CardHeader `98:258`, CardMeta `249:240`, CardCode `249:226`, CardTitle `98:252`, CardDate `249:228`, CardDescription `98:254`, CardContent `98:256`, CardDetails `249:233`, CardDetail `249:230`, CardFooter `98:263`; Label text properties are `children` |
 
 Rules:
 
@@ -108,7 +111,8 @@ Rules:
   stays unscoped and overrides: ``className={[cx(`…`), className].filter(Boolean).join(" ")}``.
   Tests check the rendered element's classes, not an exported string.
 - Behaviour comes from comp0 (`@comp0/react`). Don't add another headless library.
-- The font is Inter 3.19, the version Figma uses. Don't switch to Google Fonts' Inter.
+- The fonts are Figma's: Inter 3.19 (`font-sans`; don't switch to Google Fonts' Inter), Crimson Pro
+  (`font-serif`) and Fira Code (`font-mono`).
 
 ## Checking the result against Figma
 

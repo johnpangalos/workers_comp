@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { tabTo, waitForFonts } from "./chip-helpers";
-import { expectToMatchFigma, loadFigmaNodes } from "./figma";
+import { tabTo } from "./chip-helpers";
+import { expectToMatchFigma, loadFigmaNodes, waitForFonts } from "./figma";
 
 // Every variant of the Figma "Chip" component set against the rendered Chip: the values each is
 // drawn with, exactly. A `> check` entry is the check before a current chip's label. Each state

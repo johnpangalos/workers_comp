@@ -15,7 +15,7 @@ Every Figma variable is a Tailwind v4 default token, and every Figma component p
 import { Button } from "@workers-comp/ui";
 import "@workers-comp/ui/styles.css"; // once, at the app's entry
 
-<Button variant="outline" size="sm">Cancel</Button>;
+<Button variant="outlined">Cancel</Button>;
 ```
 
 The components' styles live in `@layer components`, so anything you pass in `className` wins: Tailwind utilities (`className="rounded-full"`) or your own CSS classes, no `!important`.

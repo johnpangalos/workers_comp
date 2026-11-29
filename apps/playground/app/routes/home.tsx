@@ -9,20 +9,19 @@ const groups = Map.groupBy(
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-2xl px-6 py-24">
+    <main className="mx-auto max-w-2xl px-6 py-24 text-ink">
       <h1 className="text-2xl font-semibold">Workers Comp playground</h1>
-      <p className="mt-2 text-sm text-gray-500">
-        Each page is a plain example built from{" "}
-        <code className="font-mono text-gray-700">@workers-comp/ui</code>. Open one, then click, tab and press
-        keys; the keys you press show up in the corner.
+      <p className="mt-2 text-sm text-ink-3">
+        Each page is a plain example built from <code className="font-mono text-ink-2">@workers-comp/ui</code>
+        . Open one, then click, tab and press keys; the keys you press show up in the corner.
       </p>
       {[...groups].map(([component, paths]) => (
         <section key={component} className="mt-10">
-          <h2 className="text-sm font-semibold tracking-wide text-gray-500 uppercase">{component}</h2>
+          <h2 className="text-sm font-semibold tracking-wide text-ink-3 uppercase">{component}</h2>
           <ul className="mt-3 space-y-2">
             {paths.map((path) => (
               <li key={path}>
-                <Link to={`/${path}`} className="text-fuchsia-700 hover:underline">
+                <Link to={`/${path}`} className="text-brand hover:underline">
                   {path.split("/").slice(1).join(" / ").replaceAll("-", " ")}
                 </Link>
               </li>

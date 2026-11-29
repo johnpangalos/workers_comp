@@ -1,6 +1,6 @@
 import { expect, test, type Locator } from "@playwright/test";
-import { tabTo, waitForFonts } from "./chip-helpers";
-import { expectPageToMatchFigma, loadFigmaPage, skip, type FigmaPageNode } from "./figma";
+import { tabTo } from "./chip-helpers";
+import { expectPageToMatchFigma, loadFigmaPage, skip, waitForFonts, type FigmaPageNode } from "./figma";
 
 // The dark page of the Figma Chip ("Chip / dark", Theme mode Dark) against the same chips in a
 // wrapper with data-theme="dark". Hover and focus can't be on every chip at once, so each

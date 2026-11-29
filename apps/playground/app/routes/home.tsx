@@ -18,10 +18,10 @@ export default function Home() {
       {[...groups].map(([component, paths]) => (
         <section key={component} className="mt-10">
           <h2 className="text-sm font-semibold tracking-wide text-ink-3 uppercase">{component}</h2>
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-2 -mb-1">
             {paths.map((path) => (
               <li key={path}>
-                <Link to={`/${path}`} className="text-brand hover:underline">
+                <Link to={`/${path}`} className="inline-block py-1 text-brand hover:underline">
                   {path.split("/").slice(1).join(" / ").replaceAll("-", " ")}
                 </Link>
               </li>

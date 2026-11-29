@@ -29,7 +29,7 @@ export default function DayStrip() {
           ))}
         </ul>
       </nav>
-      <main className="mx-auto max-w-md space-y-10 px-4 py-8">
+      <main className="mx-auto max-w-md space-y-10 px-4 pt-8 pb-24">
         {days.map(([id, label, out]) => (
           <section key={id} id={id} className="scroll-mt-20">
             <h2 className="text-lg font-semibold text-ink">{label}</h2>

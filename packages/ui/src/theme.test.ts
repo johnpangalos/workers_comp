@@ -9,7 +9,8 @@ import ourTheme from "./theme.css?raw";
  * same value. A Figma variable that isn't a Tailwind default fails here until it is added
  * to src/theme.css under the same name.
  */
-type Variable = { value: string | number; web: string | null };
+// `modes` is each mode's value, for a collection with more than one (Theme: Light and Dark).
+type Variable = { value: string | number; web: string | null; modes?: Record<string, string | number> };
 // One layer of an effect style: a shadow (DROP_SHADOW or INNER_SHADOW) or a blur.
 type Effect = {
   type: string;
@@ -44,6 +45,30 @@ for (const css of [tailwindTheme, ourTheme]) {
     theme.set(name!, value!.trim().replace(/\s+/g, " "));
   }
 }
+
+// The Theme collection's modes in theme.css: each block after a `/* mode: <Name> */` comment,
+// as role → the Tailwind colour it takes (`--wc-paper: --theme(--color-white inline)`).
+const modeBlocks = [...ourTheme.matchAll(/\/\* mode: (\w+) \*\/\s*[^{]+\{([^}]*)\}/g)].map(
+  ([, mode, body]) => ({
+    mode: mode!,
+    values: new Map(
+      [...body!.matchAll(/(--wc-[\w-]+):\s*--theme\((--[\w-]+) inline\);/g)].map(([, role, colour]) => [
+        role!,
+        colour!,
+      ]),
+    ),
+  }),
+);
+
+// A text style's name is `[<family>/]<size>/<weight>`: "mono/text-xs/medium" is the utilities
+// `font-mono text-xs font-medium`, and a name with no family ("text-sm/semibold") is `font-sans`.
+const textStyleName = (name: string) => {
+  const parts = name.split("/");
+  let family = "sans";
+  if (parts.length === 3) family = parts.shift()!;
+  const [size = "", weight = ""] = parts;
+  return { family, size, weight };
+};
 
 const px = (value: string) => {
   if (value.endsWith("rem")) return parseFloat(value) * 16;
@@ -95,8 +120,28 @@ function rgb(color: string): number[] {
 }
 
 describe("Figma variables", () => {
-  it.each(variables)("%s is a theme token with the same value", (name, { value, web }) => {
+  it.each(variables)("%s is a theme token with the same value", (name, { value, web, modes }) => {
     expect(web, "no WEB code syntax in Figma").toBeTruthy();
+
+    // A variable with modes is a role: its utility draws `var(--wc-<role>)`, which every block of
+    // each mode sets to a Tailwind colour with Figma's value in that mode.
+    if (modes) {
+      const token = web!.match(/^var\(--color-([\w-]+)\)$/)?.[1];
+      expect(token, `${web} is not a colour`).toBeTruthy();
+      expect(theme.get(`--color-${token}`), `--color-${token} in src/theme.css`).toBe(`var(--wc-${token})`);
+      for (const [mode, modeValue] of Object.entries(modes)) {
+        const blocks = modeBlocks.filter((block) => block.mode === mode);
+        expect(blocks.length, `no /* mode: ${mode} */ block in src/theme.css`).toBeGreaterThan(0);
+        for (const block of blocks) {
+          const colour = block.values.get(`--wc-${token}`);
+          expect(colour, `--wc-${token} in the ${mode} block`).toBeDefined();
+          const figma = rgb(modeValue as string);
+          const drift = rgb(theme.get(colour!)!).map((channel, i) => Math.abs(channel - figma[i]!));
+          expect(Math.max(...drift), `${mode}: Figma ${modeValue}, theme ${colour}`).toBeLessThanOrEqual(2);
+        }
+      }
+      return;
+    }
 
     const spacing = web!.match(/^calc\(var\(--spacing\) \* ([\d.]+)\)$/);
     if (spacing) {
@@ -132,9 +177,9 @@ describe("Figma variables", () => {
 });
 
 describe("Figma styles", () => {
-  // "text-sm/semibold" is the utilities `text-sm font-semibold`.
+  // "text-sm/semibold" is the utilities `text-sm font-semibold`; "serif/text-sm/bold" adds `font-serif`.
   it.each(Object.entries(textStyles))("%s is a text size and a font weight", (name, style) => {
-    const [size, weight] = name.split("/") as [string, string];
+    const { family, size, weight } = textStyleName(name);
     expect(px(theme.get(`--${size}`)!)).toBe(style.size);
     expect(variables.find(([n]) => n === `${size.replace("-", "/")}--line-height`)?.[1].value).toBe(
       style.lineHeight,
@@ -146,14 +191,14 @@ describe("Figma styles", () => {
       Bold: "700",
     };
     expect(theme.get(`--font-weight-${weight}`)).toBe(weights[style.style]);
-    expect(theme.get("--font-sans")).toContain(style.family);
+    expect(theme.get(`--font-${family}`)!.split(",")[0]!.replaceAll(/["']/g, "")).toBe(style.family);
   });
 
   // A text style's weight and letter spacing, where the snapshot has them. The weight is the
   // theme's font weight of the style's name; letter spacing is the theme's tracking for the size
   // (a theme without one has none), in pixels.
   it.each(Object.entries(textStyles))("%s has the theme's weight and letter spacing", (name, style) => {
-    const [size = "", weight = ""] = name.split("/");
+    const { size, weight } = textStyleName(name);
     if (typeof style.weight === "number") {
       expect(Number(theme.get(`--font-weight-${weight}`)), `${name} weight`).toBe(style.weight);
     }

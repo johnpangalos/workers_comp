@@ -75,7 +75,7 @@ wrong, say so and leave the code matching Figma.
 | Variable | The Tailwind utility for its WEB code syntax: `var(--color-fuchsia-700)` is `bg-fuchsia-700` / `text-fuchsia-700`, `calc(var(--spacing) * 4)` is `p-4` / `gap-4`, `var(--radius-md)` is `rounded-md`. Go by the code syntax, not the name (`spacing/0_5` is `0.5`). |
 | Theme variable (a colour role: `paper`, `ink`, `rule`, `brand`, …) | The role's utility, never the primitive it aliases: `var(--color-paper)` is `bg-paper`, `var(--color-ink)` is `text-ink`, `var(--color-rule)` is `border-rule`. The Theme collection has a Light and a Dark mode, and one class follows both. Use a Colors primitive only where Figma binds one, for a value that stays the same in both modes. Each mode is exported and measured on its own: `<name>.json` is Light, `<name>-dark.json` is a page export of a frame of instances with its Theme mode set to Dark, checked against the page rendered dark (FEATURE_FLOW.md has how). |
 | Text style `text-sm/semibold` | `text-sm font-semibold` |
-| Text style with a family prefix, `serif/text-base/bold` | The prefix is the family: `font-serif text-base font-bold`; `mono/text-xs/medium` is `font-mono text-xs font-medium`. With no prefix the family is Inter, the default, so no font class. |
+| Text style with a family prefix, `serif/text-base/bold` | The prefix is the family: `font-serif text-base font-bold`; `mono/text-xs/medium` is `font-mono text-xs font-medium`. With no prefix the family is Inter, the default, so no font class. A fourth segment is the decoration: `serif/text-base/bold/underline` is `font-serif text-base font-bold underline`, and `/line-through` is `line-through`. |
 | Effect style `shadow-md` | `shadow-md` |
 | Auto layout | Flexbox: direction, `gap-*`, `p-*`, alignment; hug is the default, fill is `flex-1` or `w-full`. |
 | Component | The component of the same name from `@workers-comp/ui`. Never rebuild its markup. |
@@ -88,7 +88,7 @@ Components so far:
 | Figma component | Node | Code |
 |---|---|---|
 | Button | `1:91` | `Button` from `@workers-comp/ui` (`packages/ui/src/button/button.tsx`) |
-| Badge | `36:112` | `Badge` from `@workers-comp/ui` (`packages/ui/src/badge/badge.tsx`) |
+| Badge | `36:112` | `Badge` from `@workers-comp/ui` (`packages/ui/src/badge/badge.tsx`); Figma's `status` variant is the `status` prop, its Label text property is `children` |
 | Chip | `39:15` | `Chip` from `@workers-comp/ui` (`packages/ui/src/chip/chip.tsx`) |
 | Select | `100:79` | `Select`, `SelectOption` from `@workers-comp/ui` (`packages/ui/src/select/select.tsx`); Figma's parts are SelectTrigger `100:43`, SelectOption `100:52`, Listbox `100:53` |
 | Tabs | `18:23` | `Tabs`, `TabList`, `Tab`, `TabPanel` from `@workers-comp/ui` (`packages/ui/src/tabs/tabs.tsx`); Figma's parts are TabList `18:14`, Tab `18:13`, TabPanel `18:21` |

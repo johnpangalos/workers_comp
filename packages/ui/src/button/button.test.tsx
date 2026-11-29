@@ -22,10 +22,13 @@ describe("Button", () => {
     expect(button).not.toHaveAttribute("data-size");
   });
 
-  it.each(["filled", "outlined", "text", "destructive"] as const)("variant=%s sets data-variant", (variant) => {
-    render(<Button variant={variant}>Label</Button>);
-    expect(screen.getByRole("button")).toHaveAttribute("data-variant", variant);
-  });
+  it.each(["filled", "outlined", "text", "destructive"] as const)(
+    "variant=%s sets data-variant",
+    (variant) => {
+      render(<Button variant={variant}>Label</Button>);
+      expect(screen.getByRole("button")).toHaveAttribute("data-variant", variant);
+    },
+  );
 
   it("rejects the old variant values and the size prop at the type level", () => {
     // @ts-expect-error "tonal" was removed in the Footnote style

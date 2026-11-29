@@ -47,21 +47,22 @@ export function Button<TElement extends ElementType = "button">({
       // release.
       className={[
         cx(`
-          group/button preflight relative isolate inline-flex h-10 touch-callout-none
-          tap-highlight-none items-center justify-center gap-2 rounded-xl border-2 px-4 font-serif
-          text-base font-bold outline-none select-none
+          preflight group/button relative isolate inline-flex h-10 items-center justify-center gap-2
+          rounded-xl border-2 px-4 font-serif text-base font-bold outline-none select-none tap-highlight-none
+          touch-callout-none
           data-disabled:pointer-events-none
           data-focus-visible:outline-2 data-focus-visible:outline-offset-3 data-focus-visible:outline-brand
           data-focus-visible:outline-dotted
+          not-data-disabled:data-pressed:bg-transparent
           data-variant:data-disabled:border-dashed data-variant:data-disabled:border-ink-3
           data-variant:data-disabled:bg-transparent data-variant:data-disabled:text-ink-3
           not-data-[variant=text]:not-data-disabled:data-pressed:border-0
           not-data-[variant=text]:not-data-disabled:data-pressed:px-4.5
-          not-data-disabled:data-pressed:bg-transparent
           data-[variant=destructive]:border-error data-[variant=destructive]:bg-paper
           data-[variant=destructive]:text-error
           data-[variant=destructive]:not-data-disabled:not-data-pressed:data-hovered:bg-wash
-          data-[variant=filled]:border-brand data-[variant=filled]:bg-brand data-[variant=filled]:text-on-brand
+          data-[variant=filled]:border-brand data-[variant=filled]:bg-brand
+          data-[variant=filled]:text-on-brand
           data-[variant=filled]:not-data-disabled:not-data-pressed:data-hovered:border-brand-hi
           data-[variant=filled]:not-data-disabled:not-data-pressed:data-hovered:bg-brand-hi
           data-[variant=outlined]:border-ink data-[variant=outlined]:bg-paper data-[variant=outlined]:text-ink
@@ -86,8 +87,8 @@ export function Button<TElement extends ElementType = "button">({
         aria-hidden="true"
         className={cx(`
           absolute inset-0 -z-10 hidden animate-breathe rounded-xl border-2
-          motion-reduce:scale-96 motion-reduce:animate-none
           group-data-pressed/button:group-not-data-disabled/button:block
+          motion-reduce:scale-96 motion-reduce:animate-none
           group-data-[variant=destructive]/button:border-error group-data-[variant=destructive]/button:bg-wash
           group-data-[variant=filled]/button:border-brand-hi group-data-[variant=filled]/button:bg-brand-hi
           group-data-[variant=outlined]/button:border-ink group-data-[variant=outlined]/button:bg-wash

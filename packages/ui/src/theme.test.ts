@@ -206,7 +206,7 @@ describe("Figma styles", () => {
     const { size, weight, decoration } = textStyleName(name);
     // The decoration the name says, and none where it says none.
     if (style.textDecoration !== undefined) {
-      expect(style.textDecoration.toLowerCase().replace("_", "-"), `${name} decoration`).toBe(decoration);
+      expect(style.textDecoration, `${name} decoration`).toBe(decoration);
     }
     if (typeof style.weight === "number") {
       expect(Number(theme.get(`--font-weight-${weight}`)), `${name} weight`).toBe(style.weight);

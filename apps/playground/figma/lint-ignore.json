@@ -173,5 +173,26 @@
     "layer": "",
     "field": "height",
     "reason": "The press shape covers the Button exactly through stretch constraints, so its size follows the label and can't be a variable. In code it is `absolute inset-0` on the shape, and expectToMatchFigma compares its size with Figma's."
+  },
+  {
+    "node": "I249:1024;249:771 I249:1037;249:773 I249:1050;249:775 I249:1063;249:777",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "strokeWeight",
+    "reason": "The press shape's 2px edge is the Button's own edge moved behind the label (`border-2` on the shape), a bare width with no theme variable. The export records it and expectToMatchFigma compares it with the rendered shape."
+  },
+  {
+    "node": "I249:1024;249:771 I249:1037;249:773 I249:1050;249:775 I249:1063;249:777",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "width",
+    "reason": "The press shape covers the Button exactly through stretch constraints, so its size follows the label and can't be a variable. In code it is `absolute inset-0` on the shape, and expectToMatchFigma compares its size with Figma's."
+  },
+  {
+    "node": "I249:1024;249:771 I249:1037;249:773 I249:1050;249:775 I249:1063;249:777",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "height",
+    "reason": "The press shape covers the Button exactly through stretch constraints, so its size follows the label and can't be a variable. In code it is `absolute inset-0` on the shape, and expectToMatchFigma compares its size with Figma's."
   }
 ]

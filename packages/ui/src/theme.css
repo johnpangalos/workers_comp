@@ -18,17 +18,20 @@
   --default-border-width: 1px;
 
   /*
-   * The Button's press: its press shape breathes between scale 1 and 0.94, 600ms each way on
-   * Tailwind's ease-in-out, for as long as the button is held (Figma's SCALE_XY keyframes on the
-   * "press" layer, apps/playground/figma/button-motion.json; tests/button.motion.spec.ts checks it).
+   * The Button's press: while the button is held its press shape breathes, from scale 1 to 0.94
+   * and back, 600ms each way on Tailwind's ease-in-out, over and over (Figma's SCALE_XY keyframes
+   * on the "press" layer at 0, 600 and 1200ms, apps/playground/figma/button-motion.json). Not one
+   * 600ms half played `alternate`: the curve isn't symmetric, so played backwards it would ease the
+   * way back differently from Figma. tests/button.motion.spec.ts samples it against the keyframes.
    */
-  --animate-breathe: breathe 600ms cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+  --animate-breathe: breathe 1200ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
 
   @keyframes breathe {
-    from {
+    0%,
+    100% {
       scale: 1;
     }
-    to {
+    50% {
       scale: 0.94;
     }
   }
@@ -57,6 +60,15 @@
   --color-hazard: var(--wc-hazard);
   --color-hazard-ink: var(--wc-hazard-ink);
   --color-hazard-warn: var(--wc-hazard-warn);
+
+  /*
+   * Figma's effect style inset-shadow-underline: the nav line under an input (TextField, TextArea,
+   * the Select trigger), a 2px edge drawn inside the bottom of the box, which has no border there.
+   * Figma binds its colour to `ink`; the value here is ink's Light value, as the token snapshot
+   * records it, and a component pairs the utility with `inset-shadow-<role>` (`inset-shadow-ink`,
+   * `inset-shadow-brand`) so the colour follows the role and the mode.
+   */
+  --inset-shadow-underline: inset 0 -2px 0 0 rgb(28 25 23 / 1);
 }
 
 /*

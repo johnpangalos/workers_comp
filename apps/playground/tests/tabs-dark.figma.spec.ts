@@ -46,7 +46,7 @@ test("Tabs (dark): every node of the frame matches Figma, and the focus ring is 
 
   // A container of text-hugging children isn't compared for width: its width is the sum of text
   // widths, which add up past a pixel (as the light spec's TabList and Tabs). A child placed after
-  // other text-hugging children is placed by those widths, so its x isn't compared either (its y is).
+  // other text-hugging children is placed by those widths, so its position isn't compared (expectPageToMatchFigma can't take y alone); its size and values are.
   const hugsText = { width: false } as const;
   await expectPageToMatchFigma(nodes, {
     "Tabs (dark)": { element: frame, ...hugsText },

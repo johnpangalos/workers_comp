@@ -137,7 +137,7 @@
     "rule": "unlinked-text",
     "layer": "Label",
     "field": "characters",
-    "reason": "The disabled tab's label is struck through. In this file a text decoration set on one label linked to a text property is shared by every label linked to it (setting it on the disabled variant struck through every variant), so the disabled label keeps its own text instead of the Label property. Its text is still set per instance (the TabList's 'settings'); code reads the label from children either way."
+    "reason": "The disabled tab's label is struck through, and a strikethrough can't be linked: in this file a text decoration on a label linked to a text property is shared by every label linked to it (reproduced through the Plugin API: striking the disabled variant's linked label struck every variant, and relinking reset them all). So the disabled label keeps its own text, set per instance (the TabList's 'settings'), and takes its type from the font variables rather than the text style, whose decoration is none. Code reads every label from children, so nothing is lost; if Figma stops sharing decorations, link it and drop this entry."
   },
   {
     "node": "18:13 18:14 18:21 18:23",

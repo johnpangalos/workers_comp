@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectToMatchFigma, loadFigmaNodes, waitForInter, type FigmaNode } from "./figma";
+import { expectToMatchFigma, loadFigmaNodes, waitForFonts, type FigmaNode } from "./figma";
 
 // Every variant of the Figma "Button" component set against the rendered Button: the values each
 // is drawn with, exactly, in both of the Theme collection's modes. Light is the set itself
@@ -40,13 +40,7 @@ for (const { mode, colorScheme, file, press } of modes) {
       await page.emulateMedia({ colorScheme });
       await page.goto("/button/figma");
       await page.addStyleTag({ content: "* { transition: none !important; animation: none !important; }" });
-      await waitForInter(page);
-      // The label is Crimson Pro, which waitForInter doesn't load: a test that measures before it
-      // arrives measures the fallback serif, which is wider.
-      await page.evaluate(async () => {
-        await document.fonts.load("700 16px 'Crimson Pro'");
-        await document.fonts.ready;
-      });
+      await waitForFonts(page);
 
       let index = 0;
       if (state === "disabled") index = 1;

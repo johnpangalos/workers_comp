@@ -2,19 +2,25 @@ import { readFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 // workers_comp only
 /**
- * Waits until the page's text is drawn in Inter. Call it after `page.goto` and before measuring:
- * in the fallback font, anything that hugs text has the wrong width.
+ * Waits until the page's text is drawn in its own fonts: Inter, and the Footnote style's Crimson
+ * Pro and Fira Code. Call it after `page.goto` and before measuring: in a fallback font, anything
+ * that hugs text has the wrong width.
  *
  * `document.fonts.load` alone isn't enough. In dev, React Router serves the route's CSS as a
  * critical-CSS stylesheet and, on hydration, swaps it for Vite's `<style>` tags. Each declares
- * Inter's `@font-face` again, and a face declared after the load starts unloaded, so the text
+ * the `@font-face` rules again, and a face declared after the load starts unloaded, so the text
  * falls back until it loads. Once the critical CSS is gone the page has its final faces.
  */
-export async function waitForInter(page: Page) {
+export async function waitForFonts(page: Page) {
   await page.waitForFunction(() => !document.querySelector("[data-react-router-critical-css]"));
   await page.evaluate(async () => {
-    // Inter is one variable face (weights 100 to 900), so any weight loads it.
-    await document.fonts.load("14px Inter");
+    // Each is a variable face (Inter 100 to 900, Crimson Pro and Fira Code from Fontsource), so
+    // any weight loads it; the sample text is Latin, the subset the designs draw with.
+    await Promise.all([
+      document.fonts.load("14px Inter"),
+      document.fonts.load("16px 'Crimson Pro'"),
+      document.fonts.load("16px 'Fira Code'"),
+    ]);
     await document.fonts.ready;
   });
   if (test.info().project.name === "without preflight") await removePreflight(page);

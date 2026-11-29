@@ -1,0 +1,9 @@
+{
+  "file": "5OcRRw5a7qZGsgC43FjCp9",
+  "node": "249:607",
+  "findings": [
+    {"variant":"Card light","layer":"Card","node":"249:608","rule":"raw-number","field":"strokeTopWeight","value":2},
+    {"variant":"Card light","layer":"Card","node":"249:609","rule":"raw-number","field":"strokeWeight","value":2}
+  ],
+  "hash": "fd628d1"
+}

@@ -1,7 +1,7 @@
 import type { Locator } from "@playwright/test";
 
-// Figma's prototype spring, and what a CSS transition must do to follow it. The same maths as
-// button.motion.spec.ts, shared with the fields' motion spec.
+// Figma's prototype spring, and what a CSS transition must do to follow it, shared by the motion
+// specs (button.motion.spec.ts, field.motion.spec.ts).
 
 export type Spring = { mass: number; stiffness: number; damping: number };
 

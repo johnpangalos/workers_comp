@@ -17,47 +17,25 @@
   /* What plain `border` draws. Tailwind reads it but doesn't declare it (it falls back to 1px). */
   --default-border-width: 1px;
 
-  /* Figma's radius/pill-<size>: half the Button's height at each size, its corners at rest. */
-  --radius-pill-xs: 1rem;
-  --radius-pill-sm: 1.25rem;
-  --radius-pill-md: 1.75rem;
-  --radius-pill-lg: 3rem;
-  --radius-pill-xl: 4.25rem;
-
   /*
-   * The Button's press: Figma's prototype springs it from hover to pressed (Smart Animate with a
-   * spring of mass 1, stiffness 700 and damping 30; apps/playground/figma/button-motion.json, the
-   * only source of these numbers). CSS has no spring, so `ease-spring` is the spring's analytic
-   * solution, 1 - e^(-15t) (cos(21.794t) + 0.68825 sin(21.794t)), sampled into `linear()` over the
-   * 400ms Figma gives the transition (`duration-400`), to within 0.002 of the curve. From 320ms on
-   * the spring stays within 0.01 of rest, so ending the curve at 1 there jumps by under 0.001.
-   * tests/button.motion.spec.ts recomputes the spring from the JSON and checks both.
+   * The Button's press: while the button is held its press shape breathes, from scale 1 to 0.94
+   * and back, 600ms each way on Tailwind's ease-in-out, over and over (Figma's SCALE_XY keyframes
+   * on the "press" layer at 0, 600 and 1200ms, apps/playground/figma/button-motion.json). Not one
+   * 600ms half played `alternate`: the curve isn't symmetric, so played backwards it would ease the
+   * way back differently from Figma. tests/button.motion.spec.ts samples it against the keyframes.
    */
-  --ease-spring: linear(
-    0,
-    0.008 1.25%,
-    0.032 2.5%,
-    0.067 3.75%,
-    0.123 5.25%,
-    0.215 7.25%,
-    0.344 9.75%,
-    0.599 14.5%,
-    0.732 17.25%,
-    0.828 19.5%,
-    0.91 21.75%,
-    0.977 24%,
-    1.034 26.5%,
-    1.074 29%,
-    1.099 31.5%,
-    1.113 34.25%,
-    1.114 37.5%,
-    1.096 42.25%,
-    1.022 55%,
-    0.997 62%,
-    0.987 70.25%,
-    0.993 84.75%,
-    1
-  );
+  --animate-breathe: breathe 1200ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
+
+  @keyframes breathe {
+    0%,
+    100% {
+      scale: 1;
+    }
+    50% {
+      scale: 0.94;
+    }
+  }
+
   /*
    * Figma's Theme collection: the Footnote style's colours by role, each a Tailwind colour that
    * changes with the mode (Light, Dark). `bg-paper` draws `var(--wc-paper)`, set below for each
@@ -91,9 +69,26 @@
    * `inset-shadow-brand`) so the colour follows the role and the mode.
    */
   --inset-shadow-underline: inset 0 -2px 0 0 rgb(28 25 23 / 1);
+}
 
-  /* What `transition-colors` animates that the Button changes, and its corners, which spring when pressed. */
-  --transition-property-colors-radius: color, background-color, border-color, border-radius;
+/*
+ * What a touch press would otherwise draw over a control: the tap highlight (iOS, Android) and the
+ * long-press callout (iOS). Tailwind has no utility for either.
+ */
+@utility tap-highlight-none {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@utility touch-callout-none {
+  -webkit-touch-callout: none;
+}
+
+/*
+ * The Button's press shape takes the Button's corners, Figma's radius/xl, or whatever radius an
+ * app's `className` gives the Button, so the shape never shows past a squared-off button.
+ */
+@utility rounded-inherit {
+  border-radius: inherit;
 }
 
 /*
@@ -191,4 +186,16 @@
   background-position: bottom;
   background-repeat: no-repeat;
   background-size: 100% calc(var(--spacing) * 0.75);
+}
+
+/* Stripes: `stripes-<colour>` draws 120° bands of a theme colour over the element's own background; `stripe-<n>` sets the band width as a spacing step. */
+@utility stripes-* {
+  background-image: repeating-linear-gradient(
+    120deg,
+    transparent 0 var(--wc-stripe),
+    --value(--color-*) 0 calc(var(--wc-stripe) * 2)
+  );
+}
+@utility stripe-* {
+  --wc-stripe: --spacing(--value(number));
 }

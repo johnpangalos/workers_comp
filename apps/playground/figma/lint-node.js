@@ -40,8 +40,8 @@ async function lintNode(...nodeIds) {
     if (node.type === "COMPONENT_SET") {
       roots.push(node.children.map((variant) => [{ name: prefix + variant.name }, variant]));
     } else if (node.type === "COMPONENT" || node.type === "FRAME" || node.type === "INSTANCE") {
-      // An instance (a variant placed in a frame with another variable mode, for a dark-mode
-      // export) is linted for its own overrides only: its layers are its component's, linted there.
+      // An instance (a component shown in another mode, as the dark exports are) is linted for its
+      // own overrides; its layers are its component's, linted with the component.
       roots.push([[{ name: node.name }, node]]);
     } else throw new Error(`${nodeId} is not a component set, component, instance or frame`);
   }
@@ -124,7 +124,7 @@ async function lintNode(...nodeIds) {
       textLinks.set(layer, links);
     }
     if (node.type === "FRAME" && node.detachedInfo) add(variant, layer, node, "detached", "", node.name);
-    if (node.type === "INSTANCE" || !("children" in node)) return;
+    if ((layer !== "" && node.type === "INSTANCE") || !("children" in node)) return;
     for (const child of node.children) lintLayer(variant, [layer, child.name].filter(Boolean).join(" > "), child);
   }
 

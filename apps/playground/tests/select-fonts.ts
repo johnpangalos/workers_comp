@@ -1,14 +1,14 @@
 import type { Page } from "@playwright/test";
-import { waitForInter } from "./figma";
+import { waitForFonts } from "./figma";
 
 /**
  * Waits until the Select's text is drawn in the Footnote fonts: Crimson Pro (regular and bold) and
  * Fira Code, with the glyphs the Select draws (`✓`, `×`). The fonts load on first use
  * and a face with a `unicode-range` loads per glyph, so text that hugs would be measured in the
- * fallback before then. Call it after `page.goto`, in place of waitForInter.
+ * fallback before then. Call it after `page.goto`, in place of waitForFonts.
  */
 export async function waitForSelectFonts(page: Page) {
-  await waitForInter(page);
+  await waitForFonts(page);
   await page.evaluate(async () => {
     await Promise.all([
       document.fonts.load("400 18px 'Crimson Pro'", "Option Head Back Shoulder Hand Knee Choose one"),

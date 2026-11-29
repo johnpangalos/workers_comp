@@ -2,19 +2,25 @@ import { readFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 // workers_comp only
 /**
- * Waits until the page's text is drawn in Inter. Call it after `page.goto` and before measuring:
- * in the fallback font, anything that hugs text has the wrong width.
+ * Waits until the page's text is drawn in its own fonts: Inter, and the Footnote style's Crimson
+ * Pro and Fira Code. Call it after `page.goto` and before measuring: in a fallback font, anything
+ * that hugs text has the wrong width.
  *
  * `document.fonts.load` alone isn't enough. In dev, React Router serves the route's CSS as a
  * critical-CSS stylesheet and, on hydration, swaps it for Vite's `<style>` tags. Each declares
- * Inter's `@font-face` again, and a face declared after the load starts unloaded, so the text
+ * the `@font-face` rules again, and a face declared after the load starts unloaded, so the text
  * falls back until it loads. Once the critical CSS is gone the page has its final faces.
  */
-export async function waitForInter(page: Page) {
+export async function waitForFonts(page: Page) {
   await page.waitForFunction(() => !document.querySelector("[data-react-router-critical-css]"));
   await page.evaluate(async () => {
-    // Inter is one variable face (weights 100 to 900), so any weight loads it.
-    await document.fonts.load("14px Inter");
+    // Each is a variable face (Inter 100 to 900, Crimson Pro and Fira Code from Fontsource), so
+    // any weight loads it; the sample text is Latin, the subset the designs draw with.
+    await Promise.all([
+      document.fonts.load("14px Inter"),
+      document.fonts.load("16px 'Crimson Pro'"),
+      document.fonts.load("16px 'Fira Code'"),
+    ]);
     await document.fonts.ready;
   });
   if (test.info().project.name === "without preflight") await removePreflight(page);
@@ -740,6 +746,24 @@ export async function expectToMatchFigma(
       range.setEnd(last, last.length);
       labelX = range.getBoundingClientRect().left - el.getBoundingClientRect().left;
     }
+    // Where the label's text starts, measured from the element's top edge: below the padding, and
+    // lower (or, overflowing, higher) where the browser centres one line in the content box, as
+    // Figma centres a text in a box of a fixed height: in an <input>, which has no text nodes to
+    // measure, and where a row flex box centres a label that is its own text across its height (a
+    // 24px Badge with no vertical padding draws its 16px line at 4, as Figma's centred auto layout
+    // does).
+    let labelY = px(style.paddingTop) + borders[0]!;
+    const lineHeight = parseFloat(style.lineHeight);
+    const centred =
+      el.tagName === "INPUT" ||
+      (first?.parentElement === el &&
+        style.display.endsWith("flex") &&
+        style.flexDirection.startsWith("row") &&
+        style.alignItems === "center");
+    if (centred && lineHeight) {
+      const content = el.clientHeight - px(style.paddingTop) - px(style.paddingBottom);
+      labelY += (content - lineHeight) / 2;
+    }
     // The decorations drawn on the label: those set on its parent and each ancestor up to and
     // including the element (the decoration is drawn over what's inside it, not what's outside).
     const owner = first?.parentElement ?? el;
@@ -837,7 +861,7 @@ export async function expectToMatchFigma(
       },
       label: {
         x: labelX,
-        y: px(style.paddingTop) + borders[0]!,
+        y: labelY,
         height: parseFloat(style.lineHeight),
         color: hex(style.color),
         fontSize: parseFloat(style.fontSize),

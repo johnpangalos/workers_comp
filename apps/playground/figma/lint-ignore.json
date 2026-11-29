@@ -103,5 +103,54 @@
     "layer": "focus ring",
     "field": "height",
     "reason": "The focus ring's size follows the button through its stretch constraints (2px outside each edge), so it can't be a variable: it differs per size. In code it is the outline's offset (outline-offset-2) around the button's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "39:15",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "strokeWeight",
+    "reason": "The Chip's focus ring is drawn in code with CSS outline (outline-2, a bare 2px width). Tailwind's theme has no variable for outline widths, so there is none in Figma to bind it to; the export still records the 2px, and expectToMatchFigma compares it with the rendered outline-width."
+  },
+  {
+    "node": "39:15",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "width",
+    "reason": "The Chip's focus ring sits 2px outside each edge of the chip, so its width follows the label and can't be a variable. In code it is the outline's offset (outline-offset-2) around the chip's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "39:15",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "height",
+    "reason": "The Chip's focus ring sits 2px outside each edge of the chip, so its height is the chip's plus 4px and can't be a variable. In code it is the outline's offset (outline-offset-2) around the chip's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "39:15",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "topLeftRadius",
+    "reason": "The Chip's focus ring is its corner radius plus the 2px offset (18 around radius/pill-xs, 10 around radius/lg), drawn so the ring follows the chip's shape. A CSS outline's corners follow the element's border-radius plus its offset by themselves, so code sets no radius for it; export-node reads the frame as an outline only when its corners are exactly that."
+  },
+  {
+    "node": "39:15",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "topRightRadius",
+    "reason": "The Chip's focus ring is its corner radius plus the 2px offset (18 around radius/pill-xs, 10 around radius/lg), drawn so the ring follows the chip's shape. A CSS outline's corners follow the element's border-radius plus its offset by themselves, so code sets no radius for it; export-node reads the frame as an outline only when its corners are exactly that."
+  },
+  {
+    "node": "39:15",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "bottomRightRadius",
+    "reason": "The Chip's focus ring is its corner radius plus the 2px offset (18 around radius/pill-xs, 10 around radius/lg), drawn so the ring follows the chip's shape. A CSS outline's corners follow the element's border-radius plus its offset by themselves, so code sets no radius for it; export-node reads the frame as an outline only when its corners are exactly that."
+  },
+  {
+    "node": "39:15",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "bottomLeftRadius",
+    "reason": "The Chip's focus ring is its corner radius plus the 2px offset (18 around radius/pill-xs, 10 around radius/lg), drawn so the ring follows the chip's shape. A CSS outline's corners follow the element's border-radius plus its offset by themselves, so code sets no radius for it; export-node reads the frame as an outline only when its corners are exactly that."
   }
 ]

@@ -1,6 +1,35 @@
 {
   "file": "5OcRRw5a7qZGsgC43FjCp9",
   "node": "39:15",
-  "findings": [],
-  "hash": "ebefaddd"
+  "findings": [
+    {"variant":"muted=false, current=false, state=focus","layer":"focus ring","node":"132:17","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"muted=false, current=false, state=focus","layer":"focus ring","node":"132:17","rule":"raw-number","field":"topLeftRadius","value":18},
+    {"variant":"muted=false, current=false, state=focus","layer":"focus ring","node":"132:17","rule":"raw-number","field":"topRightRadius","value":18},
+    {"variant":"muted=false, current=false, state=focus","layer":"focus ring","node":"132:17","rule":"raw-number","field":"bottomRightRadius","value":18},
+    {"variant":"muted=false, current=false, state=focus","layer":"focus ring","node":"132:17","rule":"raw-number","field":"bottomLeftRadius","value":18},
+    {"variant":"muted=false, current=false, state=focus","layer":"focus ring","node":"132:17","rule":"raw-number","field":"width","value":66},
+    {"variant":"muted=false, current=false, state=focus","layer":"focus ring","node":"132:17","rule":"raw-number","field":"height","value":36},
+    {"variant":"muted=false, current=true, state=focus","layer":"focus ring","node":"132:18","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"muted=false, current=true, state=focus","layer":"focus ring","node":"132:18","rule":"raw-number","field":"topLeftRadius","value":10},
+    {"variant":"muted=false, current=true, state=focus","layer":"focus ring","node":"132:18","rule":"raw-number","field":"topRightRadius","value":10},
+    {"variant":"muted=false, current=true, state=focus","layer":"focus ring","node":"132:18","rule":"raw-number","field":"bottomRightRadius","value":10},
+    {"variant":"muted=false, current=true, state=focus","layer":"focus ring","node":"132:18","rule":"raw-number","field":"bottomLeftRadius","value":10},
+    {"variant":"muted=false, current=true, state=focus","layer":"focus ring","node":"132:18","rule":"raw-number","field":"width","value":66},
+    {"variant":"muted=false, current=true, state=focus","layer":"focus ring","node":"132:18","rule":"raw-number","field":"height","value":36},
+    {"variant":"muted=true, current=false, state=focus","layer":"focus ring","node":"132:19","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"muted=true, current=false, state=focus","layer":"focus ring","node":"132:19","rule":"raw-number","field":"topLeftRadius","value":18},
+    {"variant":"muted=true, current=false, state=focus","layer":"focus ring","node":"132:19","rule":"raw-number","field":"topRightRadius","value":18},
+    {"variant":"muted=true, current=false, state=focus","layer":"focus ring","node":"132:19","rule":"raw-number","field":"bottomRightRadius","value":18},
+    {"variant":"muted=true, current=false, state=focus","layer":"focus ring","node":"132:19","rule":"raw-number","field":"bottomLeftRadius","value":18},
+    {"variant":"muted=true, current=false, state=focus","layer":"focus ring","node":"132:19","rule":"raw-number","field":"width","value":66},
+    {"variant":"muted=true, current=false, state=focus","layer":"focus ring","node":"132:19","rule":"raw-number","field":"height","value":36},
+    {"variant":"muted=true, current=true, state=focus","layer":"focus ring","node":"132:20","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"muted=true, current=true, state=focus","layer":"focus ring","node":"132:20","rule":"raw-number","field":"topLeftRadius","value":10},
+    {"variant":"muted=true, current=true, state=focus","layer":"focus ring","node":"132:20","rule":"raw-number","field":"topRightRadius","value":10},
+    {"variant":"muted=true, current=true, state=focus","layer":"focus ring","node":"132:20","rule":"raw-number","field":"bottomRightRadius","value":10},
+    {"variant":"muted=true, current=true, state=focus","layer":"focus ring","node":"132:20","rule":"raw-number","field":"bottomLeftRadius","value":10},
+    {"variant":"muted=true, current=true, state=focus","layer":"focus ring","node":"132:20","rule":"raw-number","field":"width","value":66},
+    {"variant":"muted=true, current=true, state=focus","layer":"focus ring","node":"132:20","rule":"raw-number","field":"height","value":36}
+  ],
+  "hash": "8a952b5e"
 }

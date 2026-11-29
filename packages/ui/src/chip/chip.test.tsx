@@ -55,47 +55,74 @@ describe("Chip", () => {
   it.each([
     ["the inline-flex row", "inline-flex"],
     ["the centred label", "items-center"],
-    ["the full radius", "rounded-full"],
-    ["the 12px horizontal padding", "px-3"],
-    ["the 4px vertical padding", "py-1"],
+    ["the pill radius at rest, off", "rounded-pill-xs"],
+    ["the squarer radius at rest, current", "data-current:rounded-lg"],
+    ["the pressed radius, off", "not-data-current:not-data-disabled:data-pressed:rounded-lg"],
+    ["the pressed radius, current", "data-current:not-data-disabled:data-pressed:rounded-md"],
+    ["the 16px horizontal padding", "px-4"],
+    ["the 6px vertical padding", "py-1.5"],
     ["the label size", "text-sm"],
     ["the medium label", "font-medium"],
-    ["the focus ring", "data-focus-visible:ring-2"],
-    ["the focus ring colour", "data-focus-visible:ring-fuchsia-600"],
-    ["the focus ring offset", "data-focus-visible:ring-offset-2"],
+    ["the focus ring", "data-focus-visible:outline-2"],
+    ["the focus ring offset", "data-focus-visible:outline-offset-2"],
+    ["the focus ring colour", "data-focus-visible:outline-fuchsia-600"],
+    ["the focus ring style", "data-focus-visible:outline-solid"],
     ["no wrapping of the label", "whitespace-nowrap"],
-    ["the fill's transition", "transition-colors"],
-    ["the transition's 150ms", "duration-150"],
-    ["the transition's curve", "ease-in-out"],
-    ["the default fill", "data-[tone=default]:bg-gray-100"],
-    ["the default label", "data-[tone=default]:text-gray-900"],
-    ["the default hover fill", "data-[tone=default]:not-data-pressed:data-hovered:bg-gray-200"],
-    ["the default pressed fill", "data-[tone=default]:data-pressed:bg-gray-300"],
+    ["the fill's and corners' transition", "transition-colors-radius"],
+    ["the hover's 150ms", "duration-150"],
+    ["the hover's curve", "ease-in-out"],
+    ["the press's 400ms", "not-data-disabled:data-pressed:duration-400"],
+    ["the press's spring", "not-data-disabled:data-pressed:ease-spring"],
+    ["no motion when reduced", "motion-reduce:transition-none"],
+    ["the default fill", "data-[tone=default]:bg-fuchsia-100"],
+    ["the default label", "data-[tone=default]:text-fuchsia-950"],
+    [
+      "the default hover fill",
+      "data-[tone=default]:not-data-disabled:not-data-pressed:data-hovered:bg-fuchsia-200",
+    ],
+    ["the default pressed fill", "data-[tone=default]:not-data-disabled:data-pressed:bg-fuchsia-300"],
     ["the current fill", "data-[tone=current]:bg-fuchsia-700"],
     ["the current label", "data-[tone=current]:text-white"],
-    ["the current hover fill", "data-[tone=current]:not-data-pressed:data-hovered:bg-fuchsia-800"],
-    ["the current pressed fill", "data-[tone=current]:data-pressed:bg-fuchsia-900"],
-    ["the muted fill", "data-[tone=muted]:bg-gray-50"],
-    ["the muted label", "data-[tone=muted]:text-gray-500"],
-    ["the muted hover fill", "data-[tone=muted]:not-data-pressed:data-hovered:bg-gray-100"],
-    ["the muted pressed fill", "data-[tone=muted]:data-pressed:bg-gray-200"],
-    ["the muted current fill", "data-[tone=muted-current]:bg-fuchsia-100"],
-    ["the muted current label", "data-[tone=muted-current]:text-fuchsia-900"],
+    [
+      "the current hover fill",
+      "data-[tone=current]:not-data-disabled:not-data-pressed:data-hovered:bg-fuchsia-800",
+    ],
+    ["the current pressed fill", "data-[tone=current]:not-data-disabled:data-pressed:bg-fuchsia-900"],
+    ["the muted fill", "data-[tone=muted]:bg-stone-100"],
+    ["the muted label", "data-[tone=muted]:text-stone-700"],
+    [
+      "the muted hover fill",
+      "data-[tone=muted]:not-data-disabled:not-data-pressed:data-hovered:bg-stone-200",
+    ],
+    ["the muted pressed fill", "data-[tone=muted]:not-data-disabled:data-pressed:bg-stone-300"],
+    ["the muted current fill", "data-[tone=muted-current]:bg-stone-700"],
+    ["the muted current label", "data-[tone=muted-current]:text-white"],
     [
       "the muted current hover fill",
-      "data-[tone=muted-current]:not-data-pressed:data-hovered:bg-fuchsia-200",
+      "data-[tone=muted-current]:not-data-disabled:not-data-pressed:data-hovered:bg-stone-800",
     ],
-    ["the muted current pressed fill", "data-[tone=muted-current]:data-pressed:bg-fuchsia-300"],
+    [
+      "the muted current pressed fill",
+      "data-[tone=muted-current]:not-data-disabled:data-pressed:bg-stone-900",
+    ],
   ])("the rendered chip has %s", (_, expected) => {
     render(<Chip href="#mon">Mon</Chip>);
     expect(screen.getByRole("link", { name: "Mon" })).toHaveClass(expected);
   });
 
-  it("is not uppercase or bold any more", () => {
+  it("is not uppercase or bold, and has none of the old look's classes", () => {
     render(<Chip href="#mon">Mon</Chip>);
     const chip = screen.getByRole("link", { name: "Mon" });
-    expect(chip).not.toHaveClass("uppercase");
-    expect(chip).not.toHaveClass("font-bold");
+    for (const old of [
+      "uppercase",
+      "font-bold",
+      "rounded-full",
+      "px-3",
+      "py-1",
+      "transition-colors",
+      "data-focus-visible:ring-2",
+    ])
+      expect(chip).not.toHaveClass(old);
   });
 
   it("uses theme utilities only, never arbitrary values", () => {
@@ -320,6 +347,61 @@ describe("Chip", () => {
   });
 
   // Hostile inputs
+
+  it("a chip both muted and current is the muted-current tone, with both attributes", () => {
+    render(
+      <Chip href="#thu" muted current>
+        Thu
+      </Chip>,
+    );
+    const chip = screen.getByRole("link", { name: "Thu" });
+    expect(chip).toHaveAttribute("data-tone", "muted-current");
+    expect(chip).toHaveAttribute("data-muted", "");
+    expect(chip).toHaveAttribute("data-current", "");
+    expect(chip).toHaveAttribute("aria-current", "true");
+  });
+
+  it("a disabled chip reports data-disabled, which its hover and press styles exclude", async () => {
+    const user = userEvent.setup();
+    render(
+      <Chip href="#mon" disabled>
+        Mon
+      </Chip>,
+    );
+    const chip = screen.getByText("Mon").closest("a")!;
+    expect(chip).toHaveAttribute("data-disabled");
+    await user.hover(chip);
+    expect(chip).not.toHaveAttribute("data-hovered");
+    await user.pointer({ keys: "[MouseLeft>]", target: chip });
+    expect(chip).not.toHaveAttribute("data-pressed");
+    await user.pointer({ keys: "[/MouseLeft]", target: chip });
+  });
+
+  it("a press dragged off the chip and released elsewhere ends the press", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <Chip href="#mon">Mon</Chip>
+        <p>Elsewhere</p>
+      </>,
+    );
+    const chip = screen.getByRole("link", { name: "Mon" });
+    await user.pointer({ keys: "[MouseLeft>]", target: chip });
+    expect(chip).toHaveAttribute("data-pressed", "");
+    await user.pointer({ target: screen.getByText("Elsewhere") });
+    await user.pointer({ keys: "[/MouseLeft]", target: screen.getByText("Elsewhere") });
+    expect(chip).not.toHaveAttribute("data-pressed");
+  });
+
+  it('className="rounded-none" is appended after the Chip\'s own corners', () => {
+    const own = ownClasses();
+    render(
+      <Chip href="#mon" className="rounded-none">
+        Mon
+      </Chip>,
+    );
+    expect(screen.getByRole("link", { name: "Mon" }).getAttribute("class")).toBe(`${own} rounded-none`);
+  });
 
   it('muted={false} renders no data-muted attribute at all, not data-muted="false"', () => {
     render(

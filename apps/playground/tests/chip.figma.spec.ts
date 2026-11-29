@@ -1,4 +1,4 @@
-import { test } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { expectToMatchFigma, loadFigmaNodes, waitForInter } from "./figma";
 
 // Every variant of the Figma "Chip" component set against the rendered Chip: the values each is
@@ -20,8 +20,12 @@ for (const [name, node] of Object.entries(variants)) {
     const chip = page.locator(`[data-figma-chip="${chipState}"] > a`);
     if (state === "hover") await chip.hover();
     if (state === "focus") {
-      await page.keyboard.press("Tab"); // keyboard focus, so the focus ring shows
-      await chip.focus();
+      // Keyboard focus, so the focus ring shows: Tab through the page until this chip has it.
+      for (let presses = 0; presses < 20; presses++) {
+        await page.keyboard.press("Tab");
+        if (await chip.evaluate((el) => el === document.activeElement)) break;
+      }
+      await expect(chip).toBeFocused();
     }
     if (state === "pressed") {
       await chip.hover();

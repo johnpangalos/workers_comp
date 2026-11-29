@@ -1,0 +1,14 @@
+{
+  "file": "5OcRRw5a7qZGsgC43FjCp9",
+  "node": "249:523",
+  "findings": [
+    {"variant":"Alert (dark)","layer":"Alert","node":"249:524","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"Alert (dark)","layer":"Alert","node":"249:530","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"Alert (dark)","layer":"Alert","node":"249:536","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"Alert (dark)","layer":"Alert","node":"249:542","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"Alert (dark)","layer":"Alert","node":"249:548","rule":"raw-color","field":"fills","value":"IMAGE"},
+    {"variant":"Alert (dark)","layer":"Alert","node":"249:558","rule":"raw-color","field":"fills","value":"IMAGE"},
+    {"variant":"Alert (dark)","layer":"Alert","node":"249:563","rule":"raw-color","field":"fills","value":"IMAGE"}
+  ],
+  "hash": "4a6b7f61"
+}

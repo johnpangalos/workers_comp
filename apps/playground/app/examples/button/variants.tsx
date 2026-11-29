@@ -1,41 +1,34 @@
 import { Button } from "@workers-comp/ui";
 
-const variants = ["filled", "tonal", "outlined", "text", "accent"] as const;
-const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
+const variants = ["filled", "outlined", "text", "destructive"] as const;
 
-// The Figma component set, as a page: every variant and size, enabled and disabled.
-// Hover, press and Tab through them to compare with the Figma prototype.
+// The Figma component set, as a page: every variant, enabled and disabled. Hover, hold and Tab
+// through them to compare with Figma; hold one to see the press shape breathe.
 export default function Variants() {
   return (
-    <div className="flex min-h-screen items-start justify-center bg-gray-50 p-12">
-      <table className="text-sm">
+    <div className="flex min-h-screen items-start justify-center bg-paper p-12">
+      <table className="font-serif text-base text-ink">
         <thead>
-          <tr className="text-left text-xs font-semibold text-gray-500">
-            <th className="pr-10 pb-4">variant / size</th>
+          <tr className="text-left text-sm text-ink-3">
+            <th className="pr-10 pb-4">variant</th>
             <th className="pr-10 pb-4">enabled</th>
             <th className="pb-4">disabled</th>
           </tr>
         </thead>
         <tbody>
-          {variants.flatMap((variant) =>
-            sizes.map((size) => (
-              <tr key={`${variant}-${size}`}>
-                <th className="py-2 pr-10 text-left font-normal text-gray-500">
-                  {variant} / {size}
-                </th>
-                <td className="py-2 pr-10">
-                  <Button variant={variant} size={size}>
-                    Button
-                  </Button>
-                </td>
-                <td className="py-2">
-                  <Button variant={variant} size={size} disabled>
-                    Button
-                  </Button>
-                </td>
-              </tr>
-            )),
-          )}
+          {variants.map((variant) => (
+            <tr key={variant}>
+              <th className="py-2 pr-10 text-left font-normal text-ink-3">{variant}</th>
+              <td className="py-2 pr-10">
+                <Button variant={variant}>Button</Button>
+              </td>
+              <td className="py-2">
+                <Button variant={variant} disabled>
+                  Button
+                </Button>
+              </td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>

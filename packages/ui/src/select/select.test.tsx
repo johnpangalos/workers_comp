@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
@@ -63,28 +63,52 @@ describe("Select", () => {
   it("carries its own classes and appends className last", () => {
     const { container } = render(<Example className="max-w-full" id="body-part" />);
     const root = container.querySelector('[data-slot="select"]')!;
-    expect(root).toHaveClass("flex", "w-80", "flex-col", "gap-1.5", "text-sm", "font-medium");
+    expect(root).toHaveClass(
+      "flex",
+      "w-80",
+      "flex-col",
+      "gap-1.5",
+      "font-serif",
+      "text-base",
+      "text-ink-2",
+      "data-invalid:text-error",
+    );
     expect(root.getAttribute("class")).toMatch(/^\S*preflight\S* flex .* max-w-full$/);
     expect(root).toHaveAttribute("data-placeholder", "");
     expect(trigger()).toHaveClass(
-      "relative",
-      "border-gray-400",
-      "pr-9",
-      "in-data-placeholder:text-gray-500",
-      "data-disabled:border-gray-200",
-      "data-focus-visible:ring-fuchsia-600",
-      "not-data-invalid:data-open:border-fuchsia-600",
-      "data-invalid:not-data-disabled:border-red-600",
+      "h-10",
+      "w-full",
+      "gap-3",
+      "px-2.75",
+      "font-serif",
+      "text-lg",
+      "not-data-disabled:border-b-0",
+      "not-data-disabled:not-data-hovered:border-rule",
+      "not-data-disabled:not-data-open:data-hovered:border-ink-3",
+      "not-data-disabled:data-open:bg-brand-wash",
+      "not-data-disabled:not-data-invalid:inset-shadow-underline",
+      "not-data-disabled:not-data-invalid:data-open:inset-shadow-brand",
+      "not-data-disabled:data-invalid:underline-stripes",
+      "in-data-placeholder:text-ink-3",
+      "data-disabled:border-dashed",
+      "data-disabled:border-ink-3",
+      "data-focus-visible:outline-dotted",
+      "data-focus-visible:outline-brand",
+      "data-focus-visible:outline-offset-3",
     );
     expect(trigger()).not.toHaveClass("max-w-full");
-    expect(listbox()).toHaveClass("w-80", "rounded-md", "border-gray-200", "shadow-md");
-    expect(listbox()).not.toHaveClass("max-w-full");
+    expect(listbox()).toHaveClass("w-80", "border-2", "border-ink", "bg-paper");
+    expect(listbox()).not.toHaveClass("max-w-full", "shadow-md");
     expect(option("Head")).toHaveClass(
-      "px-2",
-      "py-1.5",
-      "data-highlighted:bg-gray-100",
-      "not-data-disabled:data-selected:text-fuchsia-700",
+      "px-3",
+      "py-2",
+      "gap-2",
+      "not-data-disabled:data-highlighted:bg-link",
+      "not-data-disabled:data-highlighted:text-on-link",
+      "not-data-disabled:not-data-highlighted:data-selected:text-brand",
+      "data-disabled:line-through",
     );
+    expect(option("Head")).not.toHaveClass("decoration-dashed");
     for (const element of [root, trigger(), listbox(), option("Head")]) {
       expect(arbitraryClasses(element)).toEqual([]);
     }
@@ -248,7 +272,7 @@ describe("Select", () => {
     }
     render(<Controlled />);
     expect(trigger()).toHaveTextContent("Strain or sprain");
-    expect(option("Cut")).toHaveClass("px-2", "data-highlighted:bg-gray-100");
+    expect(option("Cut")).toHaveClass("px-3", "not-data-disabled:data-highlighted:bg-link");
     expect(option("Cut").getAttribute("class")).toMatch(/^flex .* italic$/);
     expect(option("Strain or sprain")).not.toHaveClass("italic");
     await user.click(trigger());
@@ -265,5 +289,128 @@ describe("Select", () => {
     );
     const data = new FormData(screen.getByTestId("form") as HTMLFormElement);
     expect(data.get("bodyPart")).toBe("back");
+  });
+
+  it("marks the selected option with a ✓ after its label that screen readers skip", () => {
+    render(<Example defaultValue="back" />);
+    expect(option("Back")).toHaveAttribute("aria-selected", "true");
+    const [label, check] = [...option("Back").children];
+    expect(label).toHaveTextContent("Back");
+    expect(check).toHaveTextContent("✓");
+    expect(check).toHaveAttribute("aria-hidden", "true");
+    // Only the selected option shows it: the others' glyph is `hidden` until `data-selected`.
+    expect(check).toHaveClass("hidden", "in-data-selected:block", "font-mono");
+    expect(trigger()).toHaveTextContent("Back");
+    expect(trigger()).not.toHaveTextContent("✓");
+  });
+
+  it("takes the label of rich children from textValue, not from the ✓", () => {
+    render(
+      <Select label="Body part" defaultValue="head">
+        <SelectOption value="head" textValue="Head">
+          <b>Head</b>
+        </SelectOption>
+      </Select>,
+    );
+    expect(trigger()).toHaveTextContent("Head");
+    expect(trigger()).not.toHaveTextContent("✓");
+  });
+
+  it("takes the label of rich children without textValue from their text, not the ✓", () => {
+    render(
+      <Select label="Body part" defaultValue="back">
+        <SelectOption value="back">
+          <b>Lower</b> back {2}
+        </SelectOption>
+      </Select>,
+    );
+    expect(trigger()).toHaveTextContent(/^Lower back 2$/);
+  });
+
+  it("draws the caret as an aria-hidden SVG in a 12px box that points up while open", async () => {
+    const user = userEvent.setup();
+    render(<Example />);
+    const box = trigger().lastElementChild!;
+    expect(box).toHaveAttribute("aria-hidden", "true");
+    expect(box).toHaveClass("size-3", "shrink-0", "text-ink-2", "in-data-disabled:text-ink-3");
+    const svg = box.querySelector("svg")!;
+    expect(svg).toHaveAttribute("focusable", "false");
+    const [down, up] = [...svg.querySelectorAll("path")];
+    // Which one shows is a CSS rule on `data-open`.
+    expect(down).toHaveClass("in-data-open:hidden");
+    expect(up).toHaveClass("hidden", "in-data-open:inline");
+    await user.click(trigger());
+    expect(trigger()).toHaveAttribute("data-open", "");
+  });
+
+  it("invalid: a × after the label is hidden from screen readers; valid has none", () => {
+    const { rerender } = render(<Example />);
+    expect(screen.queryByText("×")).not.toBeInTheDocument();
+    rerender(<Example invalid />);
+    const mark = screen.getByText("×");
+    expect(mark).toHaveAttribute("aria-hidden", "true");
+    expect(mark).toHaveClass("font-mono", "text-error");
+    expect(trigger()).toHaveAccessibleName("Body part");
+  });
+
+  it("a very long option label truncates in the trigger without changing its size classes", async () => {
+    const user = userEvent.setup();
+    const long = "A very long label ".repeat(30).trim();
+    render(<Select label="Body part" defaultValue="long" items={[{ value: "long", label: long }]} />);
+    expect(trigger()).toHaveTextContent(long);
+    expect(trigger()).toHaveClass("h-10", "w-full");
+    const value = trigger().firstElementChild!;
+    expect(value).toHaveClass("min-w-0", "flex-1", "truncate");
+    await user.click(trigger());
+    expect(option(long).firstElementChild).toHaveClass("min-w-0", "truncate");
+  });
+
+  it("items=[] opens an empty listbox without crashing", async () => {
+    const user = userEvent.setup();
+    render(<Select label="Body part" placeholder="Nothing to pick" items={[]} />);
+    await user.click(trigger());
+    expect(trigger()).toHaveAttribute("aria-expanded", "true");
+    expect(listbox()).toBeInTheDocument();
+    expect(within(listbox()).queryAllByRole("option", { hidden: true })).toEqual([]);
+    expect(trigger()).toHaveTextContent("Nothing to pick");
+  });
+
+  it("a controlled value that points at a disabled option still shows its label", () => {
+    render(<Example value="knee" onValueChange={() => {}} />);
+    expect(trigger()).toHaveTextContent("Knee");
+    expect(option("Knee")).toHaveAttribute("aria-selected", "true");
+    expect(option("Knee")).toHaveAttribute("aria-disabled", "true");
+  });
+
+  it("with every option disabled, the arrow keys highlight none", async () => {
+    const user = userEvent.setup();
+    const items = bodyParts.map((item) => ({ ...item, disabled: true }));
+    render(<Example items={items} />);
+    await user.tab();
+    await user.keyboard("{ArrowDown}");
+    await user.keyboard("{ArrowDown}");
+    await user.keyboard("{ArrowUp}");
+    for (const name of ["Head", "Back", "Shoulder", "Knee"]) {
+      expect(option(name)).not.toHaveAttribute("data-highlighted");
+    }
+  });
+
+  it("a disabled Select can't be opened by click, Enter, Space, ArrowDown or typing", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn<(value: string) => void>();
+    render(<Example disabled invalid onValueChange={onValueChange} />);
+    const button = trigger();
+    await user.click(button);
+    fireEvent.keyDown(button, { key: "Enter" });
+    fireEvent.keyDown(button, { key: " " });
+    fireEvent.keyDown(button, { key: "ArrowDown" });
+    fireEvent.keyDown(button, { key: "h" });
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    expect(onValueChange).not.toHaveBeenCalled();
+    // Disabled wins over invalid in the classes: the stripes and the underline select on not-data-disabled.
+    expect(button).toHaveClass(
+      "not-data-disabled:data-invalid:underline-stripes",
+      "data-disabled:border-dashed",
+    );
   });
 });

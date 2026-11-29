@@ -2,19 +2,25 @@ import { readFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 // workers_comp only
 /**
- * Waits until the page's text is drawn in Inter. Call it after `page.goto` and before measuring:
- * in the fallback font, anything that hugs text has the wrong width.
+ * Waits until the page's text is drawn in its own fonts: Inter, and the Footnote style's Crimson
+ * Pro and Fira Code. Call it after `page.goto` and before measuring: in a fallback font, anything
+ * that hugs text has the wrong width.
  *
  * `document.fonts.load` alone isn't enough. In dev, React Router serves the route's CSS as a
  * critical-CSS stylesheet and, on hydration, swaps it for Vite's `<style>` tags. Each declares
- * Inter's `@font-face` again, and a face declared after the load starts unloaded, so the text
+ * the `@font-face` rules again, and a face declared after the load starts unloaded, so the text
  * falls back until it loads. Once the critical CSS is gone the page has its final faces.
  */
-export async function waitForInter(page: Page) {
+export async function waitForFonts(page: Page) {
   await page.waitForFunction(() => !document.querySelector("[data-react-router-critical-css]"));
   await page.evaluate(async () => {
-    // Inter is one variable face (weights 100 to 900), so any weight loads it.
-    await document.fonts.load("14px Inter");
+    // Each is a variable face (Inter 100 to 900, Crimson Pro and Fira Code from Fontsource), so
+    // any weight loads it; the sample text is Latin, the subset the designs draw with.
+    await Promise.all([
+      document.fonts.load("14px Inter"),
+      document.fonts.load("16px 'Crimson Pro'"),
+      document.fonts.load("16px 'Fira Code'"),
+    ]);
     await document.fonts.ready;
   });
   if (test.info().project.name === "without preflight") await removePreflight(page);
@@ -77,6 +83,8 @@ export type FigmaNode = Region & {
   strokeAlign?: "inside" | "outside" | "center";
   /** True for a dashed stroke; absent for a solid one. */
   dashed?: true;
+  /** True for a dotted stroke (every dash and gap is the stroke's width); absent otherwise. */
+  dotted?: true;
   /**
    * One radius, or [top-left, top-right, bottom-right, bottom-left] when the corners differ. Null
    * is an older export's word for corners that differ, which it can't describe.
@@ -88,7 +96,7 @@ export type FigmaNode = Region & {
    * outline: its width, the gap from the box's edge to its inner edge, and its colour. Null where
    * there is none; absent from an export that doesn't record it, which isn't compared.
    */
-  outline?: { width: number; offset: number; color: string } | null;
+  outline?: { width: number; offset: number; color: string; style?: "dotted" | "dashed" } | null;
   /** Absolutely positioned children the export couldn't read as the outline, by layer name. */
   unmeasured?: string[];
   /** Set by loadFigmaNodes and loadFigmaPage on a root (see nodesOf). Copies of the node keep it. */
@@ -275,7 +283,8 @@ function fourOf<T>(value: T | [T, T, T, T]): [T, T, T, T] {
 }
 
 /** The CSS style a line is drawn in. */
-function lineStyle(dashed: true | undefined) {
+function lineStyle(dashed: true | undefined, dotted?: true) {
+  if (dotted) return "dotted" as const;
   if (dashed) return "dashed" as const;
   return "solid" as const;
 }
@@ -377,7 +386,11 @@ export async function expectTextToMatchFigma(element: Locator, figma: FigmaText,
       const lines = new Set<string>();
       for (let node: Element | null = from; node; node = node.parentElement) {
         const style = getComputedStyle(node);
-        for (const line of style.textDecorationLine.split(" ")) lines.add(line);
+        // A line in a fully transparent colour draws nothing: a link that has its underline
+        // always on, for `:visited` to colour, is not underlined until then.
+        if (hex(style.textDecorationColor) !== null) {
+          for (const line of style.textDecorationLine.split(" ")) lines.add(line);
+        }
         const boxed =
           style.display.startsWith("inline-") ||
           style.cssFloat !== "none" ||
@@ -642,11 +655,19 @@ async function expectFillMatches(element: Locator, sizing: [Sizing, Sizing]) {
  * whose fractions add up past a pixel. Not where the font differs from the design's: that is a
  * failure to report, and turning the check off hides it. Pass `sizing: false` where the parent's
  * layout differs from Figma's on purpose.
+ *
+ * `unmeasured` names, with the reason, a layer the export lists in `unmeasured` that the spec
+ * checks another way (a field's error stripes, which Figma draws as a gradient the export can't
+ * read). Each one named must be in the export's list, and every other layer there still fails.
  */
 export async function expectToMatchFigma(
   element: Locator,
   figma: FigmaNode,
-  { width = true, sizing = true } = {},
+  {
+    width = true,
+    sizing = true,
+    unmeasured = {},
+  }: { width?: boolean; sizing?: boolean; unmeasured?: Record<string, string> } = {},
 ) {
   const box = await element.boundingBox();
   expect(box, "element is not rendered").not.toBeNull(); // hard: nothing else can be measured
@@ -729,6 +750,24 @@ export async function expectToMatchFigma(
       range.setEnd(last, last.length);
       labelX = range.getBoundingClientRect().left - el.getBoundingClientRect().left;
     }
+    // Where the label's text starts, measured from the element's top edge: below the padding, and
+    // lower (or, overflowing, higher) where the browser centres one line in the content box, as
+    // Figma centres a text in a box of a fixed height: in an <input>, which has no text nodes to
+    // measure, and where a row flex box centres a label that is its own text across its height (a
+    // 24px Badge with no vertical padding draws its 16px line at 4, as Figma's centred auto layout
+    // does).
+    let labelY = px(style.paddingTop) + borders[0]!;
+    const lineHeight = parseFloat(style.lineHeight);
+    const centred =
+      el.tagName === "INPUT" ||
+      (first?.parentElement === el &&
+        style.display.endsWith("flex") &&
+        style.flexDirection.startsWith("row") &&
+        style.alignItems === "center");
+    if (centred && lineHeight) {
+      const content = el.clientHeight - px(style.paddingTop) - px(style.paddingBottom);
+      labelY += (content - lineHeight) / 2;
+    }
     // The decorations drawn on the label: those set on its parent and each ancestor up to and
     // including the element (the decoration is drawn over what's inside it, not what's outside).
     const owner = first?.parentElement ?? el;
@@ -736,7 +775,11 @@ export async function expectToMatchFigma(
       const lines = new Set<string>();
       for (let node: Element | null = from; node; node = node.parentElement) {
         const style = getComputedStyle(node);
-        for (const line of style.textDecorationLine.split(" ")) lines.add(line);
+        // A line in a fully transparent colour draws nothing: a link that has its underline
+        // always on, for `:visited` to colour, is not underlined until then.
+        if (hex(style.textDecorationColor) !== null) {
+          for (const line of style.textDecorationLine.split(" ")) lines.add(line);
+        }
         // An inline-block, a float or a positioned box draws its own decorations, not its parent's.
         const boxed =
           style.display.startsWith("inline-") ||
@@ -779,13 +822,27 @@ export async function expectToMatchFigma(
     let letterSpacing = 0;
     if (style.letterSpacing !== "normal") letterSpacing = px(style.letterSpacing);
     let stroke: string | null = null;
-    if (borders.some((width) => width > 0)) stroke = hex(style.borderTopColor);
+    // The colour of the first side drawn: a one-sided border (an underline) has it on that side only.
+    const colours = [
+      style.borderTopColor,
+      style.borderRightColor,
+      style.borderBottomColor,
+      style.borderLeftColor,
+    ];
+    const drawnSide = borders.findIndex((width) => width > 0);
+    if (drawnSide >= 0) stroke = hex(colours[drawnSide]!);
     return {
       opacity: parseFloat(style.opacity),
       fill: hex(style.backgroundColor),
       stroke,
       borders,
-      borderStyle: style.borderTopStyle,
+      // Each side's style, top, right, bottom, left: a one-sided border (an underline) has its style on that side only.
+      borderStyles: [
+        style.borderTopStyle,
+        style.borderRightStyle,
+        style.borderBottomStyle,
+        style.borderLeftStyle,
+      ],
       // An outside stroke is an outline; its width is 0 when the outline is off.
       outline: {
         width: px(style.outlineWidth) * Number(style.outlineStyle !== "none"),
@@ -805,6 +862,32 @@ export async function expectToMatchFigma(
         gap,
         // Without the borders: the caller adds them where Figma measures padding from the edge.
         padding: sides.map((side) => px(style[`padding${side}`])),
+        // How far the children reach past the content box into the padding and border on each side,
+        // top, right, bottom, left (0 where none does), measured from their boxes: a child pulled
+        // out with a negative margin reaches over the edge. CSS draws a stroke that is outside the
+        // layout (Figma's children lying over it, as tabs lie over their list's line) this way.
+        overlap: (() => {
+          const own = el.getBoundingClientRect();
+          const content = {
+            top: own.top + borders[0]! + px(style.paddingTop),
+            right: own.right - borders[1]! - px(style.paddingRight),
+            bottom: own.bottom - borders[2]! - px(style.paddingBottom),
+            left: own.left + borders[3]! + px(style.paddingLeft),
+          };
+          const boxes = [...el.children]
+            .filter((child) => {
+              const childStyle = getComputedStyle(child);
+              return childStyle.display !== "none" && !["absolute", "fixed"].includes(childStyle.position);
+            })
+            .map((child) => child.getBoundingClientRect());
+          if (boxes.length === 0) return [0, 0, 0, 0];
+          return [
+            content.top - Math.min(...boxes.map((box) => box.top)),
+            Math.max(...boxes.map((box) => box.right)) - content.right,
+            Math.max(...boxes.map((box) => box.bottom)) - content.bottom,
+            content.left - Math.min(...boxes.map((box) => box.left)),
+          ].map((reach) => Math.max(0, reach));
+        })(),
         justify: justifies[style.justifyContent] ?? style.justifyContent,
         align: alignments[style.alignItems] ?? style.alignItems,
         wrap: style.flexWrap !== "nowrap",
@@ -812,7 +895,7 @@ export async function expectToMatchFigma(
       },
       label: {
         x: labelX,
-        y: px(style.paddingTop) + borders[0]!,
+        y: labelY,
         height: parseFloat(style.lineHeight),
         color: hex(style.color),
         fontSize: parseFloat(style.fontSize),
@@ -834,7 +917,10 @@ export async function expectToMatchFigma(
 
   // A stroke is expected solid unless it is dashed. An older export with neither a stroke nor
   // strokeAlign says nothing about its style, so it isn't checked.
-  const styled = figma.dashed === true || (figma.stroke !== null && figma.strokeAlign !== undefined);
+  const styled =
+    figma.dashed === true ||
+    figma.dotted === true ||
+    (figma.stroke !== null && figma.strokeAlign !== undefined);
 
   // The stroke: a border inside the box, or an outline outside it (CSS draws none outside).
   if (figma.strokeAlign === "center") {
@@ -852,13 +938,23 @@ export async function expectToMatchFigma(
     expect.soft(rendered.outline.width, "outline width").toBe(figma.strokeWeight);
     expect.soft(rendered.outline.offset, "outline offset").toBe(0);
     expectSameColor(rendered.outline.color, figma.stroke, "outline");
-    if (styled) expect.soft(rendered.outline.style, "outline style").toBe(lineStyle(figma.dashed));
+    if (styled)
+      expect.soft(rendered.outline.style, "outline style").toBe(lineStyle(figma.dashed, figma.dotted));
   } else {
     expect
       .soft(rendered.borders, "border width (top, right, bottom, left)")
       .toEqual(fourOf<number>(figma.strokeWeight));
     expectSameColor(rendered.stroke, figma.stroke, "border");
-    if (styled) expect.soft(rendered.borderStyle, "border style").toBe(lineStyle(figma.dashed));
+    // Compared on the sides Figma draws; a side of width 0 has no style to compare.
+    if (styled) {
+      const sides = fourOf<number>(figma.strokeWeight);
+      expect
+        .soft(
+          rendered.borderStyles.filter((_, i) => sides[i]! > 0),
+          "border style, on each side Figma draws",
+        )
+        .toEqual(sides.filter((width) => width > 0).map(() => lineStyle(figma.dashed, figma.dotted)));
+    }
   }
 
   expectSameColor(rendered.fill, figma.fill, "fill");
@@ -896,7 +992,7 @@ export async function expectToMatchFigma(
   // ring's width, offset and colour. Where the export says there is none, none is drawn, unless
   // the outline is the node's outside stroke, which is compared above.
   if (figma.outline) {
-    expect.soft(rendered.outline.style, "outline style").toBe("solid");
+    expect.soft(rendered.outline.style, "outline style").toBe(figma.outline.style ?? "solid");
     expect.soft(rendered.outline.width, "outline width").toBe(figma.outline.width);
     expect.soft(rendered.outline.offset, "outline offset").toBe(figma.outline.offset);
     expectSameColor(rendered.outline.color, figma.outline.color, "outline colour");
@@ -905,7 +1001,16 @@ export async function expectToMatchFigma(
     expect.soft(rendered.outline.width, "outline width").toBe(0);
   }
   // A child the export couldn't read isn't compared; say so rather than pass quietly.
-  expect.soft(figma.unmeasured ?? [], "layers the export couldn't read as the outline").toEqual([]);
+  const listed = figma.unmeasured ?? [];
+  for (const layer of Object.keys(unmeasured)) {
+    expect.soft(listed, `"${layer}" is checked another way, but the export doesn't list it`).toContain(layer);
+  }
+  expect
+    .soft(
+      listed.filter((layer) => !(layer in unmeasured)),
+      "layers the export couldn't read as the outline",
+    )
+    .toEqual([]);
 
   if (figma.shadows) {
     expect
@@ -922,12 +1027,15 @@ export async function expectToMatchFigma(
 
   if (figma.layout) {
     const { strokesIncludedInLayout, ...layout } = figma.layout;
+    const { overlap, ...renderedLayout } = rendered.layout;
     // Figma measures padding from the node's edge, so the CSS border counts towards it, unless the
-    // stroke is in the layout: then the padding starts inside it, as CSS padding does.
-    const padding = rendered.layout.padding.map(
-      (side, i) => side + Number(!strokesIncludedInLayout) * rendered.borders[i]!,
+    // stroke is in the layout: then the padding starts inside it, as CSS padding does. A stroke
+    // outside the layout may lie over the children: in CSS they reach into it (a negative margin),
+    // and how far they reach comes back off the padding.
+    const padding = renderedLayout.padding.map(
+      (side, i) => side + Number(!strokesIncludedInLayout) * (rendered.borders[i]! - overlap[i]!),
     );
-    expectFields({ ...rendered.layout, padding }, layout, "layout");
+    expectFields({ ...renderedLayout, padding }, layout, "layout");
   }
 
   if (figma.label) {

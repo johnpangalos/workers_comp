@@ -83,6 +83,15 @@
   --color-hazard-ink: var(--wc-hazard-ink);
   --color-hazard-warn: var(--wc-hazard-warn);
 
+  /*
+   * Figma's effect style inset-shadow-underline: the nav line under an input (TextField, TextArea,
+   * the Select trigger), a 2px edge drawn inside the bottom of the box, which has no border there.
+   * Figma binds its colour to `ink`; the value here is ink's Light value, as the token snapshot
+   * records it, and a component pairs the utility with `inset-shadow-<role>` (`inset-shadow-ink`,
+   * `inset-shadow-brand`) so the colour follows the role and the mode.
+   */
+  --inset-shadow-underline: inset 0 -2px 0 0 rgb(28 25 23 / 1);
+
   /* What `transition-colors` animates that the Button changes, and its corners, which spring when pressed. */
   --transition-property-colors-radius: color, background-color, border-color, border-radius;
 }
@@ -164,4 +173,22 @@
     --wc-hazard-ink: --theme(--color-gray-600 inline);
     --wc-hazard-warn: --theme(--color-orange-500 inline);
   }
+}
+
+/*
+ * The invalid underline: 3px of `error` and `hazard-ink` stripes at 120 degrees (6px bands) along
+ * the bottom of a field, in place of `inset-shadow-underline`. Figma draws them as a separate
+ * "Stripes" rectangle with a hard-stop gradient, which export-node can't read, so they are checked
+ * against these colours and this height by their own specs (text-field.figma.spec.ts), not
+ * measured from Figma. A field that is invalid takes `underline-stripes` with its own fill.
+ */
+@utility underline-stripes {
+  background-image: repeating-linear-gradient(
+    120deg,
+    var(--color-error) 0 6px,
+    var(--color-hazard-ink) 6px 12px
+  );
+  background-position: bottom;
+  background-repeat: no-repeat;
+  background-size: 100% calc(var(--spacing) * 0.75);
 }

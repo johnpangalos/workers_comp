@@ -30,7 +30,14 @@ import styles from "../tailwind.module.css";
  * hidden native `<select>` takes part in forms (`name`, `required`). Figma's trigger `state` is
  * comp0's data attributes: `data-hovered`, `data-focus-visible`, `data-disabled` and `data-open`.
  * An option's `state=highlighted` is the option that has focus: the arrow keys move focus, and so
- * does the pointer, so one option is highlighted at a time.
+ * does the pointer, so one option is highlighted at a time; `state=selected-highlighted` is the
+ * selected option while it has focus.
+ *
+ * The look: a 56px pill-shaped trigger (`radius/pill-md`) with a stone-500 border, fuchsia on hover;
+ * focused by keyboard or open, its border is 2px and its corners squarer (`radius/2xl`), and that
+ * border is the focus indicator (there is no separate ring). The listbox is white, `radius/4xl` and
+ * `shadow-lg`, with no border; its options are pills, fuchsia-100 when highlighted and filled
+ * fuchsia-700 (fuchsia-800 while highlighted) when selected.
  */
 
 // Names in the module resolve to their scoped class.
@@ -66,7 +73,7 @@ export type SelectProps = Omit<ComponentProps<"div">, "children" | "defaultValue
   description?: ReactNode;
   /** Shown under the trigger, in red, while `invalid` (Figma's `invalid=true`). */
   errorMessage?: ReactNode;
-  /** Shown in the trigger, in gray-500, while nothing is selected. */
+  /** Shown in the trigger, in stone-600, while nothing is selected. */
   placeholder?: ReactNode;
   /** The options, as data. Or give `SelectOption`s as children. */
   items?: Iterable<SelectItem>;
@@ -123,10 +130,11 @@ export function Select({
       invalid={invalid}
       onChange={onValueChange}
       // A column of the label, the trigger and the description or error message, 320px wide
-      // (`spacing/80`) like the Figma field. The label's type is set here: the label inherits it,
-      // and the description and error message set their own.
+      // (`spacing/80`) and `spacing/2` apart like the Figma field. The label's type
+      // (text-sm/semibold, stone-900) is set here: the label inherits it, and the description and
+      // error message set their own.
       className={[
-        cx(`preflight flex w-80 flex-col items-stretch gap-1.5 font-sans text-sm font-medium text-gray-900`),
+        cx(`preflight flex w-80 flex-col items-stretch gap-2 font-sans text-sm font-semibold text-stone-900`),
         className,
       ]
         .filter(Boolean)
@@ -138,42 +146,66 @@ export function Select({
         aria-labelledby={ariaLabelledBy}
         data-invalid={dataAttr(Boolean(invalid))}
         onKeyDown={preventWhenDisabled}
-        // The browser's button styles are reset by the Select's `preflight`. Figma draws the
-        // chevron outside the auto layout, right-aligned, with `spacing/9` of right padding to keep
-        // the value clear of it; so does this. The border colour rules never match at the same
-        // time: disabled wins over invalid, invalid over open, open over hover, so no rule depends
-        // on the order of the stylesheet. The placeholder is gray-500, from the Select's
-        // `data-placeholder`.
+        // The browser's button styles are reset by the Select's `preflight`. A row of the value and
+        // the chevron, `spacing/2` apart, with `spacing/4` of padding: Figma's stroke is inside the
+        // box and not part of its layout, so the padding here is Figma's less the border (`p-3.75`
+        // with the 1px border, `p-3.5` with the 2px one), and the box is Figma's 56px.
+        //
+        // States: disabled wins over everything. Otherwise the trigger is open (`data-open`),
+        // focused by keyboard and not open (`data-focus-visible`), hovered and neither, or at rest;
+        // those four never match together, and each colour rule is for one of them, valid or
+        // invalid, so no two colour rules match at once and none depends on the stylesheet's order.
+        // Open and focus-visible share the engaged look: a 2px border, `radius/2xl`, white. The
+        // placeholder is stone-600, from the Select's `data-placeholder`.
+        //
+        // Motion, from Figma's prototype (figma/select-motion.json): rest to hover is Smart Animate
+        // over 150ms on Tailwind's ease-in-out; hover to open (a click) and rest to focus (the Tab key)
+        // are a spring, the theme's `ease-spring` over its 400ms, which springs the corners from the
+        // pill to `radius/2xl`.
         className={cx(`
-          relative flex w-full items-center rounded-md border border-gray-400 bg-white py-2 pr-9 pl-3
-          font-sans text-sm font-normal text-gray-900 transition-colors outline-none
-          in-data-placeholder:text-gray-500
-          data-disabled:pointer-events-none data-disabled:border-gray-200 data-disabled:bg-gray-100
-          data-disabled:text-gray-400
-          data-focus-visible:ring-2 data-focus-visible:ring-fuchsia-600 data-focus-visible:ring-offset-2
-          not-data-invalid:not-data-open:data-hovered:border-gray-500
-          not-data-invalid:data-open:border-fuchsia-600
-          data-invalid:not-data-disabled:border-red-600
+          flex w-full items-center gap-2 rounded-pill-md border border-stone-500 bg-white p-3.75 font-sans
+          text-base font-normal text-stone-900 transition-colors-radius duration-150 ease-in-out outline-none
+          not-data-disabled:in-data-placeholder:text-stone-600
+          not-data-disabled:not-data-open:data-focus-visible:rounded-2xl
+          not-data-disabled:not-data-open:data-focus-visible:border-2
+          not-data-disabled:not-data-open:data-focus-visible:p-3.5
+          not-data-disabled:not-data-open:data-focus-visible:duration-400
+          not-data-disabled:not-data-open:data-focus-visible:ease-spring
+          not-data-disabled:data-open:rounded-2xl not-data-disabled:data-open:border-2
+          not-data-disabled:data-open:p-3.5 not-data-disabled:data-open:duration-400
+          not-data-disabled:data-open:ease-spring
+          data-disabled:pointer-events-none data-disabled:border-stone-200 data-disabled:bg-stone-100
+          data-disabled:text-stone-400
+          not-data-invalid:not-data-disabled:not-data-open:data-focus-visible:border-fuchsia-700
+          not-data-invalid:not-data-disabled:not-data-open:not-data-focus-visible:data-hovered:border-fuchsia-700
+          not-data-invalid:not-data-disabled:not-data-open:not-data-focus-visible:data-hovered:bg-fuchsia-50
+          not-data-invalid:not-data-disabled:data-open:border-fuchsia-700
+          data-invalid:not-data-disabled:not-data-open:not-data-focus-visible:not-data-hovered:border-red-600
+          data-invalid:not-data-disabled:not-data-open:not-data-focus-visible:data-hovered:border-red-700
+          data-invalid:not-data-disabled:not-data-open:not-data-focus-visible:data-hovered:bg-red-50
+          data-invalid:not-data-disabled:not-data-open:data-focus-visible:border-red-600
+          data-invalid:not-data-disabled:data-open:border-red-600
+          motion-reduce:transition-none
         `)}
       >
         {/* The value or placeholder fills the trigger and truncates, as in Figma. */}
         <SelectValue placeholder={placeholder} className={cx(`min-w-0 flex-1 truncate text-left`)} />
-        {/* The chevron: a 16px frame (`spacing/4`) right-aligned in the trigger, gray-500, gray-400 disabled. */}
+        {/* Figma's "Chevron": a 16px frame (`spacing/4`) after the value, stone-600, stone-400 disabled. */}
         <svg
           viewBox="0 0 16 16"
           fill="currentColor"
           aria-hidden="true"
           className={cx(`
-            absolute top-1/2 right-3 size-4 -translate-y-1/2 text-gray-500
-            in-data-disabled:text-gray-400
+            size-4 shrink-0 text-stone-600
+            in-data-disabled:text-stone-400
           `)}
         >
           <path d="M3 6.06 4.06 5 8 8.94 11.94 5 13 6.06 8 11Z" />
         </svg>
       </SelectTrigger>
-      {/* The description, gray-600, and the error message, red-600: both text-sm/normal. */}
+      {/* The description, stone-600, and the error message, red-600: both text-sm/normal. */}
       {description !== undefined && !invalid && (
-        <Description className={cx(`text-sm font-normal text-gray-600`)}>{description}</Description>
+        <Description className={cx(`text-sm font-normal text-stone-600`)}>{description}</Description>
       )}
       {errorMessage !== undefined && (
         <FieldError className={cx(`text-sm font-normal text-red-600`)}>{errorMessage}</FieldError>
@@ -184,13 +216,13 @@ export function Select({
         placement="bottom start"
         offset={4}
         onKeyDown={closeOnTab}
-        // Figma's "Listbox": white, a gray-200 border, `radius/md` and `shadow-md`, as wide as the
+        // Figma's "Listbox": white, `radius/4xl` and `shadow-lg`, with no border, as wide as the
         // Select. The UA popover styles (padding, border, colours) are reset by the Select's
         // `preflight`: the popover stays inside the Select's element.
-        className={cx(`w-80 rounded-md border border-gray-200 bg-white font-sans text-gray-900 shadow-md`)}
+        className={cx(`w-80 rounded-4xl bg-white font-sans text-stone-900 shadow-lg`)}
       >
-        {/* The column the options sit in, Figma's "Options": `spacing/1` of padding. */}
-        <div className={cx(`flex flex-col p-1`)}>{options}</div>
+        {/* The column the options sit in, Figma's "Options": `spacing/3` of padding, `spacing/1` apart. */}
+        <div className={cx(`flex flex-col gap-1 p-3`)}>{options}</div>
       </SelectPopover>
     </Comp0Select>
   );
@@ -203,7 +235,7 @@ export type SelectOptionProps = Comp0SelectOptionProps;
  * focuses it, as the arrow keys do, so the highlighted option is always the focused one. A disabled
  * option can't be focused or picked. A consumer's handlers run after the focus and pointer ones.
  */
-export function SelectOption({ className, disabled, ...props }: SelectOptionProps) {
+export function SelectOption({ className, disabled, children, ...props }: SelectOptionProps) {
   const { focusProps, isFocused } = useFocusRing({ disabled });
   const pointerProps = {
     onPointerMove(event: PointerEvent<HTMLElement>) {
@@ -217,20 +249,32 @@ export function SelectOption({ className, disabled, ...props }: SelectOptionProp
       {...(mergeProps(focusProps, pointerProps, props) as SelectOptionProps)}
       disabled={disabled}
       data-highlighted={dataAttr(isFocused && !disabled)}
-      // Highlighted is the option with focus; selected is fuchsia-700 and disabled gray-400, which
-      // never match together (a disabled option shows as disabled).
+      // A pill (`radius/pill-sm`), 40px tall. Highlighted is the option with focus, fuchsia-100;
+      // selected is filled fuchsia-700 with white semibold text and `radius/xl` corners, and
+      // fuchsia-800 while it is also highlighted (Figma's `state=selected-highlighted`); disabled
+      // is stone-400 and never highlighted or shown selected. Each colour rule is for one of these,
+      // so none match together. Default to highlighted fades over 150ms on Tailwind's ease-in-out
+      // (figma/select-option-motion.json).
       className={[
         cx(`
-          flex cursor-default items-center rounded-sm px-2 py-1.5 font-sans text-sm font-normal text-gray-900
-          outline-none
-          data-disabled:text-gray-400
-          data-highlighted:bg-gray-100
-          not-data-disabled:data-selected:text-fuchsia-700
+          flex cursor-default items-center rounded-pill-sm px-4 py-2 font-sans text-base font-normal
+          text-stone-900 transition-colors duration-150 ease-in-out outline-none
+          data-disabled:text-stone-400
+          not-data-selected:data-highlighted:bg-fuchsia-100
+          not-data-selected:data-highlighted:text-fuchsia-950
+          not-data-disabled:data-selected:rounded-xl not-data-disabled:data-selected:font-semibold
+          not-data-disabled:data-selected:text-white
+          not-data-disabled:data-selected:not-data-highlighted:bg-fuchsia-700
+          not-data-disabled:data-selected:data-highlighted:bg-fuchsia-800
+          motion-reduce:transition-none
         `),
         className,
       ]
         .filter(Boolean)
         .join(" ")}
-    />
+    >
+      {/* The label, Figma's text layer, hugging its text. */}
+      <span>{children}</span>
+    </Comp0SelectOption>
   );
 }

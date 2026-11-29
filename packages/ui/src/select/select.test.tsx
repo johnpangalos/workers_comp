@@ -63,27 +63,72 @@ describe("Select", () => {
   it("carries its own classes and appends className last", () => {
     const { container } = render(<Example className="max-w-full" id="body-part" />);
     const root = container.querySelector('[data-slot="select"]')!;
-    expect(root).toHaveClass("flex", "w-80", "flex-col", "gap-1.5", "text-sm", "font-medium");
+    expect(root).toHaveClass(
+      "flex",
+      "w-80",
+      "flex-col",
+      "gap-2",
+      "text-sm",
+      "font-semibold",
+      "text-stone-900",
+    );
     expect(root.getAttribute("class")).toMatch(/^\S*preflight\S* flex .* max-w-full$/);
     expect(root).toHaveAttribute("data-placeholder", "");
     expect(trigger()).toHaveClass(
-      "relative",
-      "border-gray-400",
-      "pr-9",
-      "in-data-placeholder:text-gray-500",
-      "data-disabled:border-gray-200",
-      "data-focus-visible:ring-fuchsia-600",
-      "not-data-invalid:data-open:border-fuchsia-600",
-      "data-invalid:not-data-disabled:border-red-600",
+      "flex",
+      "gap-2",
+      "rounded-pill-md",
+      "border",
+      "border-stone-500",
+      "p-3.75",
+      "text-base",
+      "transition-colors-radius",
+      "duration-150",
+      "ease-in-out",
+      "motion-reduce:transition-none",
+      "not-data-disabled:in-data-placeholder:text-stone-600",
+      "data-disabled:border-stone-200",
+      "data-disabled:bg-stone-100",
+      "not-data-disabled:data-open:rounded-2xl",
+      "not-data-disabled:data-open:border-2",
+      "not-data-disabled:data-open:p-3.5",
+      "not-data-disabled:data-open:duration-400",
+      "not-data-disabled:data-open:ease-spring",
+      "not-data-disabled:not-data-open:data-focus-visible:border-2",
+      "not-data-invalid:not-data-disabled:not-data-open:not-data-focus-visible:data-hovered:bg-fuchsia-50",
+      "not-data-invalid:not-data-disabled:data-open:border-fuchsia-700",
+      "data-invalid:not-data-disabled:data-open:border-red-600",
+      "data-invalid:not-data-disabled:not-data-open:not-data-focus-visible:data-hovered:border-red-700",
     );
     expect(trigger()).not.toHaveClass("max-w-full");
-    expect(listbox()).toHaveClass("w-80", "rounded-md", "border-gray-200", "shadow-md");
+    // The 2px border is the focus indicator: no ring, and no absolutely placed chevron.
+    expect([...trigger().classList].filter((name) => /(^|:)ring-/.test(name))).toEqual([]);
+    expect(trigger()).not.toHaveClass("relative");
+    const chevron = trigger().querySelector("svg")!;
+    expect(chevron).toHaveClass("size-4", "shrink-0", "text-stone-600", "in-data-disabled:text-stone-400");
+    expect(chevron).not.toHaveClass("absolute");
+    expect(chevron.previousElementSibling).toHaveClass("min-w-0", "flex-1", "truncate");
+    expect(listbox()).toHaveClass("w-80", "rounded-4xl", "bg-white", "shadow-lg");
+    expect(listbox()).not.toHaveClass("border");
     expect(listbox()).not.toHaveClass("max-w-full");
+    expect(listbox().firstElementChild).toHaveClass("flex", "flex-col", "gap-1", "p-3");
     expect(option("Head")).toHaveClass(
-      "px-2",
-      "py-1.5",
-      "data-highlighted:bg-gray-100",
-      "not-data-disabled:data-selected:text-fuchsia-700",
+      "rounded-pill-sm",
+      "px-4",
+      "py-2",
+      "text-base",
+      "transition-colors",
+      "duration-150",
+      "ease-in-out",
+      "motion-reduce:transition-none",
+      "not-data-selected:data-highlighted:bg-fuchsia-100",
+      "not-data-selected:data-highlighted:text-fuchsia-950",
+      "not-data-disabled:data-selected:rounded-xl",
+      "not-data-disabled:data-selected:font-semibold",
+      "not-data-disabled:data-selected:text-white",
+      "not-data-disabled:data-selected:not-data-highlighted:bg-fuchsia-700",
+      "not-data-disabled:data-selected:data-highlighted:bg-fuchsia-800",
+      "data-disabled:text-stone-400",
     );
     for (const element of [root, trigger(), listbox(), option("Head")]) {
       expect(arbitraryClasses(element)).toEqual([]);
@@ -172,7 +217,7 @@ describe("Select", () => {
     }
   });
 
-  it("shows no focus ring after a pointer click", async () => {
+  it("shows no keyboard-focus look (data-focus-visible) after a pointer click", async () => {
     const user = userEvent.setup();
     render(<Example />);
     await user.click(trigger());
@@ -187,6 +232,44 @@ describe("Select", () => {
     fireEvent.pointerMove(option("Knee"), { pointerType: "mouse" });
     expect(option("Knee")).not.toHaveFocus();
     expect(option("Knee")).not.toHaveAttribute("data-highlighted");
+  });
+
+  it("a selected option that has focus is selected and highlighted at once (selected-highlighted)", () => {
+    render(<Example defaultValue="back" defaultOpen />);
+    fireEvent.pointerMove(option("Back"), { pointerType: "mouse" });
+    expect(option("Back")).toHaveFocus();
+    expect(option("Back")).toHaveAttribute("data-highlighted", "");
+    expect(option("Back")).toHaveAttribute("data-selected");
+    expect(option("Back")).toHaveClass("not-data-disabled:data-selected:data-highlighted:bg-fuchsia-800");
+    // Pointing elsewhere leaves it selected, not highlighted.
+    fireEvent.pointerMove(option("Head"), { pointerType: "mouse" });
+    expect(option("Back")).not.toHaveAttribute("data-highlighted");
+    expect(option("Back")).toHaveAttribute("data-selected");
+  });
+
+  it("an option's label is in its own element, and labels the option", () => {
+    render(<Example defaultOpen />);
+    expect(option("Shoulder").firstElementChild).toHaveTextContent("Shoulder");
+    expect(option("Shoulder")).toHaveAccessibleName("Shoulder");
+  });
+
+  it("invalid and disabled: the trigger is disabled, the disabled colours win", () => {
+    render(<Example invalid disabled />);
+    expect(trigger()).toBeDisabled();
+    expect(trigger()).toHaveAttribute("data-disabled");
+    expect(trigger()).toHaveAttribute("data-invalid");
+    // Every invalid colour rule selects on not-data-disabled, so only the disabled ones match.
+    const invalid = [...trigger().classList].filter((name) => name.startsWith("data-invalid:"));
+    expect(invalid.length).toBeGreaterThan(0);
+    for (const name of invalid) expect(name).toContain("not-data-disabled:");
+  });
+
+  it("a very long selected label truncates beside the chevron", () => {
+    const long = "Upper and lower back, both shoulders, and the left hand ".repeat(3).trim();
+    render(<Select aria-label="Injury" defaultValue="long" items={[{ value: "long", label: long }]} />);
+    const value = screen.getByRole("button").querySelector("svg")!.previousElementSibling!;
+    expect(value).toHaveTextContent(long);
+    expect(value).toHaveClass("min-w-0", "flex-1", "truncate");
   });
 
   it("a disabled option can't be picked", async () => {
@@ -248,7 +331,7 @@ describe("Select", () => {
     }
     render(<Controlled />);
     expect(trigger()).toHaveTextContent("Strain or sprain");
-    expect(option("Cut")).toHaveClass("px-2", "data-highlighted:bg-gray-100");
+    expect(option("Cut")).toHaveClass("px-4", "not-data-selected:data-highlighted:bg-fuchsia-100");
     expect(option("Cut").getAttribute("class")).toMatch(/^flex .* italic$/);
     expect(option("Strain or sprain")).not.toHaveClass("italic");
     await user.click(trigger());

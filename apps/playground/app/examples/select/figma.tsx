@@ -12,8 +12,9 @@ const bodyParts = [
 
 // The page the Figma comparison drives (tests/select.figma.spec.ts), on white with the Figma text,
 // each Select in a wrapper the spec can find: a trigger per SelectTrigger variant (state and invalid),
-// a Select whose options are the four SelectOption states (hugging their label, as in Figma), the Listbox's Select, and the field in
-// both Select variants. The spec puts each in its Figma state the way a person would.
+// a Select whose options are four SelectOption states (hugging their label, as in Figma), a second
+// one for the selected option with the pointer on it (state=selected-highlighted), the Listbox's
+// Select, and the field in both Select variants. The spec puts each in its Figma state the way a person would.
 export default function Figma() {
   return (
     <div className="flex w-fit flex-col items-start gap-6 bg-white p-8">
@@ -51,8 +52,42 @@ export default function Figma() {
           </SelectOption>
         </Select>
       </div>
+      <div data-figma="options-selected">
+        {/* Figma's SelectOption/state=selected-highlighted: the selected option with the pointer on
+            it, so it has focus. */}
+        <Select aria-label="Selected option state" defaultValue="selected-highlighted">
+          <SelectOption value="default" className="self-start">
+            Option
+          </SelectOption>
+          <SelectOption value="selected-highlighted" className="self-start">
+            Option
+          </SelectOption>
+        </Select>
+      </div>
       <div data-figma="listbox">
         <Select label="Body part" defaultValue="back" items={bodyParts} />
+      </div>
+      {/* Not in Figma, for the states the spec checks beyond the export: a selected label too long
+          for the trigger, and a consumer's classes on the Select and an option. */}
+      <div data-figma="long">
+        <Select
+          aria-label="Long"
+          defaultValue="long"
+          items={[
+            {
+              value: "long",
+              label: "Upper and lower back, both shoulders, the left hand and the right knee",
+            },
+          ]}
+        />
+      </div>
+      <div data-figma="overrides" className="w-96">
+        <Select aria-label="Overrides" className="w-full" defaultValue="plain">
+          <SelectOption value="plain">Plain</SelectOption>
+          <SelectOption value="square" className="rounded-none">
+            Square
+          </SelectOption>
+        </Select>
       </div>
       <div data-figma="field-false">
         <Select

@@ -3,9 +3,11 @@
   "node": "100:43",
   "variants": {
     "state=default, invalid=false -> state=hover, invalid=false": {"trigger":"ON_HOVER","transition":"SMART_ANIMATE","durationMs":150,"easing":[0.4,0,0.2,1]},
+    "state=default, invalid=false -> state=focus, invalid=false": {"trigger":"ON_KEY_DOWN","transition":"SMART_ANIMATE","durationMs":400,"easing":{"spring":{"mass":1,"stiffness":700,"damping":30}}},
     "state=hover, invalid=false -> state=open, invalid=false": {"trigger":"ON_CLICK","transition":"SMART_ANIMATE","durationMs":400,"easing":{"spring":{"mass":1,"stiffness":700,"damping":30}}},
     "state=default, invalid=true -> state=hover, invalid=true": {"trigger":"ON_HOVER","transition":"SMART_ANIMATE","durationMs":150,"easing":[0.4,0,0.2,1]},
+    "state=default, invalid=true -> state=focus, invalid=true": {"trigger":"ON_KEY_DOWN","transition":"SMART_ANIMATE","durationMs":400,"easing":{"spring":{"mass":1,"stiffness":700,"damping":30}}},
     "state=hover, invalid=true -> state=open, invalid=true": {"trigger":"ON_CLICK","transition":"SMART_ANIMATE","durationMs":400,"easing":{"spring":{"mass":1,"stiffness":700,"damping":30}}}
   },
-  "hash": "de0ec3d1"
+  "hash": "77c9f391"
 }

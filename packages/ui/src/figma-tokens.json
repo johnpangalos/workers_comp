@@ -181,8 +181,7 @@
     "spacing/72": {"value":288,"web":"calc(var(--spacing) * 72)"},
     "spacing/80": {"value":320,"web":"calc(var(--spacing) * 80)"},
     "spacing/96": {"value":384,"web":"calc(var(--spacing) * 96)"},
-    "spacing/px": {"value":1,"web":"1px"},
-    "spacing/4_5": {"value":18,"web":"calc(var(--spacing) * 4.5)"}
+    "spacing/px": {"value":1,"web":"1px"}
   },
   "Radius": {
     "radius/sm": {"value":4,"web":"var(--radius-sm)"},
@@ -193,7 +192,12 @@
     "radius/2xl": {"value":16,"web":"var(--radius-2xl)"},
     "radius/3xl": {"value":24,"web":"var(--radius-3xl)"},
     "radius/4xl": {"value":32,"web":"var(--radius-4xl)"},
-    "radius/full": {"value":9999,"web":"calc(infinity * 1px)"}
+    "radius/full": {"value":9999,"web":"calc(infinity * 1px)"},
+    "radius/pill-xs": {"value":16,"web":"var(--radius-pill-xs)"},
+    "radius/pill-sm": {"value":20,"web":"var(--radius-pill-sm)"},
+    "radius/pill-md": {"value":28,"web":"var(--radius-pill-md)"},
+    "radius/pill-lg": {"value":48,"web":"var(--radius-pill-lg)"},
+    "radius/pill-xl": {"value":68,"web":"var(--radius-pill-xl)"}
   },
   "Typography": {
     "font/sans": {"value":"Inter","web":"var(--font-sans)"},
@@ -296,7 +300,6 @@
     "text-sm/normal": {"family":"Inter","style":"Regular","size":14,"lineHeight":20,"weight":400,"letterSpacing":0,"textCase":"none","textDecoration":"none"},
     "text-sm/semibold": {"family":"Inter","style":"Semi Bold","size":14,"lineHeight":20,"weight":600,"letterSpacing":0,"textCase":"none","textDecoration":"none"},
     "serif/text-base/bold": {"family":"Crimson Pro","style":"Bold","size":16,"lineHeight":24,"weight":700,"letterSpacing":0,"textCase":"none","textDecoration":"none"},
-    "serif/text-base/bold/underline": {"family":"Crimson Pro","style":"Bold","size":16,"lineHeight":24,"weight":700,"letterSpacing":0,"textCase":"none","textDecoration":"underline"},
     "serif/text-base/medium": {"family":"Crimson Pro","style":"Medium","size":16,"lineHeight":24,"weight":500,"letterSpacing":0,"textCase":"none","textDecoration":"none"},
     "serif/text-base/normal": {"family":"Crimson Pro","style":"Regular","size":16,"lineHeight":24,"weight":400,"letterSpacing":0,"textCase":"none","textDecoration":"none"},
     "text-base/bold": {"family":"Inter","style":"Bold","size":16,"lineHeight":24,"weight":700,"letterSpacing":0,"textCase":"none","textDecoration":"none"},
@@ -306,7 +309,6 @@
     "serif/text-lg/bold": {"family":"Crimson Pro","style":"Bold","size":18,"lineHeight":28,"weight":700,"letterSpacing":0,"textCase":"none","textDecoration":"none"},
     "serif/text-lg/medium": {"family":"Crimson Pro","style":"Medium","size":18,"lineHeight":28,"weight":500,"letterSpacing":0,"textCase":"none","textDecoration":"none"},
     "serif/text-lg/normal": {"family":"Crimson Pro","style":"Regular","size":18,"lineHeight":28,"weight":400,"letterSpacing":0,"textCase":"none","textDecoration":"none"},
-    "serif/text-lg/normal/line-through": {"family":"Crimson Pro","style":"Regular","size":18,"lineHeight":28,"weight":400,"letterSpacing":0,"textCase":"none","textDecoration":"line-through"},
     "text-lg/bold": {"family":"Inter","style":"Bold","size":18,"lineHeight":28,"weight":700,"letterSpacing":0,"textCase":"none","textDecoration":"none"},
     "text-lg/medium": {"family":"Inter","style":"Medium","size":18,"lineHeight":28,"weight":500,"letterSpacing":0,"textCase":"none","textDecoration":"none"},
     "text-lg/normal": {"family":"Inter","style":"Regular","size":18,"lineHeight":28,"weight":400,"letterSpacing":0,"textCase":"none","textDecoration":"none"},

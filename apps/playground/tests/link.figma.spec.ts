@@ -5,9 +5,8 @@ import {
   loadFigmaNodes,
   loadFigmaPage,
   skip,
-  waitForInter,
+  waitForFonts,
 } from "./figma";
-import { waitForFootnoteFonts } from "./footnote-fonts";
 
 // Every variant of the Figma "Link" component set against the rendered Link: the values each is
 // drawn with, exactly; then the "Link dark" frame against the same Links in dark mode.
@@ -21,8 +20,7 @@ const dark = loadFigmaPage(new URL("../figma/link-dark.json", import.meta.url));
 async function prepare(page: Page, path: string) {
   await page.goto(path);
   await page.addStyleTag({ content: "* { transition: none !important; }" });
-  await waitForInter(page);
-  await waitForFootnoteFonts(page);
+  await waitForFonts(page);
 }
 
 /** Goes to a URL, so that a link to it is a visited link, and then to the page itself. */

@@ -1,5 +1,5 @@
 import { test } from "@playwright/test";
-import { expectToMatchFigma, loadFigmaNodes, waitForInter } from "./figma";
+import { expectToMatchFigma, loadFigmaNodes, waitForFonts } from "./figma";
 
 // Every variant of the Figma "Chip" component set against the rendered Chip: the values each is
 // drawn with, exactly.
@@ -15,7 +15,7 @@ for (const [name, node] of Object.entries(variants)) {
   test(name, async ({ page }) => {
     await page.goto("/chip/figma");
     await page.addStyleTag({ content: "* { transition: none !important; }" });
-    await waitForInter(page);
+    await waitForFonts(page);
 
     const chip = page.locator(`[data-figma-chip="${chipState}"] > a`);
     if (state === "hover") await chip.hover();

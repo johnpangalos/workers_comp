@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { expectToMatchFigma, loadFigmaNodes, waitForInter } from "./figma";
+import { expectToMatchFigma, loadFigmaNodes, waitForFonts } from "./figma";
 
 // Every entry of the Figma "Select" export (the SelectTrigger and SelectOption variants, the Listbox
 // and its Options, and the field's two variants) against the rendered Selects on the figma page: the
@@ -21,7 +21,7 @@ for (const [name, node] of Object.entries(nodes)) {
   test(name, async ({ page }) => {
     await page.goto("/select/figma");
     await page.addStyleTag({ content: "* { transition: none !important; }" });
-    await waitForInter(page);
+    await waitForFonts(page);
 
     let element: Locator;
     let parent: Locator | null = null;
@@ -92,7 +92,7 @@ for (const [name, node] of Object.entries(nodes)) {
 
 test("Listbox: it opens below the trigger, spacing/1 (4px) away, and as wide as it", async ({ page }) => {
   await page.goto("/select/figma");
-  await waitForInter(page);
+  await waitForFonts(page);
   const trigger = page.locator('[data-figma="listbox"]').getByRole("button");
   const listbox = await open(page, "listbox");
   const [triggerBox, listboxBox] = [await trigger.boundingBox(), await listbox.boundingBox()];

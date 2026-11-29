@@ -37,6 +37,7 @@ const PAGE = `<!doctype html>
   <div id="dotted" style="width: 120px; height: 40px; border-bottom: 2px dotted #222222;"></div>
   <div id="ringed" style="width: 120px; height: 40px; outline: 2px dotted #0000ff; outline-offset: 3px;"></div>
   <div id="labelled" style="width: 160px; height: 36px; padding: 8px 16px; border-radius: 6px; background: #a800b7; color: #ffffff; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; line-height: 20px; letter-spacing: 0.5px; text-transform: uppercase;"><span style="text-decoration: underline;">Save</span></div>
+  <div id="centred-label" style="display: flex; align-items: center; width: 80px; height: 24px; padding: 0 8px; border: 1px solid #111111; color: #111111; font-family: Inter, sans-serif; font-size: 12px; font-weight: 500; line-height: 16px; white-space: nowrap;">open</div>
   <div id="small-caps" style="width: 160px; height: 36px; padding: 8px 16px; border-radius: 6px; background: #a800b7; color: #ffffff; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; line-height: 20px; font-variant-caps: small-caps; letter-spacing: normal;"><span>Save</span></div>
   <div id="placeholder" style="width: 120px; height: 40px; background: #ffffff; border-radius: 8px; box-shadow: 0 0 transparent, 0 2px 4px rgba(0, 0, 0, 0.2);"></div>
   <div id="flex" style="display: flex; flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; column-gap: 8px; row-gap: 6px; padding: 4px 8px; width: 200px; height: 60px;"><i style="width: 20px; height: 20px;"></i><i style="width: 30px; height: 10px;"></i><i style="width: 40px; height: 30px;"></i></div>
@@ -134,6 +135,27 @@ const labelled: FigmaNode = box(160, 36, {
     letterSpacing: 0.5,
     textCase: "uppercase",
     textDecoration: "underline",
+    textAlign: "left",
+  },
+});
+
+// A fixed-height flex box with no vertical padding that centres its own text, as Figma's centred
+// auto layout does (the Footnote Badge): the label's line starts at 4, not at the padding.
+const centredLabel: FigmaNode = box(80, 24, {
+  stroke: "#111111",
+  strokeWeight: 1,
+  label: {
+    x: 9,
+    y: 4,
+    height: 16,
+    color: "#111111",
+    fontFamily: "Inter",
+    fontSize: 12,
+    fontWeight: 500,
+    lineHeight: 16,
+    letterSpacing: 0,
+    textCase: "none",
+    textDecoration: "none",
     textAlign: "left",
   },
 });
@@ -447,6 +469,7 @@ test.describe("the browser helper", () => {
     ["ringed", ringed],
     ["labelled", labelled],
     ["small-caps", smallCaps],
+    ["centred-label", centredLabel],
     ["placeholder", placeholder],
     ["flex", flex],
   ];
@@ -562,6 +585,7 @@ test.describe("the browser helper", () => {
     ["ringed", "ring offset", ringed, (node) => ({ ...node, outline: { ...node.outline!, offset: 2 } })],
     ["labelled", "label x", labelled, label({ x: 20 })],
     ["labelled", "label y", labelled, label({ y: 10 })],
+    ["centred-label", "label y at the padding, not centred", centredLabel, label({ y: 1 })],
     ["labelled", "label height", labelled, label({ height: 24 })],
     ["labelled", "label colour", labelled, label({ color: "#000000" })],
     ["labelled", "label fontSize", labelled, label({ fontSize: 16 })],

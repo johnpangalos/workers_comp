@@ -5,9 +5,8 @@ import {
   loadFigmaNodes,
   loadFigmaPage,
   skip,
-  waitForInter,
+  waitForFonts,
 } from "./figma";
-import { waitForFootnoteFonts } from "./footnote-fonts";
 
 // Every variant of the Figma "Tooltip" and "TooltipTrigger" component sets against the rendered
 // Tooltip: the values each is drawn with, exactly; then the "Tooltip dark" frame against the same
@@ -18,8 +17,7 @@ const dark = loadFigmaPage(new URL("../figma/tooltip-dark.json", import.meta.url
 async function prepare(page: Page, path: string) {
   await page.goto(path);
   await page.addStyleTag({ content: "* { transition: none !important; }" });
-  await waitForInter(page);
-  await waitForFootnoteFonts(page);
+  await waitForFonts(page);
 }
 
 /** The pieces of one Tooltip on the page, by the wrapper that names it. */

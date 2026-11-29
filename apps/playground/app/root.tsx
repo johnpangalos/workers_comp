@@ -30,7 +30,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body className="font-sans text-gray-900 antialiased">
+      {/*
+       * The page's background is the theme's paper, light or dark, on the body itself. The body is
+       * in the built HTML, so it is drawn with the stylesheet, before React renders the page; on a
+       * page's own wrapper it only came with React, and the page flashed white first in dark mode.
+       */}
+      <body className="bg-paper font-sans text-gray-900 antialiased">
         {children}
         <ScrollRestoration />
         <Scripts />

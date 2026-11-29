@@ -4,20 +4,20 @@ import { bindClassNames } from "../class-names";
 import styles from "../tailwind.module.css";
 
 /**
- * Mirrors the Figma "Badge" component set (Workers Comp Design System, page "Badge", node 36:112).
- * Prop names and values are the Figma property names and values, so `color=red` in Figma is
- * `<Badge color="red">` here.
+ * Mirrors the Figma "Badge" component set (Workers Comp Design System, page "Badge", node 36:112),
+ * in the Footnote style. Prop names and values are the Figma property names and values, so
+ * `status=on-hold` in Figma is `<Badge status="on-hold">` here.
  *
  * With no `href` or `as`, a Badge is a plain span. With either, it is a link from comp0's
- * headless Link, which reports `data-focus-visible` and `data-hovered` for the styles to select
- * on. The dot is a child span marked `data-slot="dot"` and hidden from assistive technology.
+ * headless Link, which reports `data-focus-visible` for the styles to select on. `status` renders
+ * as `data-status`. Only `on-hold` has a swatch: a child span marked `data-slot="swatch"` and
+ * hidden from assistive technology, before the label.
  */
-export type BadgeColor = "gray" | "fuchsia" | "red" | "amber" | "green" | "teal" | "blue" | "violet" | "pink";
+export type BadgeStatus = "open" | "pending" | "on-hold" | "denied" | "closed";
 
-export type BadgeProps<TElement extends ElementType = "a"> = Omit<LinkProps<TElement>, "color"> & {
-  color?: BadgeColor;
-  /** The coloured dot before the label. On by default, as in Figma. */
-  dot?: boolean;
+export type BadgeProps<TElement extends ElementType = "a"> = LinkProps<TElement> & {
+  /** The status the badge shows. Open, as in Figma's default. */
+  status?: BadgeStatus;
 };
 
 // Names in the module resolve to their scoped class.
@@ -31,8 +31,7 @@ export function Badge<TElement extends ElementType = "a">({
   as,
   href,
   className,
-  color = "gray",
-  dot = true,
+  status = "open",
   children,
   ...props
 }: BadgeProps<TElement>) {
@@ -51,45 +50,31 @@ export function Badge<TElement extends ElementType = "a">({
   return (
     <Root
       {...rootProps}
-      data-color={color}
+      data-status={status}
       className={[
         cx(`
-          preflight inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-sans text-xs
-          font-semibold outline-none
-          data-focus-visible:ring-2 data-focus-visible:ring-fuchsia-600 data-focus-visible:ring-offset-2
-          data-[color=amber]:bg-amber-100 data-[color=amber]:text-amber-800
-          data-[color=blue]:bg-blue-100 data-[color=blue]:text-blue-800
-          data-[color=fuchsia]:bg-fuchsia-100 data-[color=fuchsia]:text-fuchsia-800
-          data-[color=gray]:bg-gray-100 data-[color=gray]:text-gray-800
-          data-[color=green]:bg-green-100 data-[color=green]:text-green-800
-          data-[color=pink]:bg-pink-100 data-[color=pink]:text-pink-800
-          data-[color=red]:bg-red-100 data-[color=red]:text-red-800
-          data-[color=teal]:bg-teal-100 data-[color=teal]:text-teal-800
-          data-[color=violet]:bg-violet-100 data-[color=violet]:text-violet-800
+          preflight inline-flex h-6 items-center gap-1.5 border px-2 font-mono text-xs font-medium
+          whitespace-nowrap outline-none
+          data-focus-visible:outline-2 data-focus-visible:outline-offset-3 data-focus-visible:outline-brand
+          data-focus-visible:outline-dotted
+          data-[status=closed]:border-dashed data-[status=closed]:border-ink-3 data-[status=closed]:bg-paper
+          data-[status=closed]:text-ink-3
+          data-[status=denied]:border-error data-[status=denied]:bg-paper data-[status=denied]:text-error
+          data-[status=on-hold]:border-ink data-[status=on-hold]:bg-paper data-[status=on-hold]:text-ink
+          data-[status=open]:border-ink data-[status=open]:bg-ink data-[status=open]:text-paper
+          data-[status=pending]:border-brand data-[status=pending]:bg-paper data-[status=pending]:text-brand
         `),
         className,
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      {dot && (
-        // The dot: the colour of the badge it sits in.
+      {status === "on-hold" && (
+        // The swatch: Figma's hazard fill with 120° ink stripes, 12px square with a 1px ink border.
         <span
           aria-hidden="true"
-          data-slot="dot"
-          data-color={color}
-          className={cx(`
-            size-2 shrink-0 rounded-full
-            data-[color=amber]:bg-amber-500
-            data-[color=blue]:bg-blue-500
-            data-[color=fuchsia]:bg-fuchsia-500
-            data-[color=gray]:bg-gray-500
-            data-[color=green]:bg-green-500
-            data-[color=pink]:bg-pink-500
-            data-[color=red]:bg-red-500
-            data-[color=teal]:bg-teal-500
-            data-[color=violet]:bg-violet-500
-          `)}
+          data-slot="swatch"
+          className={cx(`size-3 shrink-0 border border-ink bg-hazard stripes-hazard-ink stripe-0.75`)}
         />
       )}
       {children}

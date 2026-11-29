@@ -2,14 +2,14 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ComponentProps } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { Badge, type BadgeColor } from "./badge";
+import { Badge, type BadgeStatus } from "./badge";
 
 // These tests cover behaviour and the data attributes the styles select on.
 // What those attributes look like is checked in a real browser (the playground).
 
-const colors: BadgeColor[] = ["gray", "fuchsia", "red", "amber", "green", "teal", "blue", "violet", "pink"];
+const statuses: BadgeStatus[] = ["open", "pending", "on-hold", "denied", "closed"];
 
-// The classes a plain gray badge renders with: the Badge's own, with no className.
+// The classes a default badge renders with: the Badge's own, with no className.
 function ownClasses() {
   const { container, unmount } = render(<Badge>Own</Badge>);
   const classes = container.firstElementChild!.getAttribute("class")!;
@@ -27,24 +27,20 @@ function RouterLink({ to, children, ...props }: ComponentProps<"a"> & { to: stri
 }
 
 describe("Badge", () => {
-  it("renders a span with the label and a dot before it, and nothing focusable", () => {
+  it("renders a span with only its label, and nothing focusable", () => {
     const { container } = render(<Badge>Label</Badge>);
     const badge = container.firstElementChild!;
     expect(badge.tagName).toBe("SPAN");
-    expect(badge).toHaveAttribute("data-color", "gray");
+    expect(badge).toHaveAttribute("data-status", "open");
     expect(badge).not.toHaveAttribute("tabindex");
     expect(badge).not.toHaveAttribute("role");
-    const dot = badge.firstElementChild!;
-    expect(dot.tagName).toBe("SPAN");
-    expect(dot).toHaveAttribute("data-slot", "dot");
-    expect(dot).toHaveAttribute("aria-hidden", "true");
+    expect(badge.children).toHaveLength(0);
     expect(badge).toHaveTextContent("Label");
-    expect(badge.lastChild!.textContent).toBe("Label");
   });
 
-  it("defaults to color=gray and carries only its own classes by default", () => {
+  it("defaults to status=open and carries only its own classes by default", () => {
     render(<Badge>Label</Badge>);
-    expect(screen.getByText("Label")).toHaveAttribute("data-color", "gray");
+    expect(screen.getByText("Label")).toHaveAttribute("data-status", "open");
     expect(screen.getByText("Label")).toHaveClass("inline-flex");
     // No trace of the missing className: no empty, "undefined" or "false" entries.
     expect(screen.getByText("Label").getAttribute("class")).not.toMatch(
@@ -52,36 +48,58 @@ describe("Badge", () => {
     );
   });
 
-  it.each(colors)("color=%s sets data-color on the badge and its dot", (color) => {
-    const { container } = render(<Badge color={color}>Label</Badge>);
-    const badge = container.firstElementChild!;
-    expect(badge).toHaveAttribute("data-color", color);
-    expect(badge.firstElementChild).toHaveAttribute("data-color", color);
+  it.each(statuses)("status=%s sets data-status on the badge", (status) => {
+    render(<Badge status={status}>Label</Badge>);
+    expect(screen.getByText("Label")).toHaveAttribute("data-status", status);
   });
 
-  it.each(colors)("color=%s is the theme's 100/800 background and text, and 500 dot", (color) => {
-    const { container } = render(<Badge color={color}>Label</Badge>);
-    const badge = container.firstElementChild!;
-    expect(badge).toHaveClass(
-      `data-[color=${color}]:bg-${color}-100`,
-      `data-[color=${color}]:text-${color}-800`,
-    );
-    expect(badge.firstElementChild).toHaveClass(`data-[color=${color}]:bg-${color}-500`);
+  it.each([
+    ["open", ["bg-ink", "border-ink", "text-paper"]],
+    ["pending", ["bg-paper", "border-brand", "text-brand"]],
+    ["on-hold", ["bg-paper", "border-ink", "text-ink"]],
+    ["denied", ["bg-paper", "border-error", "text-error"]],
+    ["closed", ["bg-paper", "border-ink-3", "text-ink-3"]],
+  ] as const)("status=%s selects its colours on data-status", (status, utilities) => {
+    render(<Badge status={status}>Label</Badge>);
+    for (const utility of utilities) {
+      expect(screen.getByText("Label")).toHaveClass(`data-[status=${status}]:${utility}`);
+    }
   });
+
+  it("renders the swatch only for on-hold, before the label", () => {
+    const { container } = render(<Badge status="on-hold">Label</Badge>);
+    const badge = container.firstElementChild!;
+    const swatch = badge.firstElementChild!;
+    expect(swatch.tagName).toBe("SPAN");
+    expect(swatch).toHaveAttribute("data-slot", "swatch");
+    expect(swatch).toHaveAttribute("aria-hidden", "true");
+    expect(swatch).toBeEmptyDOMElement();
+    expect(badge.children).toHaveLength(1);
+    expect(badge.lastChild!.textContent).toBe("Label");
+  });
+
+  it.each(statuses.filter((status) => status !== "on-hold"))(
+    "status=%s renders no child but the label",
+    (status) => {
+      const { container } = render(<Badge status={status}>Label</Badge>);
+      const badge = container.firstElementChild!;
+      expect(badge.children).toHaveLength(0);
+      expect(container.querySelector('[data-slot="swatch"]')).toBeNull();
+      expect(badge.textContent).toBe("Label");
+    },
+  );
 
   it("uses theme utilities only, never arbitrary values", () => {
-    const { container } = render(<Badge href="/recipes">Label</Badge>);
+    const { container } = render(
+      <Badge href="/recipes" status="on-hold">
+        Label
+      </Badge>,
+    );
     const badge = container.firstElementChild!;
     const classes = [...badge.classList, ...badge.firstElementChild!.classList];
     expect(classes.length).toBeGreaterThan(0);
-    // `data-[color=…]` selects on an attribute; an arbitrary value is `w-[137px]`, `text-[#…]`.
+    // `data-[status=…]` selects on an attribute; an arbitrary value is `w-[137px]`, `text-[#…]`.
     expect(classes.filter((name) => /(?<!data)-\[/.test(name))).toEqual([]);
-  });
-
-  it("dot={false} renders no dot", () => {
-    const { container } = render(<Badge dot={false}>Label</Badge>);
-    expect(container.querySelector('[data-slot="dot"]')).toBeNull();
-    expect(container.firstElementChild).toHaveTextContent("Label");
   });
 
   it("with href, renders an anchor reached by Tab and activated by Enter", async () => {
@@ -101,6 +119,19 @@ describe("Badge", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
+  it("a link is not activated by Space", async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn<() => void>();
+    render(
+      <Badge href="/recipes" onClick={onClick}>
+        Label
+      </Badge>,
+    );
+    await user.tab();
+    await user.keyboard(" ");
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
   it("shows the focus ring only for keyboard focus (data-focus-visible), not for a click", async () => {
     const user = userEvent.setup();
     render(<Badge href="/recipes">Label</Badge>);
@@ -112,17 +143,16 @@ describe("Badge", () => {
   });
 
   it("as= renders through comp0's Link with the same classes and the router's props", () => {
-    // The colour is the data-color attribute; the classes are the same for every colour.
     const own = ownClasses();
     render(
-      <Badge as={RouterLink} to="/recipes" color="teal">
+      <Badge as={RouterLink} to="/recipes" status="pending">
         Label
       </Badge>,
     );
     const link = screen.getByRole("link", { name: "Label" });
     expect(link).toHaveAttribute("href", "/recipes");
-    expect(link).toHaveAttribute("data-color", "teal");
-    expect(link).toHaveAttribute("class", own);
+    expect(link).toHaveAttribute("data-status", "pending");
+    expect(link.getAttribute("class")!.startsWith(own)).toBe(true);
   });
 
   it("disabled link has no href, is not tabbable, and does not fire onClick", async () => {
@@ -156,23 +186,39 @@ describe("Badge", () => {
 
   // Hostile inputs
 
+  it("an unknown status renders a span with no status styles and no swatch", () => {
+    const { container } = render(<Badge status={"bogus" as never}>Label</Badge>);
+    const badge = container.firstElementChild!;
+    expect(badge.tagName).toBe("SPAN");
+    expect(badge).toHaveAttribute("data-status", "bogus");
+    expect(badge.children).toHaveLength(0);
+    expect(badge).toHaveTextContent("Label");
+  });
+
+  it("status with href and disabled is a disabled link: no href, no focus, no click", async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn<() => void>();
+    const { container } = render(
+      <Badge href="/recipes" status="denied" disabled onClick={onClick}>
+        Label
+      </Badge>,
+    );
+    const link = container.querySelector("a")!;
+    expect(link).not.toHaveAttribute("href");
+    await user.tab();
+    expect(link).not.toHaveFocus();
+    expect(link).not.toHaveAttribute("data-focus-visible");
+    await user.click(link);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
   it("href='' still renders an anchor, still styled", () => {
     const own = ownClasses();
     const { container } = render(<Badge href="">Label</Badge>);
     const link = container.querySelector("a")!;
     expect(link).toHaveAttribute("href", "");
-    expect(link).toHaveAttribute("class", own);
-    expect(link).toHaveAttribute("data-color", "gray");
-  });
-
-  it("dot={false} with a link renders the link and no dot", () => {
-    const { container } = render(
-      <Badge href="/recipes" dot={false}>
-        Label
-      </Badge>,
-    );
-    expect(container.querySelector("a")).toHaveTextContent("Label");
-    expect(container.querySelector('[data-slot="dot"]')).toBeNull();
+    expect(link.getAttribute("class")!.startsWith(own)).toBe(true);
+    expect(link).toHaveAttribute("data-status", "open");
   });
 
   it("className='bg-red-500' is appended after the Badge's classes and ends the class attribute", () => {
@@ -183,9 +229,14 @@ describe("Badge", () => {
     expect(badge.getAttribute("class")!.startsWith(own)).toBe(true);
   });
 
+  it("the label does not wrap: the badge is whitespace-nowrap", () => {
+    render(<Badge>A label that is much longer than a status word would be</Badge>);
+    expect(screen.getByText(/A label/)).toHaveClass("whitespace-nowrap");
+  });
+
   it("empty children render without crashing", () => {
     const { container } = render(<Badge />);
     expect(container.firstElementChild!.tagName).toBe("SPAN");
-    expect(container.querySelector('[data-slot="dot"]')).not.toBeNull();
+    expect(container.firstElementChild!.textContent).toBe("");
   });
 });

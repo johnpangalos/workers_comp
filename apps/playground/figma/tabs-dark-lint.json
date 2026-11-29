@@ -2,7 +2,9 @@
   "file": "5OcRRw5a7qZGsgC43FjCp9",
   "node": "249:432",
   "findings": [
-    {"variant":"Tabs (dark)","layer":"States > focus","node":"249:446","rule":"raw-number","field":"strokeBottomWeight","value":4}
+    {"variant":"Tabs (dark)","layer":"States > hover","node":"249:444","rule":"raw-number","field":"strokeBottomWeight","value":2},
+    {"variant":"Tabs (dark)","layer":"States > focus","node":"249:446","rule":"raw-number","field":"strokeBottomWeight","value":4},
+    {"variant":"Tabs (dark)","layer":"States > disabled","node":"249:449","rule":"raw-number","field":"strokeBottomWeight","value":2}
   ],
-  "hash": "88df5499"
+  "hash": "88e76b42"
 }

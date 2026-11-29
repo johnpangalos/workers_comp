@@ -84,7 +84,7 @@ plain CSS) with a React Router 8 playground, in a pnpm workspace. Figma-driven.
 - Motion: export-node doesn't read prototype transitions. A component that animates gets a
   Smart Animate reaction in Figma, exported with `apps/playground/figma/export-motion.js` (run
   through `use_figma`) to `apps/playground/figma/<name>-motion.json`, and a spec that checks the
-  CSS transition's duration and curve against it (`chip.motion.spec.ts`). Pick a curve Tailwind
+  CSS transition's duration and curve against it (`button.motion.spec.ts`). Pick a curve Tailwind
   has (`ease-in-out` is cubic-bezier(0.4, 0, 0.2, 1)), so the code stays on theme utilities. A
   spring (export-motion records its mass, stiffness and damping) is a `linear()` easing token in
   `theme.css`, sampled from the spring's analytic solution over Figma's duration, and its spec
@@ -96,6 +96,16 @@ plain CSS) with a React Router 8 playground, in a pnpm workspace. Figma-driven.
   back. Each component is its own `use_figma` call, because a result over 48KB is refused.
 - Page: `apps/playground/app/examples/<component>/figma.tsx`, served at
   `/<component>/figma` by `pnpm playground`.
+- Dark mode: a frame of instances on the component's page, with the frame's Theme mode set to
+  Dark (`setExplicitVariableModeForCollection`), exported as a page export to
+  `apps/playground/figma/<name>-dark.json` and linted as that frame. Each instance's entry
+  carries its `variant`. The spec renders the page dark and measures it with
+  `expectPageToMatchFigma`, one instance per test, reaching hover and focus the way a person
+  does. A ring frame inside an instance is `skip()`ped there and checked as the element's
+  `outline` in a test of its own.
+- An icon: its box is bound to a spacing variable and measured. The glyph's stroke weight and
+  path size are icon geometry, with no variable to bind; they go in `lint-ignore.json` with that
+  reason.
 - A focus ring Figma draws as a separate, even, stroke-only frame around the box is measured as
   the box's CSS `outline` (width, offset, colour). Any other absolutely positioned child is listed
   in `unmeasured`, and the helper fails on it.

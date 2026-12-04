@@ -860,6 +860,32 @@ export async function expectToMatchFigma(
         gap,
         // Without the borders: the caller adds them where Figma measures padding from the edge.
         padding: sides.map((side) => px(style[`padding${side}`])),
+        // How far the children reach past the content box into the padding and border on each side,
+        // top, right, bottom, left (0 where none does), measured from their boxes: a child pulled
+        // out with a negative margin reaches over the edge. CSS draws a stroke that is outside the
+        // layout (Figma's children lying over it, as tabs lie over their list's line) this way.
+        overlap: (() => {
+          const own = el.getBoundingClientRect();
+          const content = {
+            top: own.top + borders[0]! + px(style.paddingTop),
+            right: own.right - borders[1]! - px(style.paddingRight),
+            bottom: own.bottom - borders[2]! - px(style.paddingBottom),
+            left: own.left + borders[3]! + px(style.paddingLeft),
+          };
+          const boxes = [...el.children]
+            .filter((child) => {
+              const childStyle = getComputedStyle(child);
+              return childStyle.display !== "none" && !["absolute", "fixed"].includes(childStyle.position);
+            })
+            .map((child) => child.getBoundingClientRect());
+          if (boxes.length === 0) return [0, 0, 0, 0];
+          return [
+            content.top - Math.min(...boxes.map((box) => box.top)),
+            Math.max(...boxes.map((box) => box.right)) - content.right,
+            Math.max(...boxes.map((box) => box.bottom)) - content.bottom,
+            content.left - Math.min(...boxes.map((box) => box.left)),
+          ].map((reach) => Math.max(0, reach));
+        })(),
         justify: justifies[style.justifyContent] ?? style.justifyContent,
         align: alignments[style.alignItems] ?? style.alignItems,
         wrap: style.flexWrap !== "nowrap",
@@ -999,12 +1025,15 @@ export async function expectToMatchFigma(
 
   if (figma.layout) {
     const { strokesIncludedInLayout, ...layout } = figma.layout;
+    const { overlap, ...renderedLayout } = rendered.layout;
     // Figma measures padding from the node's edge, so the CSS border counts towards it, unless the
-    // stroke is in the layout: then the padding starts inside it, as CSS padding does.
-    const padding = rendered.layout.padding.map(
-      (side, i) => side + Number(!strokesIncludedInLayout) * rendered.borders[i]!,
+    // stroke is in the layout: then the padding starts inside it, as CSS padding does. A stroke
+    // outside the layout may lie over the children: in CSS they reach into it (a negative margin),
+    // and how far they reach comes back off the padding.
+    const padding = renderedLayout.padding.map(
+      (side, i) => side + Number(!strokesIncludedInLayout) * (rendered.borders[i]! - overlap[i]!),
     );
-    expectFields({ ...rendered.layout, padding }, layout, "layout");
+    expectFields({ ...renderedLayout, padding }, layout, "layout");
   }
 
   if (figma.label) {

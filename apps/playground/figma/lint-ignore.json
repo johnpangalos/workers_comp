@@ -481,5 +481,75 @@
     "layer": "check > glyph",
     "field": "height",
     "reason": "The glyph's height is the extent of its path (y 2.5 to 9.5 in a 12px box), icon geometry rather than a spacing value. In code it is the same path in a 12x12 viewBox; the 12px box (check) is bound to spacing/3 and measured."
+  },
+  {
+    "node": "18:13 18:14 18:21 18:23",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "strokeBottomWeight",
+    "reason": "The selected tab's 4px brand underline, an unselected tab's own 2px ink line (which keeps the list's line drawn under a hovered tab), and the list's 2px ink line (TabList). Tailwind's theme has no variable for border widths (border-2 and border-4 are bare widths, not theme tokens), so there is none in Figma to bind it to; the export still records the width, and expectToMatchFigma compares it with the rendered border."
+  },
+  {
+    "node": "18:13 18:14 18:21 18:23",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "strokeWeight",
+    "reason": "The focus ring is drawn in code with CSS outline (outline-2, a bare 2px width). Tailwind's theme has no variable for outline widths, so there is none in Figma to bind it to; the export still records the 2px, and expectToMatchFigma compares it with the rendered outline-width."
+  },
+  {
+    "node": "18:13 18:14 18:21 18:23",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "width",
+    "reason": "The focus ring's size follows the tab through its stretch constraints (2px inside each edge), so it can't be a variable: it differs per label. In code it is the outline's offset (-outline-offset-4) inside the tab's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "18:13 18:14 18:21 18:23",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "height",
+    "reason": "The focus ring's size follows the tab through its stretch constraints (2px inside each edge), so it can't be a variable. In code it is the outline's offset (-outline-offset-4) inside the tab's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "18:13 18:14 18:21 18:23",
+    "rule": "unlinked-text",
+    "layer": "Label",
+    "field": "characters",
+    "reason": "The disabled tab's label is struck through, and a strikethrough can't be linked: in this file a text decoration on a label linked to a text property is shared by every label linked to it (reproduced through the Plugin API: striking the disabled variant's linked label struck every variant, and relinking reset them all). So the disabled label keeps its own text, set per instance (the TabList's 'settings'), and takes its type from the font variables rather than the text style, whose decoration is none. Code reads every label from children, so nothing is lost; if Figma stops sharing decorations, link it and drop this entry."
+  },
+  {
+    "node": "18:13 18:14 18:21 18:23",
+    "rule": "raw-number",
+    "layer": "Tab",
+    "field": "strokeBottomWeight",
+    "reason": "The tab instances' bottom lines in the TabList: the selected tab's 4px brand underline and the others' own 2px ink line. Tailwind's theme has no variable for border widths (border-2 and border-4 are bare widths, not theme tokens), so there is none in Figma to bind it to; the export still records the width, and expectToMatchFigma compares it with the rendered border."
+  },
+  {
+    "node": "18:13 18:14 18:21 18:23",
+    "rule": "raw-number",
+    "layer": "TabList",
+    "field": "strokeBottomWeight",
+    "reason": "The list's 2px ink line (the nav line), drawn in the Tabs. Tailwind's theme has no variable for border widths (border-2 and border-4 are bare widths, not theme tokens), so there is none in Figma to bind it to; the export still records the width, and expectToMatchFigma compares it with the rendered border."
+  },
+  {
+    "node": "249:432",
+    "rule": "raw-number",
+    "layer": "States > focus",
+    "field": "strokeBottomWeight",
+    "reason": "The selected tab's 4px brand underline, in Dark mode. Tailwind's theme has no variable for border widths (border-2 and border-4 are bare widths, not theme tokens), so there is none in Figma to bind it to; the export still records the width, and expectToMatchFigma compares it with the rendered border."
+  },
+  {
+    "node": "249:432",
+    "rule": "raw-number",
+    "layer": "States > hover",
+    "field": "strokeBottomWeight",
+    "reason": "The unselected tab's own 2px ink line (hovered tab), in Dark mode, which keeps the list's line drawn under a hovered tab. Tailwind's theme has no variable for border widths (border-2 and border-4 are bare widths, not theme tokens), so there is none in Figma to bind it to; the export still records the width, and expectToMatchFigma compares it with the rendered border."
+  },
+  {
+    "node": "249:432",
+    "rule": "raw-number",
+    "layer": "States > disabled",
+    "field": "strokeBottomWeight",
+    "reason": "The unselected tab's own 2px ink line (disabled tab), in Dark mode, which keeps the list's line drawn under a hovered tab. Tailwind's theme has no variable for border widths (border-2 and border-4 are bare widths, not theme tokens), so there is none in Figma to bind it to; the export still records the width, and expectToMatchFigma compares it with the rendered border."
   }
 ]

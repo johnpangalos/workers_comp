@@ -439,5 +439,47 @@
     "layer": "Listbox",
     "field": "strokeWeight",
     "reason": "The listbox frame is a 2px ink border, border-2 in code. Tailwind's theme has no variable for a 2px border width (only the 1px default), so there is none in Figma to bind it to; the export records the 2px and expectToMatchFigma compares it with the rendered border."
+  },
+  {
+    "node": "39:15",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "strokeWeight",
+    "reason": "The Chip's focus ring is drawn in code with CSS outline (outline-2, a bare 2px width). Tailwind's theme has no variable for outline widths, so there is none in Figma to bind it to; the export records the 2px and expectToMatchFigma compares it with the rendered outline-width."
+  },
+  {
+    "node": "39:15",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "width",
+    "reason": "The focus ring follows the chip through its stretch constraints (3px outside each edge), so its width differs per label and can't be a variable. In code it is the outline's offset (outline-offset-3) around the chip's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "39:15",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "height",
+    "reason": "The focus ring follows the chip through its stretch constraints (3px outside each edge), so its height can't be a variable. In code it is the outline's offset (outline-offset-3) around the chip's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "39:15",
+    "rule": "raw-number",
+    "layer": "check > glyph",
+    "field": "strokeWeight",
+    "reason": "The check is an icon glyph drawn on the 12px icon grid (the study's 2px check stroke). In code it is the SVG's stroke-2; Tailwind's stroke widths are bare numbers with no theme variable to bind in Figma. Its 12px box (check) is bound to spacing/3 and measured."
+  },
+  {
+    "node": "39:15",
+    "rule": "raw-number",
+    "layer": "check > glyph",
+    "field": "width",
+    "reason": "The glyph's width is the extent of its path (x 2 to 10 in a 12px box), icon geometry rather than a spacing value. In code it is the same path in a 12x12 viewBox; the 12px box (check) is bound to spacing/3 and measured."
+  },
+  {
+    "node": "39:15",
+    "rule": "raw-number",
+    "layer": "check > glyph",
+    "field": "height",
+    "reason": "The glyph's height is the extent of its path (y 2.5 to 9.5 in a 12px box), icon geometry rather than a spacing value. In code it is the same path in a 12x12 viewBox; the 12px box (check) is bound to spacing/3 and measured."
   }
 ]

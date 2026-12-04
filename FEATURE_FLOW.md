@@ -85,10 +85,11 @@ plain CSS) with a React Router 8 playground, in a pnpm workspace. Figma-driven.
   Smart Animate reaction in Figma, exported with `apps/playground/figma/export-motion.js` (run
   through `use_figma`) to `apps/playground/figma/<name>-motion.json`, and a spec that checks the
   CSS transition's duration and curve against it (`button.motion.spec.ts`). Pick a curve Tailwind
-  has (`ease-in-out` is cubic-bezier(0.4, 0, 0.2, 1)), so the code stays on theme utilities. A
-  spring (export-motion records its mass, stiffness and damping) is a `linear()` easing token in
-  `theme.css`, sampled from the spring's analytic solution over Figma's duration, and its spec
-  recomputes the spring and checks the points (`--ease-spring`, `button.motion.spec.ts`).
+  has (`ease-in-out` is cubic-bezier(0.4, 0, 0.2, 1)), so the code stays on theme utilities.
+  export-motion also exports manual keyframe tracks on layers, named `<variant> > <layer>`. A CSS
+  animation is checked against them by pausing it and sampling it at the keyframes
+  (`button.motion.spec.ts`, the press). Tailwind's `ease-in-out` isn't symmetric, so a looping
+  there-and-back track is a full-cycle `@keyframes`, not `alternate`.
 - Measure: `pnpm test:figma`, specs in `apps/playground/tests/` calling `expectToMatchFigma`.
   `figma-tokens.spec.ts` checks every export's `tokens` against `figma-tokens.json`, and
   `figma-helper.spec.ts` tests the measuring helper itself.
@@ -96,28 +97,61 @@ plain CSS) with a React Router 8 playground, in a pnpm workspace. Figma-driven.
   back. Each component is its own `use_figma` call, because a result over 48KB is refused.
 - Page: `apps/playground/app/examples/<component>/figma.tsx`, served at
   `/<component>/figma` by `pnpm playground`.
-- Dark mode: a frame of instances on the component's page, with the frame's Theme mode set to
-  Dark (`setExplicitVariableModeForCollection`), exported as a page export to
-  `apps/playground/figma/<name>-dark.json` and linted as that frame. Each instance's entry
-  carries its `variant`. The spec renders the page dark and measures it with
-  `expectPageToMatchFigma`, one instance per test, reaching hover and focus the way a person
-  does. A ring frame inside an instance is `skip()`ped there and checked as the element's
-  `outline` in a test of its own.
+- Dark mode: a frame on the component's page holding one instance per variant, with the frame's
+  Theme mode set to Dark (`setExplicitVariableModeForCollection`), exported as a page export to
+  `apps/playground/figma/<name>-dark.json` with its own spec. lint-node accepts the frame and
+  INSTANCE roots, and lints only an instance's overrides. Each instance's entry carries its
+  `variant`. The spec renders the page dark and measures it with `expectPageToMatchFigma`, one
+  instance per test, reaching hover and focus the way a person does. A ring frame inside an
+  instance is `skip()`ped there and checked as the element's `outline` in a test of its own.
+  Labels are `span` elements, so their text colour can be measured.
+- A component export goes one level deep. When a component nests a frame (Card's body), also
+  export a page frame for each Theme mode, which goes all the way down, and measure through it.
+- A layer behind the label that the export lists as `unmeasured` (the Button's press shape) is
+  exported on its own, to `<name>-press.json`, and measured against a real child element.
 - An icon: its box is bound to a spacing variable and measured. The glyph's stroke weight and
   path size are icon geometry, with no variable to bind; they go in `lint-ignore.json` with that
   reason.
+- A 2px stroke has no border-width variable in Figma, so lint flags it. It is accepted in
+  `lint-ignore.json`, because Tailwind's `border-2` is a bare width; the designer may want to add
+  a variable instead.
+- A frame whose stroke is a CSS border has `strokesIncludedInLayout` set in Figma, so its padding
+  starts inside the stroke, as in CSS, and binds to whole spacing values.
+- A stroke outside the layout that children lie over (the TabList's line) is a CSS border, with the
+  children pulled over it by a negative margin. expectToMatchFigma subtracts how far children
+  reach past the content edge.
+- An underline is an inset shadow, so its colour can follow the state: `inset-shadow-underline`
+  with `inset-shadow-ink` or `inset-shadow-brand`, matching the Figma effect style of the same name.
 - A focus ring Figma draws as a separate, even, stroke-only frame around the box is measured as
   the box's CSS `outline` (width, offset, colour). Any other absolutely positioned child is listed
   in `unmeasured`, and the helper fails on it.
 - Can't be measured: positions across text-hugging siblings, whose fractions of a pixel add up,
   so a container's width is compared only when it holds one of them.
-  Widths that hug text are allowed under 1px of difference.
+  Widths that hug text are allowed under 1px of difference. Figma rounds each text's width up
+  to a whole pixel, so when an option hugs two texts (a label and a mono glyph), the glyph gets a
+  fixed-width frame bound to a spacing variable.
+- A baseline-aligned row whose label is a child text (CardDetail) is measured with `label: null`
+  in the component spec, with the reason in a comment, and its texts in the page exports.
 - Measured exactly, though they look like exceptions: a label's x is where its text starts (after
   a leading dot or icon, not the padding), and radii are clamped to half the box on both sides,
-  so `rounded-full` matches Figma's `radius/full` (9999).
+  so `rounded-full` matches Figma's `radius/full` (9999). A label's y is where its line box
+  starts, so a row with `items-center` centres the label across a fixed height, as Figma's
+  centred auto layout with no vertical padding does (Badge, Button); a text input's label is one
+  line centred in its content box, as the browser lays it out.
 - A `flex` class beats the `hidden` attribute comp0 puts on a closed part (a TabPanel): hide
   it with a class on the state too (`not-data-selected:hidden`) and check `display: none` in
   the spec.
+- In this Figma file a text decoration on labels linked to one text property is shared by every
+  linked label. Underline or strike one variant with a text style that carries the decoration
+  (`serif/text-lg/normal/line-through`), or unlink that label and bind it to the font variables.
+- A field's error message sits in its own auto-layout frame (as TextField's does), because a bare
+  text child becomes the root entry's label in the export. Valid variants hide the frame, not the
+  text, and the hidden frame's width is bound.
+- Read-only is the native `readOnly` attribute, styled with the `read-only:` and `not-read-only:`
+  variants: comp0 has no read-only state. comp0's Label emits no data attributes, so pass
+  `data-disabled` with `dataAttr` yourself.
+- A spec that reads an element some variants don't mount checks `count()` first; `textContent()`
+  on a missing element waits until the test times out.
 - A border that is always on keeps Button's reset minus `border-0`, which would
   zero it; `border-0` is only for a border that some variants add.
 - New colours: add the whole Tailwind scale to Figma's Colors collection (v4 values, OKLCH

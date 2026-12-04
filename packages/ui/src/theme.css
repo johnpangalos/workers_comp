@@ -169,3 +169,15 @@
     --wc-hazard-warn: --theme(--color-orange-500 inline);
   }
 }
+
+/* Stripes: `stripes-<colour>` draws 120° bands of a theme colour over the element's own background; `stripe-<n>` sets the band width as a spacing step. */
+@utility stripes-* {
+  background-image: repeating-linear-gradient(
+    120deg,
+    transparent 0 var(--wc-stripe),
+    --value(--color-*) 0 calc(var(--wc-stripe) * 2)
+  );
+}
+@utility stripe-* {
+  --wc-stripe: --spacing(--value(number));
+}

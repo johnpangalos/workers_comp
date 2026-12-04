@@ -1,6 +1,24 @@
 {
   "file": "5OcRRw5a7qZGsgC43FjCp9",
   "node": "36:112",
-  "findings": [],
-  "hash": "79a5d1e4"
+  "findings": [
+    {"variant":"status=open, state=focus","layer":"focus ring","node":"132:8","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"status=open, state=focus","layer":"focus ring","node":"132:8","rule":"raw-number","field":"width","value":72},
+    {"variant":"status=open, state=focus","layer":"focus ring","node":"132:8","rule":"raw-number","field":"height","value":34},
+    {"variant":"status=pending, state=focus","layer":"focus ring","node":"224:43","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"status=pending, state=focus","layer":"focus ring","node":"224:43","rule":"raw-number","field":"width","value":72},
+    {"variant":"status=pending, state=focus","layer":"focus ring","node":"224:43","rule":"raw-number","field":"height","value":34},
+    {"variant":"status=on-hold, state=default","layer":"swatch","node":"249:47","rule":"raw-color","field":"fills","value":"IMAGE"},
+    {"variant":"status=on-hold, state=focus","layer":"swatch","node":"249:51","rule":"raw-color","field":"fills","value":"IMAGE"},
+    {"variant":"status=on-hold, state=focus","layer":"focus ring","node":"132:9","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"status=on-hold, state=focus","layer":"focus ring","node":"132:9","rule":"raw-number","field":"width","value":90},
+    {"variant":"status=on-hold, state=focus","layer":"focus ring","node":"132:9","rule":"raw-number","field":"height","value":34},
+    {"variant":"status=denied, state=focus","layer":"focus ring","node":"132:10","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"status=denied, state=focus","layer":"focus ring","node":"132:10","rule":"raw-number","field":"width","value":72},
+    {"variant":"status=denied, state=focus","layer":"focus ring","node":"132:10","rule":"raw-number","field":"height","value":34},
+    {"variant":"status=closed, state=focus","layer":"focus ring","node":"224:29","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"status=closed, state=focus","layer":"focus ring","node":"224:29","rule":"raw-number","field":"width","value":72},
+    {"variant":"status=closed, state=focus","layer":"focus ring","node":"224:29","rule":"raw-number","field":"height","value":34}
+  ],
+  "hash": "77b97a60"
 }

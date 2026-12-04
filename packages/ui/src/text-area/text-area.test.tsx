@@ -15,39 +15,46 @@ describe("TextArea", () => {
     expect(textarea).toHaveAttribute("placeholder", "What happened?");
     expect(textarea).toHaveClass(
       "block",
-      "min-h-24",
+      "min-h-28",
       "w-full",
       "resize-none",
-      "rounded-md",
       "border",
-      "border-gray-400",
-      "bg-white",
+      "border-b-0",
+      "border-rule",
+      "bg-paper",
       "px-3",
-      "py-2",
-      "font-sans",
-      "text-sm",
+      "py-2.5",
+      "font-serif",
+      "text-lg",
       "font-normal",
-      "text-gray-900",
+      "text-ink",
+      "inset-shadow-ink",
       "transition-colors",
       "outline-none",
-      "placeholder:text-gray-500",
+      "placeholder:text-ink-3",
+      "placeholder-shown:text-ink-3",
     );
-    // Every state selects on comp0's data attributes, and the placeholder colours the control.
+    // Every state selects on comp0's data attributes or the textarea's own read-only.
     expect(textarea).toHaveClass(
-      "not-data-disabled:placeholder-shown:text-gray-500",
-      "not-data-disabled:data-invalid:border-red-600",
+      "not-data-disabled:not-data-invalid:inset-shadow-underline",
+      "not-data-disabled:read-only:bg-wash",
+      "not-data-disabled:data-invalid:underline-stripes",
+      "read-only:border-dashed",
+      "read-only:border-ink-3",
       "data-disabled:pointer-events-none",
-      "data-disabled:border-gray-200",
-      "data-disabled:bg-gray-100",
-      "data-disabled:text-gray-400",
-      "data-disabled:placeholder:text-gray-400",
-      "data-focus-visible:ring-2",
-      "data-focus-visible:ring-fuchsia-600",
-      "data-focus-visible:ring-offset-2",
-      "not-data-invalid:data-hovered:border-gray-500",
+      "data-disabled:border-b",
+      "data-disabled:bg-transparent",
+      "data-disabled:text-ink-3",
+      "data-focus-visible:outline-2",
+      "data-focus-visible:outline-offset-3",
+      "data-focus-visible:outline-brand",
+      "data-focus-visible:outline-dotted",
+      "not-read-only:data-focused:bg-brand-wash",
+      "not-read-only:data-focused:inset-shadow-brand",
+      "data-hovered:border-ink-3",
     );
     // Those and nothing else.
-    expect(textarea.classList).toHaveLength(28);
+    expect(textarea.classList).toHaveLength(35);
     // Theme utilities only: no arbitrary value (`w-[137px]`) in what renders.
     expect(textarea.className).not.toMatch(/\[/);
   });
@@ -169,22 +176,87 @@ describe("TextArea", () => {
   it("appends className to the field's own classes", () => {
     const { container } = render(<TextArea label="Notes" className="w-full" />);
     const field = container.firstElementChild!;
-    expect(field).toHaveClass(
-      "flex",
-      "flex-col",
-      "items-start",
-      "gap-1.5",
-      "font-sans",
-      "text-sm",
-      "font-medium",
-      "text-gray-900",
-    );
-    // The field's nine (its preflight first) and the consumer's, nothing of the textarea's.
+    expect(field).toHaveClass("flex", "w-80", "flex-col", "gap-1.5");
+    // The field's five (its preflight first) and the consumer's, nothing of the textarea's.
     expect(field.className).toMatch(/^\S*preflight\S* /);
-    expect(field.classList).toHaveLength(10);
+    expect(field.classList).toHaveLength(6);
     // Last and as given, so it isn't scoped and a consumer's utilities override the field's.
     expect(field.getAttribute("class")).toMatch(/ w-full$/);
     expect(field.className).not.toMatch(/\[/);
     expect(field).toContainElement(screen.getByRole("textbox"));
+  });
+
+  it("shows a description or error message of 0 in its place, not as a bare 0", () => {
+    render(<TextArea label="Claims open" description={0} errorMessage={0} invalid />);
+    expect(screen.getByRole("alert")).toHaveTextContent("0");
+    expect(screen.getByRole("textbox")).toHaveAccessibleDescription("0 0");
+  });
+
+  it("shows no description, error message or foot for false or an empty string", () => {
+    const { container } = render(
+      <TextArea label="What happened" description={false} errorMessage="" invalid />,
+    );
+    expect(container).toHaveTextContent(/^What happened×$/);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByRole("textbox")).not.toHaveAttribute("aria-describedby");
+  });
+
+  it("styles the label, description and error message in the serif", () => {
+    render(<TextArea label="What happened" description="Help" errorMessage="Wrong" invalid />);
+    expect(screen.getByText("What happened")).toHaveClass("font-serif", "text-base", "font-bold", "text-ink");
+    expect(screen.getByText("Help")).toHaveClass("flex-1");
+    // The foot sets the description's type, so the count beside it is measured by it too.
+    expect(screen.getByText("Help").parentElement).toHaveClass(
+      "font-serif",
+      "text-base",
+      "font-normal",
+      "text-ink-2",
+    );
+    expect(screen.getByRole("alert")).toHaveClass("font-serif", "text-base", "font-normal", "text-error");
+  });
+
+  it("marks an invalid field's label with a ×, which isn't part of the textarea's name", () => {
+    const { rerender } = render(<TextArea label="What happened" />);
+    expect(screen.queryByText("×")).not.toBeInTheDocument();
+    rerender(<TextArea label="What happened" invalid />);
+    expect(screen.getByText("×")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByRole("textbox")).toHaveAccessibleName("What happened");
+  });
+
+  it("with maxLength, counts the characters typed against it, in the foot beside the description", async () => {
+    const user = userEvent.setup();
+    render(<TextArea label="What happened" description="Help" maxLength={500} />);
+    const textarea = screen.getByRole("textbox");
+    expect(textarea).toHaveAttribute("maxlength", "500");
+    const count = screen.getByText("0 / 500");
+    expect(count).toHaveClass("font-mono", "text-xs", "font-normal", "text-ink-2", "tabular-nums");
+    expect(count.parentElement).toBe(screen.getByText("Help").parentElement);
+    expect(count.parentElement).toHaveClass("flex", "items-baseline", "gap-3");
+    await user.type(textarea, "Slipped");
+    expect(count).toHaveTextContent("7 / 500");
+  });
+
+  it("counts a controlled value and a default value", () => {
+    const { rerender } = render(<TextArea label="Notes" maxLength={20} defaultValue="Hello" />);
+    expect(screen.getByText("5 / 20")).toBeInTheDocument();
+    rerender(<TextArea label="Notes" maxLength={20} value="Hi" onChange={() => {}} />);
+    expect(screen.getByText("2 / 20")).toBeInTheDocument();
+  });
+
+  it("shows no count without maxLength, and no foot without a description or a count", () => {
+    const { container } = render(<TextArea label="Notes" />);
+    expect(screen.queryByText(/\//)).not.toBeInTheDocument();
+    expect(container.firstElementChild!.children).toHaveLength(2);
+  });
+
+  it("read-only: the textarea can be focused and read but not typed in", async () => {
+    const user = userEvent.setup();
+    render(<TextArea label="Notes" readOnly defaultValue="Filed" />);
+    const textarea = screen.getByRole("textbox");
+    expect(textarea).toHaveAttribute("readonly");
+    await user.tab();
+    expect(textarea).toHaveFocus();
+    await user.type(textarea, "x");
+    expect(textarea).toHaveValue("Filed");
   });
 });

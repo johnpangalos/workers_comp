@@ -53,7 +53,8 @@ describe("TextField", () => {
 
   it("shows no description or error message for false or an empty string", () => {
     const { container } = render(<TextField label="Email" description={false} errorMessage="" invalid />);
-    expect(container).toHaveTextContent(/^Email$/);
+    // The label and its invalid mark, and nothing after them.
+    expect(container).toHaveTextContent(/^Email×$/);
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(screen.getByRole("textbox")).not.toHaveAttribute("aria-describedby");
   });
@@ -199,22 +200,33 @@ describe("TextField", () => {
   });
 
   it.each([
-    ["an always-on border", "border"],
-    ["the border colour", "border-gray-400"],
+    ["the Figma height", "h-10"],
+    ["a border on three sides", "border border-b-0"],
+    ["the border colour", "border-rule"],
     ["the padding", "px-3"],
-    ["the vertical padding", "py-2"],
-    ["the placeholder colour", "placeholder:text-gray-500"],
-    ["the hover border, except when invalid", "not-data-invalid:data-hovered:border-gray-500"],
-    ["the invalid border, except when disabled", "not-data-disabled:data-invalid:border-red-600"],
-    ["the disabled fill", "data-disabled:bg-gray-100"],
-    ["the disabled border", "data-disabled:border-gray-200"],
-    ["the disabled text", "data-disabled:text-gray-400"],
-    ["the focus ring", "data-focus-visible:ring-2"],
-    ["the focus ring colour", "data-focus-visible:ring-fuchsia-600"],
-    ["the focus ring offset", "data-focus-visible:ring-offset-2"],
+    ["the serif type", "font-serif text-lg font-normal"],
+    [
+      "the underline, except when invalid or disabled",
+      "not-data-disabled:not-data-invalid:inset-shadow-underline",
+    ],
+    ["the underline in ink", "inset-shadow-ink"],
+    ["the error stripes, except when disabled", "not-data-disabled:data-invalid:underline-stripes"],
+    ["the placeholder colour", "placeholder:text-ink-3"],
+    ["the hover border", "data-hovered:border-ink-3"],
+    ["the read-only edge", "read-only:border-dashed read-only:border-ink-3"],
+    ["the read-only fill", "not-data-disabled:read-only:bg-wash"],
+    ["the focus fill", "not-read-only:data-focused:bg-brand-wash"],
+    ["the focus underline", "not-read-only:data-focused:inset-shadow-brand"],
+    ["the dotted focus ring", "data-focus-visible:outline-2 data-focus-visible:outline-dotted"],
+    [
+      "the focus ring colour and offset",
+      "data-focus-visible:outline-brand data-focus-visible:outline-offset-3",
+    ],
+    ["the disabled edge on four sides with no fill", "data-disabled:border-b data-disabled:bg-transparent"],
+    ["the disabled text", "data-disabled:text-ink-3"],
   ])("the input has %s", (_, expected) => {
     render(<TextField label="Email" />);
-    expect(screen.getByRole("textbox")).toHaveClass(expected);
+    expect(screen.getByRole("textbox")).toHaveClass(...expected.split(" "));
   });
 
   it("the input does not have Button's border-0 reset, which would zero its border", () => {
@@ -224,12 +236,44 @@ describe("TextField", () => {
 
   it("styles the label, description and error message, with no arbitrary values anywhere", () => {
     const { container } = render(<TextField label="Email" description="Help" errorMessage="Wrong" invalid />);
-    expect(screen.getByText("Email")).toHaveClass("text-sm", "font-medium", "text-gray-900");
-    expect(screen.getByText("Help")).toHaveClass("text-sm", "font-normal", "text-gray-600");
-    expect(screen.getByRole("alert")).toHaveClass("text-sm", "font-normal", "text-red-600");
+    expect(screen.getByText("Email")).toHaveClass("font-serif", "text-base", "font-bold", "text-ink");
+    expect(screen.getByText("Help")).toHaveClass("font-serif", "text-base", "font-normal", "text-ink-2");
+    expect(screen.getByRole("alert")).toHaveClass("font-serif", "text-base", "font-normal", "text-error");
     const classes = [container, ...container.querySelectorAll("*")].flatMap((element) =>
       (element.getAttribute("class") ?? "").split(/\s+/),
     );
     expect(classes.filter((name) => name.includes("["))).toEqual([]);
+  });
+
+  it("marks an invalid field's label with a ×, which isn't part of the input's name", () => {
+    const { rerender } = render(<TextField label="Claim number" />);
+    expect(screen.queryByText("×")).not.toBeInTheDocument();
+    rerender(<TextField label="Claim number" invalid />);
+    const mark = screen.getByText("×");
+    expect(mark).toHaveAttribute("aria-hidden", "true");
+    expect(mark).toHaveClass("font-mono", "text-sm", "text-error");
+    expect(mark.parentElement).toBe(screen.getByText("Claim number"));
+    expect(screen.getByRole("textbox")).toHaveAccessibleName("Claim number");
+  });
+
+  it("reports a disabled field on its label, which the label's colour selects on", () => {
+    const { rerender } = render(<TextField label="Email" />);
+    expect(screen.getByText("Email")).not.toHaveAttribute("data-disabled");
+    rerender(<TextField label="Email" disabled />);
+    expect(screen.getByText("Email")).toHaveAttribute("data-disabled", "");
+    expect(screen.getByText("Email")).toHaveClass("data-disabled:text-ink-3");
+  });
+
+  it("read-only: the input can be focused and read but not typed in", async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn<(value: string) => void>();
+    render(<TextField label="Claim number" readOnly defaultValue="WC-2026-0412" onChange={onChange} />);
+    const input = screen.getByRole("textbox");
+    expect(input).toHaveAttribute("readonly");
+    await user.tab();
+    expect(input).toHaveFocus();
+    await user.type(input, "9");
+    expect(input).toHaveValue("WC-2026-0412");
+    expect(onChange).not.toHaveBeenCalled();
   });
 });

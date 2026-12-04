@@ -9,9 +9,9 @@ import { defineConfig, devices } from "@playwright/test";
 // is under 1 MB (docs/tooling-decisions.md has the timings).
 const url = "http://localhost:4173";
 
-// macos-latest has 3 cores (now and then 5), so Playwright's default, half of them, gave 1 worker.
-// CI runs 150% of the cores, 4 workers on 3, so the cores stay busy while workers wait on the
-// browser; anywhere else Playwright's default stays.
+// macos-latest has 3 cores (now and then 5), where Playwright's default of half the cores gave 1
+// worker. CI runs 150% of the cores, 4 workers on 3, so the cores stay busy while workers wait on
+// the browser; anywhere else Playwright's default stays.
 let workers: string | undefined;
 if (process.env.CI) workers = "150%";
 

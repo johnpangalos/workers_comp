@@ -539,6 +539,76 @@
     "reason": "The selected tab's 4px brand underline, in Dark mode. Tailwind's theme has no variable for border widths (border-2 and border-4 are bare widths, not theme tokens), so there is none in Figma to bind it to; the export still records the width, and expectToMatchFigma compares it with the rendered border."
   },
   {
+    "node": "98:250 249:472 249:474 249:476 249:478 249:455 249:460 249:465 249:470",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "strokeWeight",
+    "reason": "The Alert's 2px edge is CSS border-2. Tailwind's theme has no variable for border widths beyond the default 1px (border-width/default), so there is none in Figma to bind it to; the export records the 2px and expectToMatchFigma compares it with the rendered border width."
+  },
+  {
+    "node": "98:250 249:472 249:474 249:476 249:478 249:455 249:460 249:465 249:470",
+    "rule": "raw-number",
+    "layer": "Band",
+    "field": "strokeRightWeight",
+    "reason": "The band's 2px right edge is CSS border-r-2. Tailwind's theme has no variable for border widths beyond the default 1px, so there is none in Figma to bind it to; the export records [0, 2, 0, 0] and expectToMatchFigma compares each side."
+  },
+  {
+    "node": "98:250 249:472 249:474 249:476 249:478 249:455 249:460 249:465 249:470",
+    "rule": "raw-color",
+    "layer": "Band",
+    "field": "fills",
+    "reason": "The 120° stripes: Figma can't draw repeating stripes as a variable-bound paint (a pattern fill can't be set from a plugin, a gradient doesn't repeat), so they are the Stripes tile (on the Alert page) as a TILE image fill over a solid fill bound to the base colour. The solid is exported and measured; the stripes are the theme utility stripes-<colour> stripe-<n> in code and are listed as not measured in the spec."
+  },
+  {
+    "node": "98:250 249:472 249:474 249:476 249:478 249:455 249:460 249:465 249:470",
+    "rule": "raw-color",
+    "layer": "",
+    "field": "fills",
+    "reason": "The 120° stripes: Figma can't draw repeating stripes as a variable-bound paint (a pattern fill can't be set from a plugin, a gradient doesn't repeat), so they are the Stripes tile (on the Alert page) as a TILE image fill over a solid fill bound to the base colour. The solid is exported and measured; the stripes are the theme utility stripes-<colour> stripe-<n> in code and are listed as not measured in the spec."
+  },
+  {
+    "node": "98:250 249:472 249:474 249:476 249:478 249:455 249:460 249:465 249:470",
+    "rule": "raw-number",
+    "layer": "Box info",
+    "field": "strokeWeight",
+    "reason": "The banner's 8px black frame is CSS border-8. Tailwind's theme has no variable for border widths beyond the default 1px, so there is none in Figma to bind it to; the export records the 8px and expectToMatchFigma compares it with the rendered border width."
+  },
+  {
+    "node": "98:250 249:472 249:474 249:476 249:478 249:455 249:460 249:465 249:470",
+    "rule": "raw-number",
+    "layer": "Box success",
+    "field": "strokeWeight",
+    "reason": "The banner's 8px black frame is CSS border-8. Tailwind's theme has no variable for border widths beyond the default 1px, so there is none in Figma to bind it to; the export records the 8px and expectToMatchFigma compares it with the rendered border width."
+  },
+  {
+    "node": "98:250 249:472 249:474 249:476 249:478 249:455 249:460 249:465 249:470",
+    "rule": "raw-number",
+    "layer": "Box warning",
+    "field": "strokeWeight",
+    "reason": "The banner's 8px black frame is CSS border-8. Tailwind's theme has no variable for border widths beyond the default 1px, so there is none in Figma to bind it to; the export records the 8px and expectToMatchFigma compares it with the rendered border width."
+  },
+  {
+    "node": "98:250 249:472 249:474 249:476 249:478 249:455 249:460 249:465 249:470",
+    "rule": "raw-number",
+    "layer": "Box error",
+    "field": "strokeWeight",
+    "reason": "The banner's 8px black frame is CSS border-8. Tailwind's theme has no variable for border widths beyond the default 1px, so there is none in Figma to bind it to; the export records the 8px and expectToMatchFigma compares it with the rendered border width."
+  },
+  {
+    "node": "249:523",
+    "rule": "raw-number",
+    "layer": "Alert",
+    "field": "strokeWeight",
+    "reason": "Instances of the inline Alert, whose 2px edge is CSS border-2: The Alert's 2px edge is CSS border-2. Tailwind's theme has no variable for border widths beyond the default 1px (border-width/default), so there is none in Figma to bind it to; the export records the 2px and expectToMatchFigma compares it with the rendered border width."
+  },
+  {
+    "node": "249:523",
+    "rule": "raw-color",
+    "layer": "Alert",
+    "field": "fills",
+    "reason": "Instances of the banner Alert, whose stripes are a tiled image: The 120° stripes: Figma can't draw repeating stripes as a variable-bound paint (a pattern fill can't be set from a plugin, a gradient doesn't repeat), so they are the Stripes tile (on the Alert page) as a TILE image fill over a solid fill bound to the base colour. The solid is exported and measured; the stripes are the theme utility stripes-<colour> stripe-<n> in code and are listed as not measured in the spec."
+  },
+  {
     "node": "249:432",
     "rule": "raw-number",
     "layer": "States > hover",

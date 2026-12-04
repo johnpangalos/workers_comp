@@ -306,6 +306,7 @@
     "serif/text-lg/bold": {"family":"Crimson Pro","style":"Bold","size":18,"lineHeight":28,"weight":700,"letterSpacing":0,"textCase":"none","textDecoration":"none"},
     "serif/text-lg/medium": {"family":"Crimson Pro","style":"Medium","size":18,"lineHeight":28,"weight":500,"letterSpacing":0,"textCase":"none","textDecoration":"none"},
     "serif/text-lg/normal": {"family":"Crimson Pro","style":"Regular","size":18,"lineHeight":28,"weight":400,"letterSpacing":0,"textCase":"none","textDecoration":"none"},
+    "serif/text-lg/normal/line-through": {"family":"Crimson Pro","style":"Regular","size":18,"lineHeight":28,"weight":400,"letterSpacing":0,"textCase":"none","textDecoration":"line-through"},
     "text-lg/bold": {"family":"Inter","style":"Bold","size":18,"lineHeight":28,"weight":700,"letterSpacing":0,"textCase":"none","textDecoration":"none"},
     "text-lg/medium": {"family":"Inter","style":"Medium","size":18,"lineHeight":28,"weight":500,"letterSpacing":0,"textCase":"none","textDecoration":"none"},
     "text-lg/normal": {"family":"Inter","style":"Regular","size":18,"lineHeight":28,"weight":400,"letterSpacing":0,"textCase":"none","textDecoration":"none"},

@@ -47,7 +47,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       # Only Chrome Headless Shell, the browser headless Chromium runs and so the only one the
-      # tests launch: 6s to install, against 11 to 14 with the full Chromium.
+      # tests launch: 4 to 9s to install, against 11 to 14 with the full Chromium.
       - run: pnpm --filter @workers-comp/playground exec playwright install chromium --only-shell
       - run: pnpm test:figma
       - if: failure()

@@ -4,13 +4,14 @@ import { defineConfig, devices } from "@playwright/test";
 // Figma's (see figma/ and tests/figma.ts).
 
 // The playground's production build, as Cloudflare deploys it, served by `vite preview`. Each test
-// loads its page in a fresh browser context: from the dev server that was 47 requests and about
-// 10 MB of unbundled modules, from one Node process for every worker; from the build it is 18
-// requests and under 1 MB. On the macOS runner the build took half the time or less.
+// loads its page in a fresh browser context, and from the dev server that was about 11 MB of
+// unbundled modules from one Node process, which more workers only queued on; from the build it
+// is under 1 MB (docs/tooling-decisions.md has the timings).
 const url = "http://localhost:4173";
 
-// The macOS runner has 3 cores, so Playwright's default, half of them, is 1 worker. CI runs 150%
-// of the cores, 4 workers there, which beat 3, 5 and 6; anywhere else Playwright's default stays.
+// macos-latest has 3 cores (now and then 5), so Playwright's default, half of them, gave 1 worker.
+// CI runs 150% of the cores, 4 workers on 3, so the cores stay busy while workers wait on the
+// browser; anywhere else Playwright's default stays.
 let workers: string | undefined;
 if (process.env.CI) workers = "150%";
 

@@ -96,6 +96,8 @@ Components so far:
 | TextArea | `98:133` | `TextArea` from `@workers-comp/ui` (`packages/ui/src/text-area/text-area.tsx`) |
 | Alert | `98:250` | `Alert` from `@workers-comp/ui` (`packages/ui/src/alert/alert.tsx`); Figma's Title text property is `title`, its Description is `children` |
 | Card | `249:353` | `Card` (`selected`), `CardHeader`, `CardMeta`, `CardCode`, `CardTitle`, `CardDate`, `CardDescription`, `CardContent`, `CardDetails`, `CardDetail` (`term`), `CardFooter` from `@workers-comp/ui` (`packages/ui/src/card/card.tsx`); Figma's parts are CardHeader `98:258`, CardMeta `249:240`, CardCode `249:226`, CardTitle `98:252`, CardDate `249:228`, CardDescription `98:254`, CardContent `98:256`, CardDetails `249:233`, CardDetail `249:230`, CardFooter `98:263`; Label text properties are `children` |
+| Link | `237:10` | `Link` from `@workers-comp/ui` (`packages/ui/src/link/link.tsx`); Figma's `external` property is the `external` prop, its Label is `children` |
+| Tooltip | `249:210` | `Tooltip` from `@workers-comp/ui` (`packages/ui/src/tooltip/tooltip.tsx`); Figma's Tooltip is the tip, its text property `content` is the `content` prop; TooltipTrigger `249:218` is the trigger, its Label is `children` |
 
 Rules:
 

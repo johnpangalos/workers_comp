@@ -1,0 +1,9 @@
+{
+  "file": "5OcRRw5a7qZGsgC43FjCp9",
+  "node": "237:10",
+  "variants": {
+    "external=false, state=default -> external=false, state=hover": {"trigger":"ON_HOVER","transition":"SMART_ANIMATE","durationMs":200,"easing":[0.4,0,0.2,1]},
+    "external=true, state=default -> external=true, state=hover": {"trigger":"ON_HOVER","transition":"SMART_ANIMATE","durationMs":200,"easing":[0.4,0,0.2,1]}
+  },
+  "hash": "15c303d0"
+}

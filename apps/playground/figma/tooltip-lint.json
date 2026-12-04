@@ -1,0 +1,11 @@
+{
+  "file": "5OcRRw5a7qZGsgC43FjCp9",
+  "node": "237:12 249:218",
+  "findings": [
+    {"variant":"open=true","layer":"arrow","node":"249:205","rule":"raw-number","field":"height","value":5},
+    {"variant":"TooltipTrigger/state=focus","layer":"focus ring","node":"249:217","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"TooltipTrigger/state=focus","layer":"focus ring","node":"249:217","rule":"raw-number","field":"width","value":49},
+    {"variant":"TooltipTrigger/state=focus","layer":"focus ring","node":"249:217","rule":"raw-number","field":"height","value":34}
+  ],
+  "hash": "a437d15e"
+}

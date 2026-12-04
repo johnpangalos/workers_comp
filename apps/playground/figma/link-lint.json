@@ -1,0 +1,13 @@
+{
+  "file": "5OcRRw5a7qZGsgC43FjCp9",
+  "node": "237:10",
+  "findings": [
+    {"variant":"external=false, state=focus","layer":"focus ring","node":"237:9","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"external=false, state=focus","layer":"focus ring","node":"237:9","rule":"raw-number","field":"width","value":42},
+    {"variant":"external=false, state=focus","layer":"focus ring","node":"237:9","rule":"raw-number","field":"height","value":38},
+    {"variant":"external=true, state=focus","layer":"focus ring","node":"249:120","rule":"raw-number","field":"strokeWeight","value":2},
+    {"variant":"external=true, state=focus","layer":"focus ring","node":"249:120","rule":"raw-number","field":"width","value":55},
+    {"variant":"external=true, state=focus","layer":"focus ring","node":"249:120","rule":"raw-number","field":"height","value":38}
+  ],
+  "hash": "6f92cd6c"
+}

@@ -609,6 +609,55 @@
     "reason": "Instances of the banner Alert, whose stripes are a tiled image: The 120° stripes: Figma can't draw repeating stripes as a variable-bound paint (a pattern fill can't be set from a plugin, a gradient doesn't repeat), so they are the Stripes tile (on the Alert page) as a TILE image fill over a solid fill bound to the base colour. The solid is exported and measured; the stripes are the theme utility stripes-<colour> stripe-<n> in code and are listed as not measured in the spec."
   },
   {
+    "node": "237:10",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "strokeWeight",
+    "reason": "The focus ring is drawn in code with CSS outline (outline-2, a bare 2px width). Tailwind's theme has no variable for outline widths, so there is none in Figma to bind it to; the export still records the 2px, and expectToMatchFigma compares it with the rendered outline-width."
+  },
+  {
+    "node": "237:10",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "width",
+    "reason": "The focus ring's size follows the link (2px outside each edge, 3px from it), so it can't be a variable. In code it is the outline's offset (outline-offset-3) around the link's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "237:10",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "height",
+    "reason": "The focus ring's size follows the link (2px outside each edge, 3px from it), so it can't be a variable. In code it is the outline's offset (outline-offset-3) around the link's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "237:12 249:218",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "strokeWeight",
+    "reason": "The focus ring is drawn in code with CSS outline (outline-2, a bare 2px width). Tailwind's theme has no variable for outline widths, so there is none in Figma to bind it to; the export still records the 2px, and expectToMatchFigma compares it with the rendered outline-width."
+  },
+  {
+    "node": "237:12 249:218",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "width",
+    "reason": "The focus ring's size follows the trigger (2px outside each edge, 3px from it), so it can't be a variable. In code it is the outline's offset (outline-offset-3) around the trigger's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "237:12 249:218",
+    "rule": "raw-number",
+    "layer": "focus ring",
+    "field": "height",
+    "reason": "The focus ring's size follows the trigger (2px outside each edge, 3px from it), so it can't be a variable. In code it is the outline's offset (outline-offset-3) around the trigger's own box, which expectToMatchFigma measures."
+  },
+  {
+    "node": "237:12 249:218",
+    "rule": "raw-number",
+    "layer": "arrow",
+    "field": "height",
+    "reason": "The arrow is a vector, a 10 by 5 triangle, which the export can't read; in code it is a fixed 10 by 5 SVG drawn at those numbers, because Figma has no spacing variable for 5px to bind its height to. The tooltip spec checks it explicitly: 10 by 5, in the box's colour, centred under the box."
+  },
+  {
     "node": "249:432",
     "rule": "raw-number",
     "layer": "States > hover",

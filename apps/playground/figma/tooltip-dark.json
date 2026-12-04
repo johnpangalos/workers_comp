@@ -1,0 +1,17 @@
+{
+  "file": "5OcRRw5a7qZGsgC43FjCp9",
+  "node": "249:284",
+  "format": 2,
+  "variants": {
+    "Tooltip dark": {"id":"249:284","x":0,"y":0,"width":236,"height":161,"fill":"#1c1917","layout":{"direction":"column","gap":16,"padding":[16,16,16,16],"align":"start"},"sizing":["hug","hug"],"tokens":{"fill":"var(--color-paper)","gap":"calc(var(--spacing) * 4)","padding":"calc(var(--spacing) * 4)"},"type":"FRAME","parent":null},
+    "Tooltip dark > Svelte in Swedish means starving.": {"id":"249:285","x":16,"y":16,"width":204,"height":41,"layout":{"direction":"column","gap":0,"padding":[0,0,0,0],"align":"center"},"sizing":["hug","hug"],"maxWidth":256,"tokens":{"maxWidth":"var(--container-3xs)"},"type":"INSTANCE","component":"Tooltip","variant":"open=true","local":true,"parent":"Tooltip dark"},
+    "Tooltip dark > Svelte in Swedish means starving. > Box": {"id":"I249:285;249:204","x":0,"y":0,"width":204,"height":36,"fill":"#ed6aff","sizing":["hug","hug"],"maxWidth":256,"tokens":{"fill":"var(--color-brand)","padding":"calc(var(--spacing) * 2)","maxWidth":"var(--container-3xs)"},"type":"FRAME","parent":"Tooltip dark > Svelte in Swedish means starving."},
+    "Tooltip dark > Svelte in Swedish means starving. > Box > Svelte in Swedish means starving.": {"id":"I249:285;237:13","type":"TEXT","x":8,"y":8,"width":188,"height":20,"color":"#1c1917","fontFamily":"Crimson Pro","fontSize":14,"fontWeight":400,"lineHeight":20,"wraps":false,"tokens":{"text":"serif/text-sm/normal","textColor":"var(--color-on-brand)"},"parent":"Tooltip dark > Svelte in Swedish means starving. > Box"},
+    "Tooltip dark > Svelte": {"id":"249:289","x":16,"y":73,"width":43,"height":28,"sizing":["hug","hug"],"type":"INSTANCE","component":"TooltipTrigger","variant":"state=default","local":true,"parent":"Tooltip dark"},
+    "Tooltip dark > Svelte > Svelte": {"id":"I249:289;237:15","type":"TEXT","x":0,"y":0,"width":43,"height":28,"color":"#fafaf9","fontFamily":"Crimson Pro","fontSize":18,"fontWeight":400,"lineHeight":28,"textDecoration":"underline","wraps":false,"tokens":{"textColor":"var(--color-ink)","fontFamily":"var(--font-serif)","fontSize":"var(--text-lg)","fontWeight":"var(--font-weight-normal)","lineHeight":"var(--text-lg--line-height)"},"parent":"Tooltip dark > Svelte"},
+    "Tooltip dark > Svelte (2)": {"id":"249:291","x":16,"y":117,"width":43,"height":28,"sizing":["hug","hug"],"type":"INSTANCE","component":"TooltipTrigger","variant":"state=focus","local":true,"parent":"Tooltip dark"},
+    "Tooltip dark > Svelte (2) > Svelte": {"id":"I249:291;249:216","type":"TEXT","x":0,"y":0,"width":43,"height":28,"color":"#fafaf9","fontFamily":"Crimson Pro","fontSize":18,"fontWeight":400,"lineHeight":28,"textDecoration":"underline","wraps":false,"tokens":{"textColor":"var(--color-ink)","fontFamily":"var(--font-serif)","fontSize":"var(--text-lg)","fontWeight":"var(--font-weight-normal)","lineHeight":"var(--text-lg--line-height)"},"parent":"Tooltip dark > Svelte (2)"},
+    "Tooltip dark > Svelte (2) > focus ring": {"id":"I249:291;249:217","x":-3,"y":-3,"width":49,"height":34,"stroke":"#ed6aff","strokeWeight":2,"strokeAlign":"outside","dotted":true,"sizing":["fixed","fixed"],"tokens":{"stroke":"var(--color-brand)"},"type":"FRAME","parent":"Tooltip dark > Svelte (2)"}
+  },
+  "hash": "1285ffce"
+}

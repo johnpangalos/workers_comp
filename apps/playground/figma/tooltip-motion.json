@@ -1,0 +1,8 @@
+{
+  "file": "5OcRRw5a7qZGsgC43FjCp9",
+  "node": "249:210",
+  "variants": {
+    "open=false -> open=true": {"trigger":"ON_HOVER","transition":"SMART_ANIMATE","durationMs":150,"easing":[0.4,0,0.2,1]}
+  },
+  "hash": "f9319819"
+}

@@ -1,0 +1,12 @@
+{
+  "file": "5OcRRw5a7qZGsgC43FjCp9",
+  "node": "237:12 249:218",
+  "format": 2,
+  "variants": {
+    "open=true": {"id":"237:12","x":0,"y":0,"width":204,"height":41,"layout":{"direction":"column","gap":0,"padding":[0,0,0,0],"align":"center"},"sizing":["hug","hug"],"maxWidth":256,"tokens":{"maxWidth":"var(--container-3xs)"}},
+    "open=true > Svelte in Swedish means starving.": {"id":"249:204","x":0,"y":0,"width":204,"height":36,"fill":"#a800b7","label":{"x":8,"y":8,"height":20,"color":"#ffffff","fontFamily":"Crimson Pro","fontSize":14,"fontWeight":400,"lineHeight":20},"sizing":["hug","hug"],"maxWidth":256,"tokens":{"fill":"var(--color-brand)","padding":"calc(var(--spacing) * 2)","maxWidth":"var(--container-3xs)","text":"serif/text-sm/normal","textColor":"var(--color-on-brand)"}},
+    "TooltipTrigger/state=default": {"id":"237:14","x":32,"y":32,"width":43,"height":28,"label":{"x":0,"y":0,"height":28,"color":"#1c1917","fontFamily":"Crimson Pro","fontSize":18,"fontWeight":400,"lineHeight":28,"textDecoration":"underline"},"sizing":["hug","hug"],"tokens":{"textColor":"var(--color-ink)","fontFamily":"var(--font-serif)","fontSize":"var(--text-lg)","fontWeight":"var(--font-weight-normal)","lineHeight":"var(--text-lg--line-height)"}},
+    "TooltipTrigger/state=focus": {"id":"249:215","x":107,"y":32,"width":43,"height":28,"label":{"x":0,"y":0,"height":28,"color":"#1c1917","fontFamily":"Crimson Pro","fontSize":18,"fontWeight":400,"lineHeight":28,"textDecoration":"underline"},"sizing":["hug","hug"],"tokens":{"textColor":"var(--color-ink)","fontFamily":"var(--font-serif)","fontSize":"var(--text-lg)","fontWeight":"var(--font-weight-normal)","lineHeight":"var(--text-lg--line-height)","outline":"var(--color-brand)"},"outline":{"width":2,"offset":3,"color":"#a800b7","style":"dotted"}}
+  },
+  "hash": "58c9d1c"
+}

@@ -392,7 +392,11 @@ export async function expectTextToMatchFigma(element: Locator, figma: FigmaText,
       const lines = new Set<string>();
       for (let node: Element | null = from; node; node = node.parentElement) {
         const style = getComputedStyle(node);
-        for (const line of style.textDecorationLine.split(" ")) lines.add(line);
+        // A line in a fully transparent colour draws nothing: a link that has its underline
+        // always on, for `:visited` to colour, is not underlined until then.
+        if (hex(style.textDecorationColor) !== null) {
+          for (const line of style.textDecorationLine.split(" ")) lines.add(line);
+        }
         const boxed =
           style.display.startsWith("inline-") ||
           style.cssFloat !== "none" ||
@@ -777,7 +781,11 @@ export async function expectToMatchFigma(
       const lines = new Set<string>();
       for (let node: Element | null = from; node; node = node.parentElement) {
         const style = getComputedStyle(node);
-        for (const line of style.textDecorationLine.split(" ")) lines.add(line);
+        // A line in a fully transparent colour draws nothing: a link that has its underline
+        // always on, for `:visited` to colour, is not underlined until then.
+        if (hex(style.textDecorationColor) !== null) {
+          for (const line of style.textDecorationLine.split(" ")) lines.add(line);
+        }
         // An inline-block, a float or a positioned box draws its own decorations, not its parent's.
         const boxed =
           style.display.startsWith("inline-") ||

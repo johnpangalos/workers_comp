@@ -196,6 +196,20 @@
     "reason": "The press shape covers the Button exactly through stretch constraints, so its size follows the label and can't be a variable. In code it is `absolute inset-0` on the shape, and expectToMatchFigma compares its size with Figma's."
   },
   {
+    "node": "249:353 98:258 249:240 98:252 249:228 98:254 98:256 249:233 249:230 249:226 98:263",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "strokeTopWeight",
+    "reason": "The Card's 2px edge (the 2px ink top, and the selected Card's 2px brand edge) is Tailwind's border-2, a bare width: Tailwind's theme has no variable for border widths beyond the default 1px (border-width/default), so there is none in Figma to bind it to. The export still records the 2px, and expectToMatchFigma compares it with the rendered border widths."
+  },
+  {
+    "node": "249:353 98:258 249:240 98:252 249:228 98:254 98:256 249:233 249:230 249:226 98:263",
+    "rule": "raw-number",
+    "layer": "",
+    "field": "strokeWeight",
+    "reason": "The Card's 2px edge (the 2px ink top, and the selected Card's 2px brand edge) is Tailwind's border-2, a bare width: Tailwind's theme has no variable for border widths beyond the default 1px (border-width/default), so there is none in Figma to bind it to. The export still records the 2px, and expectToMatchFigma compares it with the rendered border widths."
+  },
+  {
     "node": "36:112",
     "rule": "raw-number",
     "layer": "focus ring",
@@ -222,5 +236,33 @@
     "layer": "swatch",
     "field": "fills",
     "reason": "The on.hold swatch's 120° hazard stripes are a tiled image (the Alert page's Stripes component) over a solid bound to `hazard`: Figma can't draw repeating stripes from variables. The solid is measured as the swatch's fill; in code the stripes are the theme's `stripes-hazard-ink stripe-0.75` utilities, the same ones the Alert restyle draws its bands with; the stripes themselves aren't measured."
+  },
+  {
+    "node": "249:607",
+    "rule": "raw-number",
+    "layer": "Card",
+    "field": "strokeTopWeight",
+    "reason": "The Card's 2px edge (the 2px ink top, and the selected Card's 2px brand edge) is Tailwind's border-2, a bare width: Tailwind's theme has no variable for border widths beyond the default 1px (border-width/default), so there is none in Figma to bind it to. The export still records the 2px, and expectToMatchFigma compares it with the rendered border widths."
+  },
+  {
+    "node": "249:607",
+    "rule": "raw-number",
+    "layer": "Card",
+    "field": "strokeWeight",
+    "reason": "The Card's 2px edge (the 2px ink top, and the selected Card's 2px brand edge) is Tailwind's border-2, a bare width: Tailwind's theme has no variable for border widths beyond the default 1px (border-width/default), so there is none in Figma to bind it to. The export still records the 2px, and expectToMatchFigma compares it with the rendered border widths."
+  },
+  {
+    "node": "249:383",
+    "rule": "raw-number",
+    "layer": "Card",
+    "field": "strokeTopWeight",
+    "reason": "The Card's 2px edge (the 2px ink top, and the selected Card's 2px brand edge) is Tailwind's border-2, a bare width: Tailwind's theme has no variable for border widths beyond the default 1px (border-width/default), so there is none in Figma to bind it to. The export still records the 2px, and expectToMatchFigma compares it with the rendered border widths."
+  },
+  {
+    "node": "249:383",
+    "rule": "raw-number",
+    "layer": "Card",
+    "field": "strokeWeight",
+    "reason": "The Card's 2px edge (the 2px ink top, and the selected Card's 2px brand edge) is Tailwind's border-2, a bare width: Tailwind's theme has no variable for border widths beyond the default 1px (border-width/default), so there is none in Figma to bind it to. The export still records the 2px, and expectToMatchFigma compares it with the rendered border widths."
   }
 ]

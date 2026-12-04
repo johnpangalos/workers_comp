@@ -1,0 +1,9 @@
+{
+  "file": "5OcRRw5a7qZGsgC43FjCp9",
+  "node": "249:353 98:258 249:240 98:252 249:228 98:254 98:256 249:233 249:230 249:226 98:263",
+  "findings": [
+    {"variant":"Card/selected=false","layer":"","node":"98:321","rule":"raw-number","field":"strokeTopWeight","value":2},
+    {"variant":"Card/selected=true","layer":"","node":"249:348","rule":"raw-number","field":"strokeWeight","value":2}
+  ],
+  "hash": "f591cb54"
+}

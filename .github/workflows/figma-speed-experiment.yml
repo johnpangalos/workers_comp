@@ -1,0 +1,57 @@
+name: Figma speed experiment (temporary)
+
+# Temporary: times `pnpm test:figma` on the macOS runner with more workers, and against a
+# production build of the playground instead of the dev server. Removed before the PR is ready.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: figma-exp-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  figma-exp:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        server: [dev, prod]
+        workers: [3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: |
+          sysctl -n hw.ncpu hw.memsize machdep.cpu.brand_string
+          node -p "require('os').cpus().length"
+      - run: |
+          start=$(date +%s)
+          pnpm --filter @workers-comp/playground exec playwright install chromium --only-shell
+          echo "::notice::install --only-shell took $(( $(date +%s) - start ))s"
+      - name: test
+        working-directory: apps/playground
+        env:
+          SERVER: ${{ matrix.server }}
+          WORKERS: ${{ matrix.workers }}
+        run: |
+          cat > playwright.exp.config.ts <<'CONFIG'
+          import base from "./playwright.config";
+          const webServer = { ...base.webServer };
+          if (process.env.SERVER === "prod") webServer.command = "pnpm build && pnpm preview --port 5173 --strictPort";
+          export default { ...base, workers: Number(process.env.WORKERS), webServer };
+          CONFIG
+          start=$(date +%s)
+          status=0
+          pnpm exec playwright test -c playwright.exp.config.ts --reporter=dot || status=$?
+          echo "::notice::server=$SERVER workers=$WORKERS exit=$status took $(( $(date +%s) - start ))s"

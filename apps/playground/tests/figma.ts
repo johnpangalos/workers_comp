@@ -6,10 +6,17 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
  * Pro and Fira Code. Call it after `page.goto` and before measuring: in a fallback font, anything
  * that hugs text has the wrong width.
  *
- * `document.fonts.load` alone isn't enough. In dev, React Router serves the route's CSS as a
+ * The specs measure the production build (playwright.config.ts). Its HTML links one stylesheet,
+ * the root's, which declares every `@font-face`; the CSS the components load with their route
+ * declares none. So each face is declared before the page has loaded and never again, and
+ * loading the faces is enough.
+ *
+ * The first step is for the dev server, should the specs be run against it, where
+ * `document.fonts.load` alone isn't enough: React Router serves the route's CSS as a
  * critical-CSS stylesheet and, on hydration, swaps it for Vite's `<style>` tags. Each declares
  * the `@font-face` rules again, and a face declared after the load starts unloaded, so the text
- * falls back until it loads. Once the critical CSS is gone the page has its final faces.
+ * falls back until it loads. Once the critical CSS is gone the page has its final faces. The
+ * build has no critical CSS, so there the step returns at once.
  *
  * The "without preflight" project takes the preflight out first, likely for the same reason:
  * deleting a rule from a stylesheet makes the browser declare that sheet's `@font-face` rules

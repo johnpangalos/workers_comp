@@ -32,10 +32,17 @@ jobs:
 
   # The rendered playground against Figma's exported values (CLAUDE.md, "Checking the result
   # against Figma"). On macOS, because Chromium on Linux lays text out differently
-  # (docs/tooling-decisions.md, "Testing and playgrounds").
-  figma:
+  # (docs/tooling-decisions.md, "Testing and playgrounds"). Split across three runners at once, a
+  # third of the tests each, because one runner took 3.5 to 5 minutes and three take about 2.5;
+  # not fail-fast, so one failing shard doesn't cancel the others' results.
+  figma-shard:
+    name: figma (${{ matrix.shard }}/${{ strategy.job-total }})
     runs-on: macos-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -46,11 +53,33 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @workers-comp/playground exec playwright install chromium
-      - run: pnpm test:figma
+      # Only Chrome Headless Shell, the browser headless Chromium runs and so the only one the
+      # tests launch: 4 to 9s to install, against 11 to 14 with the full Chromium.
+      - run: pnpm --filter @workers-comp/playground exec playwright install chromium --only-shell
+      - run: pnpm test:figma --shard=${{ matrix.shard }}/${{ strategy.job-total }}
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: playwright-report
+          # One per shard: a run can't have two artifacts with the same name.
+          name: playwright-report-${{ matrix.shard }}
           path: apps/playground/playwright-report/
           retention-days: 7
+
+  # The Figma measurement's one check, the name the `main` ruleset and the merge gate require
+  # (docs/merge-risk.md): green only when every shard passed. `always()`, so a failed, cancelled
+  # or skipped shard fails it rather than skipping it, since a skipped required check passes.
+  figma:
+    needs: figma-shard
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      # A matrix job's result is `success` only when every one of its jobs succeeded.
+      - env:
+          RESULT: ${{ needs.figma-shard.result }}
+        run: |
+          if [ "$RESULT" != success ]; then
+            echo "::error::The Figma shards' result is $RESULT, not success: their own checks say which."
+            exit 1
+          fi

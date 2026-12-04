@@ -193,9 +193,14 @@ test("a touch press selects nothing and draws no tap highlight or callout", asyn
   await expect(button).toHaveCSS("user-select", "none");
   await expect(button).toHaveCSS("-webkit-tap-highlight-color", "rgba(0, 0, 0, 0)");
   // Chromium has no long-press callout and drops the property, so it can't be read back from the
-  // element: check the Button's stylesheet declares it, as iOS reads it.
-  const css = await page.evaluate(() =>
-    [...document.querySelectorAll("style")].map((style) => style.textContent).join("\n"),
-  );
+  // element or from the CSSOM: check the Button's stylesheet declares it, as iOS reads it, in the
+  // text of every stylesheet the page loaded (linked files in the build, `<style>` tags in dev).
+  const css = await page.evaluate(async () => {
+    const sheets = [...document.styleSheets].map(async (sheet) => {
+      if (sheet.href) return (await fetch(sheet.href)).text();
+      return sheet.ownerNode?.textContent ?? "";
+    });
+    return (await Promise.all(sheets)).join("\n");
+  });
   expect(css).toMatch(/-webkit-touch-callout:\s*none/);
 });
